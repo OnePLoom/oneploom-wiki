@@ -13,3 +13,5 @@
 - [최초 DB 위치 전환 B의 메모리 검사](2026-11-17_11-21-50-handoff-snapshot.md)
 - [Windows 파일 DB의 연결과 트랜잭션](2026-11-28_17-57-33-state-connection.md)
 - [Windows 파일 보호 읽기와 하드 링크의 한계](2026-11-28_20-15-24-file-protection.md)
+- [Windows 파일 반영 수단과 중단/충돌 비교](2026-11-29_00-12-43-file-replacement.md)
+- [보호한 파일의 이름 변경과 경합 검증](2026-11-29_03-30-29-file-rename.md)

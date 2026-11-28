@@ -1,0 +1,75 @@
+{
+  "environment": {
+    "platform": "win32",
+    "windows": "sys.getwindowsversion(major=10, minor=0, build=26300, platform=2, service_pack='')",
+    "python": "3.13.9 (tags/v3.13.9:8183fa5, Oct 14 2025, 14:09:13) [MSC v.1944 64 bit (AMD64)]"
+  },
+  "tests_run": 11,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "observations": {
+    "process_exit": {
+      "exit_code": 17,
+      "boundaries": {
+        "prepared": "observed",
+        "moved": "observed",
+        "published": "observed"
+      },
+      "empty_target_restored_after_moved_exit": true,
+      "power_loss_tested": false
+    },
+    "backup_collision": {
+      "windows_error": 183,
+      "files_preserved": true
+    },
+    "posix_replace": {
+      "succeeded": false,
+      "windows_error": 32
+    },
+    "in_place": {
+      "late_hard_link_created": true,
+      "alias_received_new_bytes": true
+    },
+    "move_aside": {
+      "original_and_alias_preserved": true,
+      "target_has_candidate_id": true,
+      "target_absent_between_renames": true
+    },
+    "gap_collision": {
+      "publish_error": 183,
+      "restore_error": 183,
+      "external_file_and_original_and_candidate_preserved": true
+    },
+    "metadata": {
+      "original_stream_retained_in_saved_file": true,
+      "plain_candidate_lacks_original_stream": true
+    },
+    "acl": {
+      "original_acl_retained_in_saved_file": true,
+      "plain_candidate_does_not_preserve_original_acl": true
+    },
+    "replace_after_unlock": {
+      "later_edit_overwritten_at_target": true,
+      "later_edit_retained_in_backup": true
+    },
+    "replace_while_protected": {
+      "windows_error": 32,
+      "original_preserved": true
+    },
+    "restore_before_close": {
+      "original_bytes_restored": true
+    }
+  },
+  "code_revision": "c620ab97b3e77aa0cb76e16b134aff1403771385",
+  "probe_sha256": "f345c81c0538f9781a72524b990561b5ffaaa55c51da4c927c83e8ffdbd58d14",
+  "source_sha256": {
+    "__init__.py": "0dcb2c6cee5929d2560d7e86793b6256325c1d56b53c9b45bdb3d9215a6b369b",
+    "cli.py": "63fadd8cd4dfc62ce159674b49d620fb780364742f33d3d8f07201f27dae543e",
+    "connection.py": "cdadf1132a5bb8d1cd31c805c1817d5d8e367ae4f8ce98f906a6e56e16261c71",
+    "files.py": "2bccde87904f62217efa622a0612a54a51a88d66e0ab16504ed6eb0c62119872",
+    "project.py": "b9d84b771b7b048cc642847deb43aeaeba236857a8f1b04b5a2d0c95fef8bab1",
+    "storage.py": "e4b122891016a308163b431c7a3114415d43ade9da196500bfc765526bd78a27",
+    "windows.py": "e1003756ad153d8f06a5122ac460d57c38793003fa74b6f81d981f3791e3c740"
+  }
+}
