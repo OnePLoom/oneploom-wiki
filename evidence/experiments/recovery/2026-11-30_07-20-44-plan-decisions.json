@@ -1,0 +1,60 @@
+{
+  "work_date": "2026-11-29",
+  "execution_date": "2026-11-30",
+  "environment": [
+    "Windows-11-10.0.26300-SP0",
+    "3.13.9 (tags/v3.13.9:8183fa5, Oct 14 2025, 14:09:13) [MSC v.1944 64 bit (AMD64)]",
+    "git version 2.52.0.windows.1",
+    "5.1.26100.10068"
+  ],
+  "windows": {
+    "command": "py -3 -B -X utf8 -W error::DeprecationWarning tools/run_tests.py",
+    "exit_code": 0,
+    "elapsed_seconds": 16.51863327799947,
+    "inputs_sha256": {
+      "oneploom/__init__.py": "0dcb2c6cee5929d2560d7e86793b6256325c1d56b53c9b45bdb3d9215a6b369b",
+      "oneploom/cli.py": "69b97eaadadfdc2da7f8efb25280eb91b9fa09753bc7e6d9a6cdeb823f8c104d",
+      "oneploom/connection.py": "971a9254cd0219eaff214c47a16273d2f841c7f99594d1b869221d4253b6850a",
+      "oneploom/connection.sql": "435a67aea17f35a19ae41baf43c80e0564904bb0e2d3c81e47d573ddb60a18c5",
+      "oneploom/connection_store.py": "4a28d85be9276ef376da19ed9c7c1b24e82d49a5759b7764768964dd9dd9cba5",
+      "oneploom/files.py": "cbb5cf38417efc791cb1f0c92f27073d1076056c38435c7b611d0e7367969f77",
+      "oneploom/plan_decisions.sql": "29917c2019c84e45b4aedf09c7a985a2cfbcd1c495dc16facdd8b5067ac42a5f",
+      "oneploom/plan_store.py": "554457549fa7b59dee7a4d9371f67dd7ce260f3cdcdb4d030873cf1bf8e3ea29",
+      "oneploom/project.py": "b9d84b771b7b048cc642847deb43aeaeba236857a8f1b04b5a2d0c95fef8bab1",
+      "oneploom/storage.py": "e4b122891016a308163b431c7a3114415d43ade9da196500bfc765526bd78a27",
+      "oneploom/win32_constants.py": "b89892d10174228a2f9131916e4a3ffc6e6fab92a7cc6280a346fce3258a0e02",
+      "oneploom/windows.py": "e1003756ad153d8f06a5122ac460d57c38793003fa74b6f81d981f3791e3c740",
+      "tests/__init__.py": "f4bb3129a7b15d720427dd7dfb7cacd8c71f9acf537b837626efcfcc38d067ec",
+      "tests/test_cli.py": "8473d75723aa52e353f4e51f786299818a4bbb63513b16455d18d6b5e2264b95",
+      "tests/test_connection.py": "b55840b0ef5c36c13ae70ae2b16b9cbc66581685a2180249a9f6b126a4334ad7",
+      "tests/test_connection_store.py": "b787cf4b03fd7383a8f0f9b0596f94198d1ea1f50b84c096be285f8343f65cbf",
+      "tests/test_file_creation.py": "211e4ebe0b469ce8cdfd4e5b0ab1ebd2798f430e2c7629e43aead25e56313e6b",
+      "tests/test_file_rename.py": "6f60dfc722558e29ab1a7b21cc1bbc2522d8d615e22f4adac32cb33e2582da41",
+      "tests/test_files.py": "af6683f3988df7250cc16d4a6765d8903b5200ecff10251328dddeeaecfa6d5d",
+      "tests/test_plan_store.py": "8cccb5ea01511e8dfcc0f8ae8754e4173f086124343a390465a373402abcc236",
+      "tests/test_process.py": "fb1719323a244586a267c0dafbfea309e3ea924a0141b334ecfa3fe834057e00",
+      "tests/test_project.py": "1ed3c37d3cf52dc08aca79e63e6e2f772e1582aeabfef290a6228b120266e08f",
+      "tests/test_runner.py": "1cf617f4865fcf9148a8b31b5c29e6daabdd7fcd66c08f441ac31b9448ecea0d",
+      "tests/test_storage.py": "171154585518afb04ec117d525326ff3ebd0b7a0a345e2660d00ad321f028914",
+      "tests/test_windows.py": "db6484ee4d88ab82d07ca56329e122ee3b498ad4631b898f2f21ce56085ee346",
+      "tools/run_tests.py": "67b0dca462c51768c4a74b2f4728dbe7fe3a392a5b69ff0d797278681c283383"
+    }
+  },
+  "schema_integration": {
+    "exit_code": 0,
+    "script_sha256": "db6080cbb6413dbc63c7fb52ecec32f55b827bc4648a93fb46eab89c26fa0bdd",
+    "schema_sha256": "8d99ecc3d6c11cd54cad5687b17a2c255207ac8fd33e08c0249e50dd21250de9",
+    "result": {
+      "sqlite_version": "3.50.4",
+      "checks": [
+        "candidate_schema_foreign_keys_and_two_plan_save",
+        "same_delivery_preserves_bytes",
+        "cancellation_preserves_original_decisions",
+        "stale_delivery_rejected"
+      ],
+      "count": 4,
+      "errors": []
+    }
+  },
+  "scope": "Shared plan approval/cancellation persistence. No DB creation, scope hash producer, confirmation UI, JSON migration, or file application."
+}
