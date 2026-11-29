@@ -2,11 +2,13 @@
 
 ## 현재 위치
 
+현재는 [프로젝트 연결 저장 책임](../discussions/runtime/connection-storage.md)의 보완안 E를 채택해 구현 중이다. 첫 단위는 확인한 기존 DB의 현용 연결 조회와 기존 WIKI 검사 전달이다. 최초 DB 생성/이전/승인 저장과 CLI 전환은 후속이며, 기존 JSON 충돌, 새 clone/경로 이동/기록 유실, DB 오류/형식 차이와 이전 구성 복원은 이번 기능 PR 전 필수 확인이다. 기존 파일 보존 실패를 성공으로 바꾸지 않는다.
+
 현재 진행 중인 단위는 [프로젝트별 WIKI 연결과 Codex 시작](https://github.com/OnePLoom/oneploom/issues/8)이다. 첫 변경 묶음에서 등록된 WIKI와 위치표의 읽기 전용 확인을 구현하고 Windows 전체 검사 96개를 통과했다. 연결 저장과 실제 Codex 실행은 후속이며, [첫 단계의 관측과 한계](../evidence/experiments/runtime/2026-11-28_16-53-13-wiki-connect.md)를 구분한다.
 
 후속 묶음에서는 연결 저장에 필요한 기존 SQLite DB의 열기와 짧은 트랜잭션을 구현했다. 새 23개를 포함한 Windows 전체 119개가 통과했으며 [기록 보호의 확인 범위](../evidence/experiments/recovery/2026-11-28_17-57-33-state-connection.md)를 남겼다. 최초 DB 생성, 변경 계획/승인과 실제 설정 파일 반영은 아직 연결 전이다.
 
-다음 준비 묶음은 기존 파일의 Windows 보호 읽기다. 새 21개를 포함한 전체 140개가 통과했으며 [배타적 접근과 새 하드 링크의 한계](../evidence/experiments/recovery/2026-11-28_20-15-24-file-protection.md)를 확인했다. 이 함수는 읽기 전용이며, 실제 쓰기 전에 파일 반영 방식의 경합 조건을 재검토한다. DB 생성/계획/확인 기록과 Codex 실행의 미완료 범위는 그대로 남는다. [파일 반영의 후속 비교](../evidence/experiments/recovery/2026-11-29_00-12-43-file-replacement.md)로 다음 후보와 경로 공백/권한 보존의 추가 검증 조건을 정리했다. 이후 [보호된 이름 변경](../evidence/experiments/recovery/2026-11-29_03-30-29-file-rename.md)을 구현하고 신규 27개를 포함한 Windows 전체 167개를 확인했다. 빈 부모 보호, 자체 공유 충돌과 상대 목적지 API 오류를 수정했다. 이 내부 단위는 아직 CLI 연결 저장이나 전체 재개 기능에 적용되지 않았다. 이후 [새 후보 생성](../evidence/experiments/recovery/2026-11-29_06-46-10-file-candidate.md)을 구현하고 신규 21개를 포함한 전체 188개를 확인했다. 메타데이터 복사는 합성 관측 단계이며 DB/설정 반영과 연결 전이다.
+다음 준비 묶음은 기존 파일의 Windows 보호 읽기다. 새 21개를 포함한 전체 140개가 통과했으며 [배타적 접근과 새 하드 링크의 한계](../evidence/experiments/recovery/2026-11-28_20-15-24-file-protection.md)를 확인했다. 이 함수는 읽기 전용이며, 실제 쓰기 전에 파일 반영 방식의 경합 조건을 재검토한다. DB 생성/계획/확인 기록과 Codex 실행의 미완료 범위는 그대로 남는다. [파일 반영의 후속 비교](../evidence/experiments/recovery/2026-11-29_00-12-43-file-replacement.md)로 다음 후보와 경로 공백/권한 보존의 추가 검증 조건을 정리했다. 이후 [보호된 이름 변경](../evidence/experiments/recovery/2026-11-29_03-30-29-file-rename.md)을 구현하고 신규 27개를 포함한 Windows 전체 167개를 확인했다. 빈 부모 보호, 자체 공유 충돌과 상대 목적지 API 오류를 수정했다. 이 내부 단위는 아직 CLI 연결 저장이나 전체 재개 기능에 적용되지 않았다. 이후 [새 후보 생성](../evidence/experiments/recovery/2026-11-29_06-46-10-file-candidate.md)을 구현하고 신규 21개를 포함한 전체 188개를 확인했다. 메타데이터 복사는 합성 관측 단계이며 DB/설정 반영과 연결 전이다. [후속 보안 비교](../evidence/experiments/recovery/2026-11-30_05-02-19-file-security.md)는 기본 입력의 보정과 본문 복사 전 실패 차단을 확인했다. 다른 부모의 상속 두 경우와 전체 감사 정보 보존은 해결되지 않아 제품 복사/연결 저장의 완료로 표시하지 않는다.
 
 독립 코드/WIKI의 준비와 MIT 적용 뒤 첫 발견 기능을 구현하고, 2026-11-27 양쪽 PR의 main 반영과 작업 마감까지 확인한 단계다. 명령, 대상 선택과 설정 읽기의 Windows 자동 검사 59개는 구현 당시의 통과 결과이며, 병합된 코드와 검사 입력의 동일성을 확인해 재사용했다. 실제 WIKI/권한 연결, Codex 실행, 설치 패키지와 릴리스는 아직이다. [첫 구현 기록의 「병합과 작업 마감」](../evidence/experiments/runtime/2026-11-25_16-13-58-project-discovery.md)에서 실제 PR과 최종 커밋을 확인한다. 첫 기능의 main 반영과 제품 전체의 배포 완료를 구분한다.
 
