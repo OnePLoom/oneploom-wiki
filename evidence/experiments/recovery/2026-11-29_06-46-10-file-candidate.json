@@ -1,0 +1,500 @@
+{
+  "environment": {
+    "windows": "Windows 11 10.0.26300",
+    "python": "3.13.9 x64",
+    "git": "2.52.0.windows.1",
+    "powershell": "5.1.26100.10068"
+  },
+  "code_base": "b818a4fd31769970188978056f04a0aa230babfb",
+  "wiki_base": "700aa328c8e4f9f8ba36b0bce313123d36809b68",
+  "boundary": "Internal new-file creation and synthetic metadata probes. No complete connection save, metadata copy integration, DB recovery or Codex run.",
+  "attempts": [
+    {
+      "label": "metadata-first",
+      "exit_code": 0,
+      "elapsed_seconds": 0.20807258099375758,
+      "input_hashes": {},
+      "observation": {
+        "platform": "Windows-11-10.0.26300-SP0",
+        "python": "3.13.9",
+        "observations": [
+          {
+            "mode": "copy2",
+            "same": {
+              "body": true,
+              "ads": true,
+              "security": false,
+              "attributes": true,
+              "creation_ns": false,
+              "mtime_ns": true
+            },
+            "success": true
+          },
+          {
+            "mode": "CopyFileW",
+            "same": {
+              "body": true,
+              "ads": true,
+              "security": false,
+              "attributes": true,
+              "creation_ns": false,
+              "mtime_ns": true
+            },
+            "success": true
+          },
+          {
+            "mode": "BackupRead_BackupWrite",
+            "streams": [
+              {
+                "kind": 3,
+                "flags": 2,
+                "length": 148,
+                "name": ""
+              },
+              {
+                "kind": 1,
+                "flags": 0,
+                "length": 22,
+                "name": ""
+              },
+              {
+                "kind": 4,
+                "flags": 0,
+                "length": 22,
+                "name": ":oneploom-probe:$DATA"
+              }
+            ],
+            "same": {
+              "body": true,
+              "ads": true,
+              "security": true,
+              "attributes": false,
+              "creation_ns": false,
+              "mtime_ns": false
+            },
+            "success": true
+          },
+          {
+            "mode": "CopyFileW_protected_source",
+            "success": false,
+            "winerror": 32
+          }
+        ],
+        "sacl_query": {
+          "success": false,
+          "winerror": 1314
+        },
+        "source_preserved": {
+          "body": true,
+          "ads": true,
+          "security": true,
+          "attributes": true,
+          "creation_ns": true,
+          "mtime_ns": true
+        }
+      },
+      "probe_inputs_sha256": {
+        "probe_metadata.py": "d8fb6419d6ad45725b662e9b24579dbc839fa1bcdb6861cb209ce4a9bccea8aa"
+      }
+    },
+    {
+      "label": "candidate-first",
+      "exit_code": 1,
+      "elapsed_seconds": 0.29930327700276393,
+      "input_hashes": {
+        "probe_candidate.py": "8076590a96747c73fa82911604198c56393eb4c5228437704486ef4712785245",
+        "probe_metadata.py": "d8fb6419d6ad45725b662e9b24579dbc839fa1bcdb6861cb209ce4a9bccea8aa"
+      },
+      "tests": 6,
+      "unittest_seconds": 0.075,
+      "failures": 1,
+      "errors": 2,
+      "skipped": 0,
+      "observation": {
+        "platform": "Windows-11-10.0.26300-SP0",
+        "python": "3.13.9",
+        "tests": 6,
+        "failures": 1,
+        "errors": 2,
+        "skipped": 0,
+        "observations": [
+          {
+            "case": "late_parent_junction",
+            "winerror": 87
+          }
+        ]
+      },
+      "probe_inputs_sha256": {
+        "probe_candidate.py": "8076590a96747c73fa82911604198c56393eb4c5228437704486ef4712785245",
+        "probe_metadata.py": "d8fb6419d6ad45725b662e9b24579dbc839fa1bcdb6861cb209ce4a9bccea8aa"
+      }
+    },
+    {
+      "label": "candidate-sync",
+      "exit_code": 0,
+      "elapsed_seconds": 0.29216506000375375,
+      "input_hashes": {
+        "probe_candidate.py": "3e5ff414f200b6765821b635d4ce0e94905b4fe6be8b5c6916d2eaa1fe442278",
+        "probe_metadata.py": "d8fb6419d6ad45725b662e9b24579dbc839fa1bcdb6861cb209ce4a9bccea8aa"
+      },
+      "tests": 6,
+      "unittest_seconds": 0.087,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "observation": {
+        "platform": "Windows-11-10.0.26300-SP0",
+        "python": "3.13.9",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "observations": [
+          {
+            "case": "prepared_candidate",
+            "body_changed": true,
+            "ads_security_attributes_creation_preserved": true,
+            "mtime_updated": true,
+            "original_preserved": true
+          },
+          {
+            "case": "late_parent_junction",
+            "winerror": 1921
+          }
+        ]
+      },
+      "probe_inputs_sha256": {
+        "probe_candidate.py": "3e5ff414f200b6765821b635d4ce0e94905b4fe6be8b5c6916d2eaa1fe442278",
+        "probe_metadata.py": "d8fb6419d6ad45725b662e9b24579dbc839fa1bcdb6861cb209ce4a9bccea8aa"
+      }
+    },
+    {
+      "label": "first-focused",
+      "exit_code": 0,
+      "elapsed_seconds": 1.604135978006525,
+      "input_hashes": {
+        "oneploom/cli.py": "63fadd8cd4dfc62ce159674b49d620fb780364742f33d3d8f07201f27dae543e",
+        "oneploom/connection.py": "cdadf1132a5bb8d1cd31c805c1817d5d8e367ae4f8ce98f906a6e56e16261c71",
+        "oneploom/files.py": "d4b15dc8b227eada281a45acf57baa4f57e2eb8e8ef5529850d6776be61d832a",
+        "oneploom/project.py": "b9d84b771b7b048cc642847deb43aeaeba236857a8f1b04b5a2d0c95fef8bab1",
+        "oneploom/storage.py": "e4b122891016a308163b431c7a3114415d43ade9da196500bfc765526bd78a27",
+        "oneploom/windows.py": "e1003756ad153d8f06a5122ac460d57c38793003fa74b6f81d981f3791e3c740",
+        "oneploom/__init__.py": "0dcb2c6cee5929d2560d7e86793b6256325c1d56b53c9b45bdb3d9215a6b369b",
+        "tests/test_cli.py": "192833933306e7d4a9a88cd9f9a1558c497cbcec9b8ddeb61b7763c85c530a1a",
+        "tests/test_connection.py": "794e9203e367558f24bde11280f7b8932bc42cd01515184778cd9480a6ef985c",
+        "tests/test_files.py": "b980a2516f9989505cb9be35e36d4b7ae99b46b862d96b881b679c7fa70bf1f1",
+        "tests/test_file_creation.py": "8a6fdd10559d9fb93d6ba085ef7d6ea7ebce019c32a5ed2b917f350955461349",
+        "tests/test_file_rename.py": "2485bf83f62b9e75566eed464d9efba042c70231460267bbedca0cd1621b7f58",
+        "tests/test_process.py": "fb1719323a244586a267c0dafbfea309e3ea924a0141b334ecfa3fe834057e00",
+        "tests/test_project.py": "1ed3c37d3cf52dc08aca79e63e6e2f772e1582aeabfef290a6228b120266e08f",
+        "tests/test_runner.py": "1cf617f4865fcf9148a8b31b5c29e6daabdd7fcd66c08f441ac31b9448ecea0d",
+        "tests/test_storage.py": "171154585518afb04ec117d525326ff3ebd0b7a0a345e2660d00ad321f028914",
+        "tests/test_windows.py": "db6484ee4d88ab82d07ca56329e122ee3b498ad4631b898f2f21ce56085ee346",
+        "tests/__init__.py": "f4bb3129a7b15d720427dd7dfb7cacd8c71f9acf537b837626efcfcc38d067ec",
+        "tools/run_tests.py": "67b0dca462c51768c4a74b2f4728dbe7fe3a392a5b69ff0d797278681c283383"
+      },
+      "tests": 66,
+      "unittest_seconds": 1.577,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "label": "final-focused",
+      "exit_code": 0,
+      "elapsed_seconds": 1.5128749379946385,
+      "input_hashes": {
+        "oneploom/cli.py": "63fadd8cd4dfc62ce159674b49d620fb780364742f33d3d8f07201f27dae543e",
+        "oneploom/connection.py": "cdadf1132a5bb8d1cd31c805c1817d5d8e367ae4f8ce98f906a6e56e16261c71",
+        "oneploom/files.py": "774f8c8b4c57aa263922c5736f42532315b1b562c611235507696ea4123f861f",
+        "oneploom/project.py": "b9d84b771b7b048cc642847deb43aeaeba236857a8f1b04b5a2d0c95fef8bab1",
+        "oneploom/storage.py": "e4b122891016a308163b431c7a3114415d43ade9da196500bfc765526bd78a27",
+        "oneploom/windows.py": "e1003756ad153d8f06a5122ac460d57c38793003fa74b6f81d981f3791e3c740",
+        "oneploom/__init__.py": "0dcb2c6cee5929d2560d7e86793b6256325c1d56b53c9b45bdb3d9215a6b369b",
+        "tests/test_cli.py": "192833933306e7d4a9a88cd9f9a1558c497cbcec9b8ddeb61b7763c85c530a1a",
+        "tests/test_connection.py": "794e9203e367558f24bde11280f7b8932bc42cd01515184778cd9480a6ef985c",
+        "tests/test_files.py": "b980a2516f9989505cb9be35e36d4b7ae99b46b862d96b881b679c7fa70bf1f1",
+        "tests/test_file_creation.py": "c1c799293cd522d156a1b54fb49495ab9d83a4a27f938bf964a5a5b07c26a9b4",
+        "tests/test_file_rename.py": "2485bf83f62b9e75566eed464d9efba042c70231460267bbedca0cd1621b7f58",
+        "tests/test_process.py": "fb1719323a244586a267c0dafbfea309e3ea924a0141b334ecfa3fe834057e00",
+        "tests/test_project.py": "1ed3c37d3cf52dc08aca79e63e6e2f772e1582aeabfef290a6228b120266e08f",
+        "tests/test_runner.py": "1cf617f4865fcf9148a8b31b5c29e6daabdd7fcd66c08f441ac31b9448ecea0d",
+        "tests/test_storage.py": "171154585518afb04ec117d525326ff3ebd0b7a0a345e2660d00ad321f028914",
+        "tests/test_windows.py": "db6484ee4d88ab82d07ca56329e122ee3b498ad4631b898f2f21ce56085ee346",
+        "tests/__init__.py": "f4bb3129a7b15d720427dd7dfb7cacd8c71f9acf537b837626efcfcc38d067ec",
+        "tools/run_tests.py": "67b0dca462c51768c4a74b2f4728dbe7fe3a392a5b69ff0d797278681c283383"
+      },
+      "tests": 69,
+      "unittest_seconds": 1.487,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "label": "first-windows-tests",
+      "exit_code": 1,
+      "elapsed_seconds": 9.621514429003582,
+      "input_hashes": {
+        "oneploom/cli.py": "63fadd8cd4dfc62ce159674b49d620fb780364742f33d3d8f07201f27dae543e",
+        "oneploom/connection.py": "cdadf1132a5bb8d1cd31c805c1817d5d8e367ae4f8ce98f906a6e56e16261c71",
+        "oneploom/files.py": "774f8c8b4c57aa263922c5736f42532315b1b562c611235507696ea4123f861f",
+        "oneploom/project.py": "b9d84b771b7b048cc642847deb43aeaeba236857a8f1b04b5a2d0c95fef8bab1",
+        "oneploom/storage.py": "e4b122891016a308163b431c7a3114415d43ade9da196500bfc765526bd78a27",
+        "oneploom/windows.py": "e1003756ad153d8f06a5122ac460d57c38793003fa74b6f81d981f3791e3c740",
+        "oneploom/__init__.py": "0dcb2c6cee5929d2560d7e86793b6256325c1d56b53c9b45bdb3d9215a6b369b",
+        "tests/test_cli.py": "192833933306e7d4a9a88cd9f9a1558c497cbcec9b8ddeb61b7763c85c530a1a",
+        "tests/test_connection.py": "794e9203e367558f24bde11280f7b8932bc42cd01515184778cd9480a6ef985c",
+        "tests/test_files.py": "b980a2516f9989505cb9be35e36d4b7ae99b46b862d96b881b679c7fa70bf1f1",
+        "tests/test_file_creation.py": "c1c799293cd522d156a1b54fb49495ab9d83a4a27f938bf964a5a5b07c26a9b4",
+        "tests/test_file_rename.py": "2485bf83f62b9e75566eed464d9efba042c70231460267bbedca0cd1621b7f58",
+        "tests/test_process.py": "fb1719323a244586a267c0dafbfea309e3ea924a0141b334ecfa3fe834057e00",
+        "tests/test_project.py": "1ed3c37d3cf52dc08aca79e63e6e2f772e1582aeabfef290a6228b120266e08f",
+        "tests/test_runner.py": "1cf617f4865fcf9148a8b31b5c29e6daabdd7fcd66c08f441ac31b9448ecea0d",
+        "tests/test_storage.py": "171154585518afb04ec117d525326ff3ebd0b7a0a345e2660d00ad321f028914",
+        "tests/test_windows.py": "db6484ee4d88ab82d07ca56329e122ee3b498ad4631b898f2f21ce56085ee346",
+        "tests/__init__.py": "f4bb3129a7b15d720427dd7dfb7cacd8c71f9acf537b837626efcfcc38d067ec",
+        "tools/run_tests.py": "67b0dca462c51768c4a74b2f4728dbe7fe3a392a5b69ff0d797278681c283383"
+      },
+      "tests": 168,
+      "unittest_seconds": 9.904,
+      "failures": 0,
+      "errors": 1,
+      "skipped": 0
+    },
+    {
+      "label": "windows-tests",
+      "exit_code": 0,
+      "elapsed_seconds": 9.725062712997897,
+      "input_hashes": {
+        "oneploom/cli.py": "63fadd8cd4dfc62ce159674b49d620fb780364742f33d3d8f07201f27dae543e",
+        "oneploom/connection.py": "cdadf1132a5bb8d1cd31c805c1817d5d8e367ae4f8ce98f906a6e56e16261c71",
+        "oneploom/files.py": "774f8c8b4c57aa263922c5736f42532315b1b562c611235507696ea4123f861f",
+        "oneploom/project.py": "b9d84b771b7b048cc642847deb43aeaeba236857a8f1b04b5a2d0c95fef8bab1",
+        "oneploom/storage.py": "e4b122891016a308163b431c7a3114415d43ade9da196500bfc765526bd78a27",
+        "oneploom/windows.py": "e1003756ad153d8f06a5122ac460d57c38793003fa74b6f81d981f3791e3c740",
+        "oneploom/__init__.py": "0dcb2c6cee5929d2560d7e86793b6256325c1d56b53c9b45bdb3d9215a6b369b",
+        "tests/test_cli.py": "192833933306e7d4a9a88cd9f9a1558c497cbcec9b8ddeb61b7763c85c530a1a",
+        "tests/test_connection.py": "794e9203e367558f24bde11280f7b8932bc42cd01515184778cd9480a6ef985c",
+        "tests/test_files.py": "b980a2516f9989505cb9be35e36d4b7ae99b46b862d96b881b679c7fa70bf1f1",
+        "tests/test_file_creation.py": "2962750775b3862919028eabbaea56aa438736b2e33d39e726cd04d5770d709f",
+        "tests/test_file_rename.py": "2485bf83f62b9e75566eed464d9efba042c70231460267bbedca0cd1621b7f58",
+        "tests/test_process.py": "fb1719323a244586a267c0dafbfea309e3ea924a0141b334ecfa3fe834057e00",
+        "tests/test_project.py": "1ed3c37d3cf52dc08aca79e63e6e2f772e1582aeabfef290a6228b120266e08f",
+        "tests/test_runner.py": "1cf617f4865fcf9148a8b31b5c29e6daabdd7fcd66c08f441ac31b9448ecea0d",
+        "tests/test_storage.py": "171154585518afb04ec117d525326ff3ebd0b7a0a345e2660d00ad321f028914",
+        "tests/test_windows.py": "db6484ee4d88ab82d07ca56329e122ee3b498ad4631b898f2f21ce56085ee346",
+        "tests/__init__.py": "f4bb3129a7b15d720427dd7dfb7cacd8c71f9acf537b837626efcfcc38d067ec",
+        "tools/run_tests.py": "67b0dca462c51768c4a74b2f4728dbe7fe3a392a5b69ff0d797278681c283383"
+      },
+      "tests": 188,
+      "unittest_seconds": 10.268,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "label": "metadata-current",
+      "exit_code": 0,
+      "elapsed_seconds": 0.19388780200097244,
+      "input_hashes": {
+        "oneploom/files.py": "774f8c8b4c57aa263922c5736f42532315b1b562c611235507696ea4123f861f",
+        "oneploom/project.py": "b9d84b771b7b048cc642847deb43aeaeba236857a8f1b04b5a2d0c95fef8bab1",
+        "tests/test_file_rename.py": "2485bf83f62b9e75566eed464d9efba042c70231460267bbedca0cd1621b7f58"
+      },
+      "observation": {
+        "platform": "Windows-11-10.0.26300-SP0",
+        "python": "3.13.9",
+        "observations": [
+          {
+            "mode": "copy2",
+            "same": {
+              "body": true,
+              "ads": true,
+              "security": false,
+              "attributes": true,
+              "creation_ns": false,
+              "mtime_ns": true
+            },
+            "success": true
+          },
+          {
+            "mode": "CopyFileW",
+            "same": {
+              "body": true,
+              "ads": true,
+              "security": false,
+              "attributes": true,
+              "creation_ns": false,
+              "mtime_ns": true
+            },
+            "success": true
+          },
+          {
+            "mode": "BackupRead_BackupWrite",
+            "streams": [
+              {
+                "kind": 3,
+                "flags": 2,
+                "length": 148,
+                "name": ""
+              },
+              {
+                "kind": 1,
+                "flags": 0,
+                "length": 22,
+                "name": ""
+              },
+              {
+                "kind": 4,
+                "flags": 0,
+                "length": 22,
+                "name": ":oneploom-probe:$DATA"
+              }
+            ],
+            "same": {
+              "body": true,
+              "ads": true,
+              "security": true,
+              "attributes": false,
+              "creation_ns": false,
+              "mtime_ns": false
+            },
+            "success": true
+          },
+          {
+            "mode": "CopyFileW_protected_source",
+            "success": false,
+            "winerror": 32
+          }
+        ],
+        "sacl_query": {
+          "success": false,
+          "winerror": 1314
+        },
+        "source_preserved": {
+          "body": true,
+          "ads": true,
+          "security": true,
+          "attributes": true,
+          "creation_ns": true,
+          "mtime_ns": true
+        }
+      },
+      "probe_inputs_sha256": {
+        "probe_candidate.py": "3e5ff414f200b6765821b635d4ce0e94905b4fe6be8b5c6916d2eaa1fe442278",
+        "probe_metadata.py": "d8fb6419d6ad45725b662e9b24579dbc839fa1bcdb6861cb209ce4a9bccea8aa"
+      }
+    },
+    {
+      "label": "candidate-current",
+      "exit_code": 0,
+      "elapsed_seconds": 0.29358884699468035,
+      "input_hashes": {
+        "oneploom/files.py": "774f8c8b4c57aa263922c5736f42532315b1b562c611235507696ea4123f861f",
+        "oneploom/project.py": "b9d84b771b7b048cc642847deb43aeaeba236857a8f1b04b5a2d0c95fef8bab1",
+        "tests/test_file_rename.py": "2485bf83f62b9e75566eed464d9efba042c70231460267bbedca0cd1621b7f58"
+      },
+      "tests": 6,
+      "unittest_seconds": 0.084,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "observation": {
+        "platform": "Windows-11-10.0.26300-SP0",
+        "python": "3.13.9",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "observations": [
+          {
+            "case": "prepared_candidate",
+            "body_changed": true,
+            "ads_security_attributes_creation_preserved": true,
+            "mtime_updated": true,
+            "original_preserved": true
+          },
+          {
+            "case": "late_parent_junction",
+            "winerror": 1921
+          }
+        ]
+      },
+      "probe_inputs_sha256": {
+        "probe_candidate.py": "3e5ff414f200b6765821b635d4ce0e94905b4fe6be8b5c6916d2eaa1fe442278",
+        "probe_metadata.py": "d8fb6419d6ad45725b662e9b24579dbc839fa1bcdb6861cb209ce4a9bccea8aa"
+      }
+    },
+    {
+      "label": "named-constants",
+      "recorded_at": "2026-11-29T17:27:19.708680+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 13.33198523199826,
+      "input_hashes": {
+        "oneploom/cli.py": "63fadd8cd4dfc62ce159674b49d620fb780364742f33d3d8f07201f27dae543e",
+        "oneploom/connection.py": "cdadf1132a5bb8d1cd31c805c1817d5d8e367ae4f8ce98f906a6e56e16261c71",
+        "oneploom/files.py": "1da0a2271bb9438264261353216730cb9ffc38cc526afc1a21fad1f3db5e3551",
+        "oneploom/project.py": "b9d84b771b7b048cc642847deb43aeaeba236857a8f1b04b5a2d0c95fef8bab1",
+        "oneploom/storage.py": "e4b122891016a308163b431c7a3114415d43ade9da196500bfc765526bd78a27",
+        "oneploom/windows.py": "e1003756ad153d8f06a5122ac460d57c38793003fa74b6f81d981f3791e3c740",
+        "oneploom/__init__.py": "0dcb2c6cee5929d2560d7e86793b6256325c1d56b53c9b45bdb3d9215a6b369b",
+        "tests/test_cli.py": "192833933306e7d4a9a88cd9f9a1558c497cbcec9b8ddeb61b7763c85c530a1a",
+        "tests/test_connection.py": "794e9203e367558f24bde11280f7b8932bc42cd01515184778cd9480a6ef985c",
+        "tests/test_files.py": "713cb66837b03d6c7b92495d38766c4b467c54bedf1c27d4e3fe79318e688438",
+        "tests/test_file_creation.py": "dd2efdb15689f15163a41b3854386b2ca341091ccba726fa1b5df2ecd490dd3b",
+        "tests/test_file_rename.py": "520f6df05e20ffcc31c99da9dcda849be4d0fb8ea225b89b1e0a70c07e1ff8d6",
+        "tests/test_process.py": "fb1719323a244586a267c0dafbfea309e3ea924a0141b334ecfa3fe834057e00",
+        "tests/test_project.py": "1ed3c37d3cf52dc08aca79e63e6e2f772e1582aeabfef290a6228b120266e08f",
+        "tests/test_runner.py": "1cf617f4865fcf9148a8b31b5c29e6daabdd7fcd66c08f441ac31b9448ecea0d",
+        "tests/test_storage.py": "171154585518afb04ec117d525326ff3ebd0b7a0a345e2660d00ad321f028914",
+        "tests/test_windows.py": "db6484ee4d88ab82d07ca56329e122ee3b498ad4631b898f2f21ce56085ee346",
+        "tests/__init__.py": "f4bb3129a7b15d720427dd7dfb7cacd8c71f9acf537b837626efcfcc38d067ec",
+        "tools/run_tests.py": "67b0dca462c51768c4a74b2f4728dbe7fe3a392a5b69ff0d797278681c283383"
+      },
+      "tests": 188,
+      "unittest_seconds": 11.541,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "label": "separated-definitions",
+      "recorded_at": "2026-11-29T17:35:57.125758+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 12.880284734997986,
+      "input_hashes": {
+        "oneploom/cli.py": "63fadd8cd4dfc62ce159674b49d620fb780364742f33d3d8f07201f27dae543e",
+        "oneploom/connection.py": "cdadf1132a5bb8d1cd31c805c1817d5d8e367ae4f8ce98f906a6e56e16261c71",
+        "oneploom/files.py": "cbb5cf38417efc791cb1f0c92f27073d1076056c38435c7b611d0e7367969f77",
+        "oneploom/project.py": "b9d84b771b7b048cc642847deb43aeaeba236857a8f1b04b5a2d0c95fef8bab1",
+        "oneploom/storage.py": "e4b122891016a308163b431c7a3114415d43ade9da196500bfc765526bd78a27",
+        "oneploom/win32_constants.py": "b89892d10174228a2f9131916e4a3ffc6e6fab92a7cc6280a346fce3258a0e02",
+        "oneploom/windows.py": "e1003756ad153d8f06a5122ac460d57c38793003fa74b6f81d981f3791e3c740",
+        "oneploom/__init__.py": "0dcb2c6cee5929d2560d7e86793b6256325c1d56b53c9b45bdb3d9215a6b369b",
+        "tests/test_cli.py": "192833933306e7d4a9a88cd9f9a1558c497cbcec9b8ddeb61b7763c85c530a1a",
+        "tests/test_connection.py": "794e9203e367558f24bde11280f7b8932bc42cd01515184778cd9480a6ef985c",
+        "tests/test_files.py": "af6683f3988df7250cc16d4a6765d8903b5200ecff10251328dddeeaecfa6d5d",
+        "tests/test_file_creation.py": "211e4ebe0b469ce8cdfd4e5b0ab1ebd2798f430e2c7629e43aead25e56313e6b",
+        "tests/test_file_rename.py": "6f60dfc722558e29ab1a7b21cc1bbc2522d8d615e22f4adac32cb33e2582da41",
+        "tests/test_process.py": "fb1719323a244586a267c0dafbfea309e3ea924a0141b334ecfa3fe834057e00",
+        "tests/test_project.py": "1ed3c37d3cf52dc08aca79e63e6e2f772e1582aeabfef290a6228b120266e08f",
+        "tests/test_runner.py": "1cf617f4865fcf9148a8b31b5c29e6daabdd7fcd66c08f441ac31b9448ecea0d",
+        "tests/test_storage.py": "171154585518afb04ec117d525326ff3ebd0b7a0a345e2660d00ad321f028914",
+        "tests/test_windows.py": "db6484ee4d88ab82d07ca56329e122ee3b498ad4631b898f2f21ce56085ee346",
+        "tests/__init__.py": "f4bb3129a7b15d720427dd7dfb7cacd8c71f9acf537b837626efcfcc38d067ec",
+        "tools/run_tests.py": "67b0dca462c51768c4a74b2f4728dbe7fe3a392a5b69ff0d797278681c283383"
+      },
+      "tests": 188,
+      "unittest_seconds": 11.651,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "probe_sources_sha256": {
+    "probe_candidate.py": "3e5ff414f200b6765821b635d4ce0e94905b4fe6be8b5c6916d2eaa1fe442278",
+    "probe_metadata.py": "d8fb6419d6ad45725b662e9b24579dbc839fa1bcdb6861cb209ce4a9bccea8aa"
+  },
+  "log_sha256": "91dd9ef094c2125b95288752573399c7ddc96d607e47c71eb5c106ee3e466210",
+  "log_normalization": "Execution locations and trailing whitespace only; original results and counts retained."
+}
