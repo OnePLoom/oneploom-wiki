@@ -1,0 +1,269 @@
+original_backup
+test_default_label (__main__.SecurityProbe.test_default_label) ... ok
+test_explicit_low_label (__main__.SecurityProbe.test_explicit_low_label) ... ERROR
+test_explicit_medium_label (__main__.SecurityProbe.test_explicit_medium_label) ... ERROR
+
+======================================================================
+ERROR: test_explicit_low_label (__main__.SecurityProbe.test_explicit_low_label)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<experiment>\probe_security.py", line 100, in observe
+    after = metadata.snapshot(target)
+  File "<wiki-root>/evidence/experiments/recovery/2026-11-29_06-46-10-file-candidate\probe_metadata.py", line 55, in snapshot
+    return {"body": path.read_bytes(), "ads": extra,
+                    ~~~~~~~~~~~~~~~^^
+  File "<python-runtime>\Lib\pathlib\_abc.py", line 625, in read_bytes
+    with self.open(mode='rb') as f:
+         ~~~~~~~~~^^^^^^^^^^^
+  File "<python-runtime>\Lib\pathlib\_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: '<previous-experiment>\\work\\low-zc4a19g7\\candidate.json'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<experiment>\probe_security.py", line 130, in test_explicit_low_label
+    self.observe("low")
+    ~~~~~~~~~~~~^^^^^^^
+  File "<experiment>\probe_security.py", line 105, in observe
+    raise restore_error from error
+  File "<experiment>\probe_security.py", line 85, in observe
+    restore_backup(msvcrt.get_osfhandle(candidate.fileno()), payload, record)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<experiment>\probe_security.py", line 48, in restore_backup
+    raise ctypes.WinError(error)
+PermissionError: [WinError 5] �׼����� �źεǾ����ϴ�.
+
+======================================================================
+ERROR: test_explicit_medium_label (__main__.SecurityProbe.test_explicit_medium_label)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<experiment>\probe_security.py", line 100, in observe
+    after = metadata.snapshot(target)
+  File "<wiki-root>/evidence/experiments/recovery/2026-11-29_06-46-10-file-candidate\probe_metadata.py", line 55, in snapshot
+    return {"body": path.read_bytes(), "ads": extra,
+                    ~~~~~~~~~~~~~~~^^
+  File "<python-runtime>\Lib\pathlib\_abc.py", line 625, in read_bytes
+    with self.open(mode='rb') as f:
+         ~~~~~~~~~^^^^^^^^^^^
+  File "<python-runtime>\Lib\pathlib\_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: '<previous-experiment>\\work\\medium-aaobcw0u\\candidate.json'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<experiment>\probe_security.py", line 133, in test_explicit_medium_label
+    self.observe("medium")
+    ~~~~~~~~~~~~^^^^^^^^^^
+  File "<experiment>\probe_security.py", line 105, in observe
+    raise restore_error from error
+  File "<experiment>\probe_security.py", line 85, in observe
+    restore_backup(msvcrt.get_osfhandle(candidate.fileno()), payload, record)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<experiment>\probe_security.py", line 48, in restore_backup
+    raise ctypes.WinError(error)
+PermissionError: [WinError 5] �׼����� �źεǾ����ϴ�.
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.058s
+
+FAILED (errors=2)
+
+unconditional_security
+test_default_label (__main__.SeparateSecurityProbe.test_default_label) ... FAIL
+test_explicit_low_label (__main__.SeparateSecurityProbe.test_explicit_low_label) ... ok
+test_explicit_medium_label (__main__.SeparateSecurityProbe.test_explicit_medium_label) ... ok
+
+======================================================================
+FAIL: test_default_label (__main__.SeparateSecurityProbe.test_default_label)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<experiment>\probe_security.py", line 131, in test_default_label
+    self.observe("default")
+    ~~~~~~~~~~~~^^^^^^^^^^^
+  File "<experiment>\probe_separate_security.py", line 104, in observe
+    self.assertFalse(missing, f"preservation failed: {missing}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['owner_group_dacl_preserved', 'integrity_label_preserved'] is not false : preservation failed: ['owner_group_dacl_preserved', 'integrity_label_preserved']
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.069s
+
+FAILED (failures=1)
+
+selective_security
+test_default_label (__main__.SeparateSecurityProbe.test_default_label) ... ok
+test_explicit_low_label (__main__.SeparateSecurityProbe.test_explicit_low_label) ... ok
+test_explicit_medium_label (__main__.SeparateSecurityProbe.test_explicit_medium_label) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.057s
+
+OK
+
+inheritance_first
+test_default_label (probe_separate_security.SeparateSecurityProbe.test_default_label) ... ok
+test_explicit_low_label (probe_separate_security.SeparateSecurityProbe.test_explicit_low_label) ... ok
+test_explicit_medium_label (probe_separate_security.SeparateSecurityProbe.test_explicit_medium_label) ... ok
+test_custom_unprotected_dacl (__main__.InheritanceProbe.test_custom_unprotected_dacl) ... ok
+test_destination_parent_has_extra_inheritable_ace (__main__.InheritanceProbe.test_destination_parent_has_extra_inheritable_ace) ... FAIL
+test_protected_dacl (__main__.InheritanceProbe.test_protected_dacl) ... ok
+test_unlabelled_source_and_low_integrity_parent (__main__.InheritanceProbe.test_unlabelled_source_and_low_integrity_parent) ... FAIL
+
+======================================================================
+FAIL: test_destination_parent_has_extra_inheritable_ace (__main__.InheritanceProbe.test_destination_parent_has_extra_inheritable_ace)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<experiment>\probe_inheritance.py", line 62, in test_destination_parent_has_extra_inheritable_ace
+    self.observe("other-parent-acl", [("target", ["/grant", "*S-1-5-32-545:(OI)(CI)R"])])
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<experiment>\probe_inheritance.py", line 53, in observe
+    self.assertFalse([key for key, value in record.items() if value is False], record)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['owner_group_dacl_preserved'] is not false : {'case': 'other-parent-acl', 'source_preserved': True, 'body_updated': True, 'ads_preserved': True, 'owner_group_dacl_preserved': False, 'label_preserved': True}
+
+======================================================================
+FAIL: test_unlabelled_source_and_low_integrity_parent (__main__.InheritanceProbe.test_unlabelled_source_and_low_integrity_parent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<experiment>\probe_inheritance.py", line 65, in test_unlabelled_source_and_low_integrity_parent
+    self.observe("other-parent-label", [("target", ["/setintegritylevel", "(OI)(CI)L"])])
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<experiment>\probe_inheritance.py", line 53, in observe
+    self.assertFalse([key for key, value in record.items() if value is False], record)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['owner_group_dacl_preserved', 'label_preserved'] is not false : {'case': 'other-parent-label', 'source_preserved': True, 'body_updated': True, 'ads_preserved': True, 'owner_group_dacl_preserved': False, 'label_preserved': False}
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.148s
+
+FAILED (failures=2)
+
+native_comparison
+test_default_label (probe_separate_security.SeparateSecurityProbe.test_default_label) ... FAIL
+test_explicit_low_label (probe_separate_security.SeparateSecurityProbe.test_explicit_low_label) ... ok
+test_explicit_medium_label (probe_separate_security.SeparateSecurityProbe.test_explicit_medium_label) ... ok
+test_custom_unprotected_dacl (probe_inheritance.InheritanceProbe.test_custom_unprotected_dacl) ... FAIL
+test_destination_parent_has_extra_inheritable_ace (probe_inheritance.InheritanceProbe.test_destination_parent_has_extra_inheritable_ace) ... FAIL
+test_protected_dacl (probe_inheritance.InheritanceProbe.test_protected_dacl) ... FAIL
+test_unlabelled_source_and_low_integrity_parent (probe_inheritance.InheritanceProbe.test_unlabelled_source_and_low_integrity_parent) ... FAIL
+
+======================================================================
+FAIL: test_default_label (probe_separate_security.SeparateSecurityProbe.test_default_label)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<experiment>\probe_security.py", line 131, in test_default_label
+    self.observe("default")
+    ~~~~~~~~~~~~^^^^^^^^^^^
+  File "<experiment>\probe_separate_security.py", line 138, in observe
+    self.assertFalse(missing, f"preservation failed: {missing}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['owner_group_dacl_preserved', 'integrity_label_preserved'] is not false : preservation failed: ['owner_group_dacl_preserved', 'integrity_label_preserved']
+
+======================================================================
+FAIL: test_custom_unprotected_dacl (probe_inheritance.InheritanceProbe.test_custom_unprotected_dacl)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<experiment>\probe_inheritance.py", line 59, in test_custom_unprotected_dacl
+    self.observe("custom-dacl", [("source", ["/grant", "*S-1-5-32-545:R"])])
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<experiment>\probe_inheritance.py", line 53, in observe
+    self.assertFalse([key for key, value in record.items() if value is False], record)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['label_preserved'] is not false : {'case': 'custom-dacl', 'source_preserved': True, 'body_updated': True, 'ads_preserved': True, 'owner_group_dacl_preserved': True, 'label_preserved': False}
+
+======================================================================
+FAIL: test_destination_parent_has_extra_inheritable_ace (probe_inheritance.InheritanceProbe.test_destination_parent_has_extra_inheritable_ace)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<experiment>\probe_inheritance.py", line 62, in test_destination_parent_has_extra_inheritable_ace
+    self.observe("other-parent-acl", [("target", ["/grant", "*S-1-5-32-545:(OI)(CI)R"])])
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<experiment>\probe_inheritance.py", line 53, in observe
+    self.assertFalse([key for key, value in record.items() if value is False], record)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['owner_group_dacl_preserved', 'label_preserved'] is not false : {'case': 'other-parent-acl', 'source_preserved': True, 'body_updated': True, 'ads_preserved': True, 'owner_group_dacl_preserved': False, 'label_preserved': False}
+
+======================================================================
+FAIL: test_protected_dacl (probe_inheritance.InheritanceProbe.test_protected_dacl)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<experiment>\probe_inheritance.py", line 56, in test_protected_dacl
+    self.observe("protected-dacl", [("source", ["/inheritance:d"])])
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<experiment>\probe_inheritance.py", line 53, in observe
+    self.assertFalse([key for key, value in record.items() if value is False], record)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['label_preserved'] is not false : {'case': 'protected-dacl', 'source_preserved': True, 'body_updated': True, 'ads_preserved': True, 'owner_group_dacl_preserved': True, 'label_preserved': False}
+
+======================================================================
+FAIL: test_unlabelled_source_and_low_integrity_parent (probe_inheritance.InheritanceProbe.test_unlabelled_source_and_low_integrity_parent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<experiment>\probe_inheritance.py", line 65, in test_unlabelled_source_and_low_integrity_parent
+    self.observe("other-parent-label", [("target", ["/setintegritylevel", "(OI)(CI)L"])])
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<experiment>\probe_inheritance.py", line 53, in observe
+    self.assertFalse([key for key, value in record.items() if value is False], record)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['owner_group_dacl_preserved', 'label_preserved'] is not false : {'case': 'other-parent-label', 'source_preserved': True, 'body_updated': True, 'ads_preserved': True, 'owner_group_dacl_preserved': False, 'label_preserved': False}
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.143s
+
+FAILED (failures=5)
+
+inheritance_recheck
+test_default_label (probe_separate_security.SeparateSecurityProbe.test_default_label) ... ok
+test_explicit_low_label (probe_separate_security.SeparateSecurityProbe.test_explicit_low_label) ... ok
+test_explicit_medium_label (probe_separate_security.SeparateSecurityProbe.test_explicit_medium_label) ... ok
+test_custom_unprotected_dacl (__main__.InheritanceProbe.test_custom_unprotected_dacl) ... ok
+test_destination_parent_has_extra_inheritable_ace (__main__.InheritanceProbe.test_destination_parent_has_extra_inheritable_ace) ... FAIL
+test_protected_dacl (__main__.InheritanceProbe.test_protected_dacl) ... ok
+test_unlabelled_source_and_low_integrity_parent (__main__.InheritanceProbe.test_unlabelled_source_and_low_integrity_parent) ... FAIL
+
+======================================================================
+FAIL: test_destination_parent_has_extra_inheritable_ace (__main__.InheritanceProbe.test_destination_parent_has_extra_inheritable_ace)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<experiment>\probe_inheritance.py", line 68, in test_destination_parent_has_extra_inheritable_ace
+    self.observe("other-parent-acl", [("target", ["/grant", "*S-1-5-32-545:(OI)(CI)R"])])
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<experiment>\probe_inheritance.py", line 59, in observe
+    self.assertFalse([key for key, value in record.items() if value is False], record)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['owner_group_dacl_preserved'] is not false : {'case': 'other-parent-acl', 'source_preserved': True, 'body_updated': True, 'ads_preserved': True, 'owner_group_dacl_preserved': False, 'label_preserved': True}
+
+======================================================================
+FAIL: test_unlabelled_source_and_low_integrity_parent (__main__.InheritanceProbe.test_unlabelled_source_and_low_integrity_parent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<experiment>\probe_inheritance.py", line 71, in test_unlabelled_source_and_low_integrity_parent
+    self.observe("other-parent-label", [("target", ["/setintegritylevel", "(OI)(CI)L"])])
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<experiment>\probe_inheritance.py", line 59, in observe
+    self.assertFalse([key for key, value in record.items() if value is False], record)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['owner_group_dacl_preserved', 'label_preserved'] is not false : {'case': 'other-parent-label', 'source_preserved': True, 'body_updated': True, 'ads_preserved': True, 'owner_group_dacl_preserved': False, 'label_preserved': False}
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.145s
+
+FAILED (failures=2)
+
+guard_check
+test_default_label (__main__.GuardSecurityProbe.test_default_label) ... ok
+test_explicit_low_label (__main__.GuardSecurityProbe.test_explicit_low_label) ... ok
+test_explicit_medium_label (__main__.GuardSecurityProbe.test_explicit_medium_label) ... ok
+test_custom_unprotected_dacl (__main__.GuardInheritanceProbe.test_custom_unprotected_dacl) ... ok
+test_destination_parent_has_extra_inheritable_ace (__main__.GuardInheritanceProbe.test_destination_parent_has_extra_inheritable_ace) ... ok
+test_protected_dacl (__main__.GuardInheritanceProbe.test_protected_dacl) ... ok
+test_unlabelled_source_and_low_integrity_parent (__main__.GuardInheritanceProbe.test_unlabelled_source_and_low_integrity_parent) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.130s
+
+OK
