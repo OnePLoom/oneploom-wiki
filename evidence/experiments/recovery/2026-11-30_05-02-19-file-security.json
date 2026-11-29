@@ -1,0 +1,729 @@
+{
+  "boundary": "합성 Windows API 비교. 제품 연결 저장 또는 전체 복구 완료가 아니다.",
+  "code_commit": "8722be0063aa3cef266a02c1275488242bb7207a",
+  "runs": [
+    {
+      "id": "original_backup",
+      "exit_code": 1,
+      "observed": {
+        "platform": "Windows-11-10.0.26300-SP0",
+        "python": "3.13.9",
+        "tests": 3,
+        "errors": 2,
+        "failures": 0,
+        "skipped": 0,
+        "observations": [
+          {
+            "case": "default",
+            "source_label_bytes": 20,
+            "sacl_query": {
+              "success": false,
+              "winerror": 1314
+            },
+            "restore": {
+              "success": true,
+              "winerror": null,
+              "written": 290,
+              "requested": 290
+            },
+            "restore_cleanup": {
+              "success": true,
+              "winerror": null
+            },
+            "source_preserved": true,
+            "body_updated": true,
+            "ads_preserved": true,
+            "owner_group_dacl_preserved": true,
+            "integrity_label_preserved": true,
+            "source_label_sha256": "ac078af74e2c2a415e27de71981014fad5e30e106b1ca055c95da822e7c9c025",
+            "candidate_label_sha256": "ac078af74e2c2a415e27de71981014fad5e30e106b1ca055c95da822e7c9c025"
+          },
+          {
+            "case": "low",
+            "source_label_bytes": 48,
+            "sacl_query": {
+              "success": false,
+              "winerror": 1314
+            },
+            "restore": {
+              "success": false,
+              "winerror": 5,
+              "written": 297,
+              "requested": 318
+            },
+            "restore_cleanup": {
+              "success": true,
+              "winerror": null
+            },
+            "source_preserved": true,
+            "candidate_read": {
+              "success": false,
+              "errno": 13,
+              "winerror": null
+            }
+          },
+          {
+            "case": "medium",
+            "source_label_bytes": 48,
+            "sacl_query": {
+              "success": false,
+              "winerror": 1314
+            },
+            "restore": {
+              "success": false,
+              "winerror": 5,
+              "written": 297,
+              "requested": 318
+            },
+            "restore_cleanup": {
+              "success": true,
+              "winerror": null
+            },
+            "source_preserved": true,
+            "candidate_read": {
+              "success": false,
+              "errno": 13,
+              "winerror": null
+            }
+          }
+        ]
+      },
+      "input_hashes": {
+        "probe_security.py": "9e6373140f981355ef2738311e01f5ebcc2f71131a7a70f22650fe423872c10d"
+      },
+      "elapsed_seconds": 0.292544160001853,
+      "started": null
+    },
+    {
+      "id": "unconditional_security",
+      "exit_code": 1,
+      "observed": {
+        "platform": "Windows-11-10.0.26300-SP0",
+        "python": "3.13.9",
+        "tests": 3,
+        "errors": 0,
+        "failures": 1,
+        "skipped": 0,
+        "observations": [
+          {
+            "case": "default",
+            "source_label_bytes": 20,
+            "sacl_query": {
+              "success": false,
+              "winerror": 1314
+            },
+            "data_copy": true,
+            "security_copy": true,
+            "source_preserved": true,
+            "body_updated": true,
+            "ads_preserved": true,
+            "owner_group_dacl_preserved": false,
+            "integrity_label_preserved": false,
+            "source_label_sha256": "ac078af74e2c2a415e27de71981014fad5e30e106b1ca055c95da822e7c9c025",
+            "candidate_label_sha256": "73708a30029eebefde4fd54821a00170803a8f843d025eb75973bcb298e07ed9"
+          },
+          {
+            "case": "low",
+            "source_label_bytes": 48,
+            "sacl_query": {
+              "success": false,
+              "winerror": 1314
+            },
+            "data_copy": true,
+            "security_copy": true,
+            "source_preserved": true,
+            "body_updated": true,
+            "ads_preserved": true,
+            "owner_group_dacl_preserved": true,
+            "integrity_label_preserved": true,
+            "source_label_sha256": "07b56526aab0dcf1fa3acdfcc627438eec36b85e6cda7b85e76a310cc38524d4",
+            "candidate_label_sha256": "07b56526aab0dcf1fa3acdfcc627438eec36b85e6cda7b85e76a310cc38524d4"
+          },
+          {
+            "case": "medium",
+            "source_label_bytes": 48,
+            "sacl_query": {
+              "success": false,
+              "winerror": 1314
+            },
+            "data_copy": true,
+            "security_copy": true,
+            "source_preserved": true,
+            "body_updated": true,
+            "ads_preserved": true,
+            "owner_group_dacl_preserved": true,
+            "integrity_label_preserved": true,
+            "source_label_sha256": "5f79c6fe140acb78d9bdac3c5878c7417b89d6420de6f7fa347d2e3c96679ebf",
+            "candidate_label_sha256": "5f79c6fe140acb78d9bdac3c5878c7417b89d6420de6f7fa347d2e3c96679ebf"
+          }
+        ]
+      },
+      "input_hashes": {
+        "probe_security.py": "7dd6e8afd585f2c556ad34257ff44a7039c7cb7b90cd97e9929e72278327de9b",
+        "security_flags.py": "b543a082658fa2d4aeb906e5488c2fc32b6f539389580638b6415ace976cf5e0",
+        "probe_separate_security.py": "42aa78bfea552e27f0a5c3c26b57e8e0c475e3efb23d80873e7d739463cf499b"
+      },
+      "elapsed_seconds": 0.34197212399885757,
+      "started": null
+    },
+    {
+      "id": "selective_security",
+      "exit_code": 0,
+      "observed": {
+        "platform": "Windows-11-10.0.26300-SP0",
+        "python": "3.13.9",
+        "tests": 3,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "observations": [
+          {
+            "case": "default",
+            "source_label_bytes": 20,
+            "sacl_query": {
+              "success": false,
+              "winerror": 1314
+            },
+            "data_copy": true,
+            "security_copy": true,
+            "source_preserved": true,
+            "body_updated": true,
+            "ads_preserved": true,
+            "owner_group_dacl_preserved": true,
+            "integrity_label_preserved": true,
+            "source_label_sha256": "ac078af74e2c2a415e27de71981014fad5e30e106b1ca055c95da822e7c9c025",
+            "candidate_label_sha256": "ac078af74e2c2a415e27de71981014fad5e30e106b1ca055c95da822e7c9c025"
+          },
+          {
+            "case": "low",
+            "source_label_bytes": 48,
+            "sacl_query": {
+              "success": false,
+              "winerror": 1314
+            },
+            "data_copy": true,
+            "security_copy": true,
+            "source_preserved": true,
+            "body_updated": true,
+            "ads_preserved": true,
+            "owner_group_dacl_preserved": true,
+            "integrity_label_preserved": true,
+            "source_label_sha256": "07b56526aab0dcf1fa3acdfcc627438eec36b85e6cda7b85e76a310cc38524d4",
+            "candidate_label_sha256": "07b56526aab0dcf1fa3acdfcc627438eec36b85e6cda7b85e76a310cc38524d4"
+          },
+          {
+            "case": "medium",
+            "source_label_bytes": 48,
+            "sacl_query": {
+              "success": false,
+              "winerror": 1314
+            },
+            "data_copy": true,
+            "security_copy": true,
+            "source_preserved": true,
+            "body_updated": true,
+            "ads_preserved": true,
+            "owner_group_dacl_preserved": true,
+            "integrity_label_preserved": true,
+            "source_label_sha256": "5f79c6fe140acb78d9bdac3c5878c7417b89d6420de6f7fa347d2e3c96679ebf",
+            "candidate_label_sha256": "5f79c6fe140acb78d9bdac3c5878c7417b89d6420de6f7fa347d2e3c96679ebf"
+          }
+        ]
+      },
+      "input_hashes": {
+        "probe_security.py": "7dd6e8afd585f2c556ad34257ff44a7039c7cb7b90cd97e9929e72278327de9b",
+        "probe_separate_security.py": "71599de378f5d2723b1b75da346a6b9fd56d7539b54cdb08fea5e1865f6072a7",
+        "security_flags.py": "b543a082658fa2d4aeb906e5488c2fc32b6f539389580638b6415ace976cf5e0"
+      },
+      "elapsed_seconds": 0.2855089599979692,
+      "started": "2026-11-30T05:08:02.093960+09:00"
+    },
+    {
+      "id": "inheritance_first",
+      "exit_code": 1,
+      "observed": {
+        "platform": "Windows-11-10.0.26300-SP0",
+        "python": "3.13.9",
+        "tests": 7,
+        "errors": 0,
+        "failures": 2,
+        "skipped": 0,
+        "observations": [
+          {
+            "case": "default",
+            "source_label_bytes": 20,
+            "sacl_query": {
+              "success": false,
+              "winerror": 1314
+            },
+            "data_copy": true,
+            "security_copy": true,
+            "source_preserved": true,
+            "body_updated": true,
+            "ads_preserved": true,
+            "owner_group_dacl_preserved": true,
+            "integrity_label_preserved": true,
+            "source_label_sha256": "ac078af74e2c2a415e27de71981014fad5e30e106b1ca055c95da822e7c9c025",
+            "candidate_label_sha256": "ac078af74e2c2a415e27de71981014fad5e30e106b1ca055c95da822e7c9c025"
+          },
+          {
+            "case": "low",
+            "source_label_bytes": 48,
+            "sacl_query": {
+              "success": false,
+              "winerror": 1314
+            },
+            "data_copy": true,
+            "security_copy": true,
+            "source_preserved": true,
+            "body_updated": true,
+            "ads_preserved": true,
+            "owner_group_dacl_preserved": true,
+            "integrity_label_preserved": true,
+            "source_label_sha256": "07b56526aab0dcf1fa3acdfcc627438eec36b85e6cda7b85e76a310cc38524d4",
+            "candidate_label_sha256": "07b56526aab0dcf1fa3acdfcc627438eec36b85e6cda7b85e76a310cc38524d4"
+          },
+          {
+            "case": "medium",
+            "source_label_bytes": 48,
+            "sacl_query": {
+              "success": false,
+              "winerror": 1314
+            },
+            "data_copy": true,
+            "security_copy": true,
+            "source_preserved": true,
+            "body_updated": true,
+            "ads_preserved": true,
+            "owner_group_dacl_preserved": true,
+            "integrity_label_preserved": true,
+            "source_label_sha256": "5f79c6fe140acb78d9bdac3c5878c7417b89d6420de6f7fa347d2e3c96679ebf",
+            "candidate_label_sha256": "5f79c6fe140acb78d9bdac3c5878c7417b89d6420de6f7fa347d2e3c96679ebf"
+          },
+          {
+            "case": "custom-dacl",
+            "source_preserved": true,
+            "body_updated": true,
+            "ads_preserved": true,
+            "owner_group_dacl_preserved": true,
+            "label_preserved": true
+          },
+          {
+            "case": "other-parent-acl",
+            "source_preserved": true,
+            "body_updated": true,
+            "ads_preserved": true,
+            "owner_group_dacl_preserved": false,
+            "label_preserved": true
+          },
+          {
+            "case": "protected-dacl",
+            "source_preserved": true,
+            "body_updated": true,
+            "ads_preserved": true,
+            "owner_group_dacl_preserved": true,
+            "label_preserved": true
+          },
+          {
+            "case": "other-parent-label",
+            "source_preserved": true,
+            "body_updated": true,
+            "ads_preserved": true,
+            "owner_group_dacl_preserved": false,
+            "label_preserved": false
+          }
+        ]
+      },
+      "input_hashes": {
+        "probe_inheritance.py": "2ace0e2dd6c5a317b52b33bebd20ecd3177e00a9ea7ee4b0a4e86d6e75eabcb9",
+        "probe_security.py": "7dd6e8afd585f2c556ad34257ff44a7039c7cb7b90cd97e9929e72278327de9b",
+        "probe_separate_security.py": "71599de378f5d2723b1b75da346a6b9fd56d7539b54cdb08fea5e1865f6072a7",
+        "security_flags.py": "b543a082658fa2d4aeb906e5488c2fc32b6f539389580638b6415ace976cf5e0"
+      },
+      "elapsed_seconds": 0.4201310110001941,
+      "started": "2026-11-30T05:09:57.168248+09:00"
+    },
+    {
+      "id": "native_comparison",
+      "exit_code": 1,
+      "observed": {
+        "platform": "Windows-11-10.0.26300-SP0",
+        "python": "3.13.9",
+        "tests": 7,
+        "errors": 0,
+        "failures": 5,
+        "skipped": 0,
+        "observations": [
+          {
+            "case": "default",
+            "source_label_bytes": 20,
+            "sacl_query": {
+              "success": false,
+              "winerror": 1314
+            },
+            "data_copy": true,
+            "security_copy": true,
+            "source_preserved": true,
+            "body_updated": true,
+            "ads_preserved": true,
+            "owner_group_dacl_preserved": false,
+            "integrity_label_preserved": false,
+            "source_label_sha256": "ac078af74e2c2a415e27de71981014fad5e30e106b1ca055c95da822e7c9c025",
+            "candidate_label_sha256": "4c9d28c3789bd1e8c180ceecbe2eb243f137f0493b1449c6e7158d0bb4e5df98"
+          },
+          {
+            "case": "low",
+            "source_label_bytes": 48,
+            "sacl_query": {
+              "success": false,
+              "winerror": 1314
+            },
+            "data_copy": true,
+            "security_copy": true,
+            "source_preserved": true,
+            "body_updated": true,
+            "ads_preserved": true,
+            "owner_group_dacl_preserved": true,
+            "integrity_label_preserved": true,
+            "source_label_sha256": "07b56526aab0dcf1fa3acdfcc627438eec36b85e6cda7b85e76a310cc38524d4",
+            "candidate_label_sha256": "07b56526aab0dcf1fa3acdfcc627438eec36b85e6cda7b85e76a310cc38524d4"
+          },
+          {
+            "case": "medium",
+            "source_label_bytes": 48,
+            "sacl_query": {
+              "success": false,
+              "winerror": 1314
+            },
+            "data_copy": true,
+            "security_copy": true,
+            "source_preserved": true,
+            "body_updated": true,
+            "ads_preserved": true,
+            "owner_group_dacl_preserved": true,
+            "integrity_label_preserved": true,
+            "source_label_sha256": "5f79c6fe140acb78d9bdac3c5878c7417b89d6420de6f7fa347d2e3c96679ebf",
+            "candidate_label_sha256": "5f79c6fe140acb78d9bdac3c5878c7417b89d6420de6f7fa347d2e3c96679ebf"
+          },
+          {
+            "case": "custom-dacl",
+            "source_preserved": true,
+            "body_updated": true,
+            "ads_preserved": true,
+            "owner_group_dacl_preserved": true,
+            "label_preserved": false
+          },
+          {
+            "case": "other-parent-acl",
+            "source_preserved": true,
+            "body_updated": true,
+            "ads_preserved": true,
+            "owner_group_dacl_preserved": false,
+            "label_preserved": false
+          },
+          {
+            "case": "protected-dacl",
+            "source_preserved": true,
+            "body_updated": true,
+            "ads_preserved": true,
+            "owner_group_dacl_preserved": true,
+            "label_preserved": false
+          },
+          {
+            "case": "other-parent-label",
+            "source_preserved": true,
+            "body_updated": true,
+            "ads_preserved": true,
+            "owner_group_dacl_preserved": false,
+            "label_preserved": false
+          }
+        ]
+      },
+      "input_hashes": {
+        "inspect_inheritance.py": "761fc4959666a0f668a8ae4829d078beead27476c520d3492fe3be88dd441bd3",
+        "probe_inheritance.py": "2ace0e2dd6c5a317b52b33bebd20ecd3177e00a9ea7ee4b0a4e86d6e75eabcb9",
+        "probe_native_security.py": "011c9bf1e8851813708600c51f3103e5d40a20d9e3fe574273ead93ab04aedde",
+        "probe_security.py": "7dd6e8afd585f2c556ad34257ff44a7039c7cb7b90cd97e9929e72278327de9b",
+        "probe_separate_security.py": "71599de378f5d2723b1b75da346a6b9fd56d7539b54cdb08fea5e1865f6072a7",
+        "security_flags.py": "186127d2043c3f48311fccc2610f2646ce6def0ba526b3e76782b86f39f67a5b"
+      },
+      "elapsed_seconds": 0.3706474900027388,
+      "started": "2026-11-30T05:16:05.409743+09:00"
+    },
+    {
+      "id": "inheritance_recheck",
+      "exit_code": 1,
+      "observed": {
+        "platform": "Windows-11-10.0.26300-SP0",
+        "python": "3.13.9",
+        "tests": 7,
+        "errors": 0,
+        "failures": 2,
+        "skipped": 0,
+        "observations": [
+          {
+            "case": "default",
+            "source_label_bytes": 20,
+            "sacl_query": {
+              "success": false,
+              "winerror": 1314
+            },
+            "data_copy": true,
+            "security_copy": true,
+            "source_preserved": true,
+            "body_updated": true,
+            "ads_preserved": true,
+            "owner_group_dacl_preserved": true,
+            "integrity_label_preserved": true,
+            "source_label_sha256": "ac078af74e2c2a415e27de71981014fad5e30e106b1ca055c95da822e7c9c025",
+            "candidate_label_sha256": "ac078af74e2c2a415e27de71981014fad5e30e106b1ca055c95da822e7c9c025"
+          },
+          {
+            "case": "low",
+            "source_label_bytes": 48,
+            "sacl_query": {
+              "success": false,
+              "winerror": 1314
+            },
+            "data_copy": true,
+            "security_copy": true,
+            "source_preserved": true,
+            "body_updated": true,
+            "ads_preserved": true,
+            "owner_group_dacl_preserved": true,
+            "integrity_label_preserved": true,
+            "source_label_sha256": "07b56526aab0dcf1fa3acdfcc627438eec36b85e6cda7b85e76a310cc38524d4",
+            "candidate_label_sha256": "07b56526aab0dcf1fa3acdfcc627438eec36b85e6cda7b85e76a310cc38524d4"
+          },
+          {
+            "case": "medium",
+            "source_label_bytes": 48,
+            "sacl_query": {
+              "success": false,
+              "winerror": 1314
+            },
+            "data_copy": true,
+            "security_copy": true,
+            "source_preserved": true,
+            "body_updated": true,
+            "ads_preserved": true,
+            "owner_group_dacl_preserved": true,
+            "integrity_label_preserved": true,
+            "source_label_sha256": "5f79c6fe140acb78d9bdac3c5878c7417b89d6420de6f7fa347d2e3c96679ebf",
+            "candidate_label_sha256": "5f79c6fe140acb78d9bdac3c5878c7417b89d6420de6f7fa347d2e3c96679ebf"
+          },
+          {
+            "case": "custom-dacl",
+            "source_preserved": true,
+            "body_updated": true,
+            "ads_preserved": true,
+            "owner_group_dacl_preserved": true,
+            "label_preserved": true
+          },
+          {
+            "case": "other-parent-acl",
+            "source_preserved": true,
+            "body_updated": true,
+            "ads_preserved": true,
+            "owner_group_dacl_preserved": false,
+            "label_preserved": true
+          },
+          {
+            "case": "protected-dacl",
+            "source_preserved": true,
+            "body_updated": true,
+            "ads_preserved": true,
+            "owner_group_dacl_preserved": true,
+            "label_preserved": true
+          },
+          {
+            "case": "other-parent-label",
+            "source_preserved": true,
+            "body_updated": true,
+            "ads_preserved": true,
+            "owner_group_dacl_preserved": false,
+            "label_preserved": false
+          }
+        ]
+      },
+      "input_hashes": {
+        "inspect_inheritance.py": "761fc4959666a0f668a8ae4829d078beead27476c520d3492fe3be88dd441bd3",
+        "probe_inheritance-first.py": "2ace0e2dd6c5a317b52b33bebd20ecd3177e00a9ea7ee4b0a4e86d6e75eabcb9",
+        "probe_inheritance.py": "f4e9a3cb0e3e33678a230ce95b7d51b34691d779eb2d76773703f861d5fbed37",
+        "probe_native_security.py": "011c9bf1e8851813708600c51f3103e5d40a20d9e3fe574273ead93ab04aedde",
+        "probe_security.py": "7dd6e8afd585f2c556ad34257ff44a7039c7cb7b90cd97e9929e72278327de9b",
+        "probe_security_guard.py": "437247d85d762bde64e9b3cfeae952e9c4829de2f99455ea5b2059b45f619d84",
+        "probe_separate_security.py": "71599de378f5d2723b1b75da346a6b9fd56d7539b54cdb08fea5e1865f6072a7",
+        "security_flags.py": "186127d2043c3f48311fccc2610f2646ce6def0ba526b3e76782b86f39f67a5b"
+      },
+      "elapsed_seconds": 0.40176427899859846,
+      "started": "2026-11-30T05:17:48.477227+09:00"
+    },
+    {
+      "id": "guard_check",
+      "exit_code": 0,
+      "observed": {
+        "platform": "Windows-11-10.0.26300-SP0",
+        "python": "3.13.9",
+        "tests": 7,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "observations": [
+          {
+            "case": "default",
+            "source_label_bytes": 20,
+            "sacl_query": {
+              "success": false,
+              "winerror": 1314
+            },
+            "security_checked_before_data": true,
+            "source_preserved": true,
+            "body_updated": true,
+            "ads_preserved": true,
+            "owner_group_dacl_preserved": true,
+            "integrity_label_preserved": true,
+            "source_label_sha256": "ac078af74e2c2a415e27de71981014fad5e30e106b1ca055c95da822e7c9c025",
+            "candidate_label_sha256": "ac078af74e2c2a415e27de71981014fad5e30e106b1ca055c95da822e7c9c025"
+          },
+          {
+            "case": "low",
+            "source_label_bytes": 48,
+            "sacl_query": {
+              "success": false,
+              "winerror": 1314
+            },
+            "security_checked_before_data": true,
+            "source_preserved": true,
+            "body_updated": true,
+            "ads_preserved": true,
+            "owner_group_dacl_preserved": true,
+            "integrity_label_preserved": true,
+            "source_label_sha256": "07b56526aab0dcf1fa3acdfcc627438eec36b85e6cda7b85e76a310cc38524d4",
+            "candidate_label_sha256": "07b56526aab0dcf1fa3acdfcc627438eec36b85e6cda7b85e76a310cc38524d4"
+          },
+          {
+            "case": "medium",
+            "source_label_bytes": 48,
+            "sacl_query": {
+              "success": false,
+              "winerror": 1314
+            },
+            "security_checked_before_data": true,
+            "source_preserved": true,
+            "body_updated": true,
+            "ads_preserved": true,
+            "owner_group_dacl_preserved": true,
+            "integrity_label_preserved": true,
+            "source_label_sha256": "5f79c6fe140acb78d9bdac3c5878c7417b89d6420de6f7fa347d2e3c96679ebf",
+            "candidate_label_sha256": "5f79c6fe140acb78d9bdac3c5878c7417b89d6420de6f7fa347d2e3c96679ebf"
+          },
+          {
+            "case": "custom-dacl",
+            "source_preserved": true,
+            "body_updated": true,
+            "ads_preserved": true,
+            "owner_group_dacl_preserved": true,
+            "label_preserved": true
+          },
+          {
+            "case": "other-parent-acl",
+            "source_preserved": true,
+            "rejected_before_data": true,
+            "no_extra_stream": true
+          },
+          {
+            "case": "protected-dacl",
+            "source_preserved": true,
+            "body_updated": true,
+            "ads_preserved": true,
+            "owner_group_dacl_preserved": true,
+            "label_preserved": true
+          },
+          {
+            "case": "other-parent-label",
+            "source_preserved": true,
+            "rejected_before_data": true,
+            "no_extra_stream": true
+          }
+        ]
+      },
+      "input_hashes": {
+        "inspect_inheritance.py": "761fc4959666a0f668a8ae4829d078beead27476c520d3492fe3be88dd441bd3",
+        "probe_inheritance-first.py": "2ace0e2dd6c5a317b52b33bebd20ecd3177e00a9ea7ee4b0a4e86d6e75eabcb9",
+        "probe_inheritance.py": "f4e9a3cb0e3e33678a230ce95b7d51b34691d779eb2d76773703f861d5fbed37",
+        "probe_native_security.py": "011c9bf1e8851813708600c51f3103e5d40a20d9e3fe574273ead93ab04aedde",
+        "probe_security.py": "7dd6e8afd585f2c556ad34257ff44a7039c7cb7b90cd97e9929e72278327de9b",
+        "probe_security_guard.py": "437247d85d762bde64e9b3cfeae952e9c4829de2f99455ea5b2059b45f619d84",
+        "probe_separate_security.py": "71599de378f5d2723b1b75da346a6b9fd56d7539b54cdb08fea5e1865f6072a7",
+        "security_flags.py": "186127d2043c3f48311fccc2610f2646ce6def0ba526b3e76782b86f39f67a5b"
+      },
+      "elapsed_seconds": 0.3384070729953237,
+      "started": "2026-11-30T05:17:48.911410+09:00"
+    }
+  ],
+  "components": [
+    {
+      "case": "other-parent-acl",
+      "components": {
+        "owner": {
+          "equal": true,
+          "source": "O:<SID>",
+          "candidate": "O:<SID>"
+        },
+        "group": {
+          "equal": true,
+          "source": "G:<SID>",
+          "candidate": "G:<SID>"
+        },
+        "dacl": {
+          "equal": false,
+          "source": "D:(A;;FA;;;SY)(A;;FA;;;BA)(A;;FA;;;OW)",
+          "candidate": "D:AI(A;ID;FR;;;BU)(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;OW)"
+        },
+        "label": {
+          "equal": true,
+          "source": "",
+          "candidate": ""
+        }
+      }
+    },
+    {
+      "case": "other-parent-label",
+      "components": {
+        "owner": {
+          "equal": true,
+          "source": "O:<SID>",
+          "candidate": "O:<SID>"
+        },
+        "group": {
+          "equal": true,
+          "source": "G:<SID>",
+          "candidate": "G:<SID>"
+        },
+        "dacl": {
+          "equal": false,
+          "source": "D:(A;;FA;;;SY)(A;;FA;;;BA)(A;;FA;;;OW)",
+          "candidate": "D:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;OW)"
+        },
+        "label": {
+          "equal": false,
+          "source": "",
+          "candidate": "S:PAINO_ACCESS_CONTROL"
+        }
+      }
+    }
+  ],
+  "published_source_sha256": {
+    "probe_security.py": "7dd6e8afd585f2c556ad34257ff44a7039c7cb7b90cd97e9929e72278327de9b",
+    "probe_separate_security.py": "71599de378f5d2723b1b75da346a6b9fd56d7539b54cdb08fea5e1865f6072a7",
+    "probe_inheritance.py": "f4e9a3cb0e3e33678a230ce95b7d51b34691d779eb2d76773703f861d5fbed37",
+    "probe_native_security.py": "011c9bf1e8851813708600c51f3103e5d40a20d9e3fe574273ead93ab04aedde",
+    "probe_security_guard.py": "437247d85d762bde64e9b3cfeae952e9c4829de2f99455ea5b2059b45f619d84",
+    "security_flags.py": "186127d2043c3f48311fccc2610f2646ce6def0ba526b3e76782b86f39f67a5b",
+    "inspect_inheritance.py": "761fc4959666a0f668a8ae4829d078beead27476c520d3492fe3be88dd441bd3",
+    "probe_inheritance-first.py": "2ace0e2dd6c5a317b52b33bebd20ecd3177e00a9ea7ee4b0a4e86d6e75eabcb9",
+    "probe_separate_security-first.py": "42aa78bfea552e27f0a5c3c26b57e8e0c475e3efb23d80873e7d739463cf499b",
+    "security_flags-first.py": "b543a082658fa2d4aeb906e5488c2fc32b6f539389580638b6415ace976cf5e0"
+  }
+}

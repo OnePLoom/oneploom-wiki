@@ -1,0 +1,26 @@
+{
+  "python": "3.13.9",
+  "sqlite": "3.50.4",
+  "os": "Windows-11-10.0.26300-SP0",
+  "tests": 9,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "observations": {
+    "hot_journal_read": {
+      "reason": "state_database_failed",
+      "sqlite_errorname": "SQLITE_READONLY_ROLLBACK",
+      "header": "d9d505f920a163d7"
+    },
+    "read_ms": {
+      "count": 100,
+      "first": 0.8396,
+      "median": 0.5442,
+      "min": 0.471,
+      "max": 0.9393,
+      "p95": 0.7979
+    }
+  },
+  "probe_sha256": "953b5d87c13715792b81edd1f41865049d45a1edfe2e7ef0cbe9dae16c9a52a4",
+  "storage_sha256": "e4b122891016a308163b431c7a3114415d43ade9da196500bfc765526bd78a27"
+}
