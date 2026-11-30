@@ -2,7 +2,7 @@
 
 ## 현재 위치
 
-현재는 [프로젝트 연결 저장 책임](../discussions/runtime/connection-storage.md)의 보완안 E를 채택해 구현 중이다. 기존 DB의 현용 연결 조회와 기존 WIKI 검사 전달에 이어, 같은 DB의 변경 계획에 승인/취소를 저장하는 내부 단위를 구현했다. [확인 이력 검증](../evidence/experiments/recovery/2026-11-30_07-20-44-plan-decisions.md)에서 새 18개를 포함한 Windows 전체 225개와 별도 설계 SQL 결합 4개가 통과했다. 최초 DB 생성, 계획/범위 준비, 실제 사용자 확인, JSON 이전과 CLI 전환은 후속이며, 기존 JSON 충돌, 새 clone/경로 이동/기록 유실, DB 오류/형식 차이와 이전 구성 복원은 이번 기능 PR 전 필수 확인이다. 기존 파일 보존 실패를 성공으로 바꾸지 않는다.
+현재는 [프로젝트 연결 저장 책임](../discussions/runtime/connection-storage.md)의 보완안 E를 채택해 구현 중이다. 기존 DB의 현용 연결 조회와 기존 WIKI 검사 전달에 이어, 같은 DB의 변경 계획에 승인/취소를 저장하는 내부 단위를 구현했다. [확인 이력 검증](../evidence/experiments/recovery/2026-11-30_07-20-44-plan-decisions.md)에서 새 18개를 포함한 Windows 전체 225개와 별도 설계 SQL 결합 4개가 통과했다. 이후 [새 DB 파일 확보](../evidence/experiments/recovery/2026-11-30_08-32-19-database-creation.md)를 구현하고 새 14개를 포함한 Windows 전체 239개를 확인했다. 빈 파일 확보와 초기화 완료는 구분한다. 스키마/최초 기록 생성, 계획/범위 준비, 실제 사용자 확인, JSON 이전과 CLI 전환은 후속이며, 기존 JSON 충돌, 새 clone/경로 이동/기록 유실, DB 오류/형식 차이와 이전 구성 복원은 이번 기능 PR 전 필수 확인이다. 기존 파일 보존 실패를 성공으로 바꾸지 않는다.
 
 현재 진행 중인 단위는 [프로젝트별 WIKI 연결과 Codex 시작](https://github.com/OnePLoom/oneploom/issues/8)이다. 첫 변경 묶음에서 등록된 WIKI와 위치표의 읽기 전용 확인을 구현하고 Windows 전체 검사 96개를 통과했다. 연결 저장과 실제 Codex 실행은 후속이며, [첫 단계의 관측과 한계](../evidence/experiments/runtime/2026-11-28_16-53-13-wiki-connect.md)를 구분한다.
 
