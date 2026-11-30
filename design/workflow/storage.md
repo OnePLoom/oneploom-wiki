@@ -123,15 +123,23 @@ DB 잠금 대기는 실제 AI/검사 명령의 실행 제한이 아니다. BUSY�
 
 공통 구조와 연결/확인 관계를 합쳐 32개 테이블을 생성한다. 제품의 현재 `SCHEMA_VERSION`은 1이며 릴리스 태그와 다르다. 생성 SQL을 기존 사용자 DB에 실행하거나 누락 테이블만 자동 보충하지 않는다. 형식 이전은 별도의 백업/검증 경로가 필요하다.
 
-`plan_store.TaskPlan`은 작업/계획 식별자, 대상과 원래 요청, 계획 이유/문맥/상세를 받는다. `records`는 UTF-8 JSON과 키/값 형식을 검사하고 비교용 문자열을 만든다. `prepare_task`는 같은 트랜잭션에서 작업과 change 계획 초안을 저장한다. 같은 식별자/내용의 재전달은 기존 생성 시각과 현재 참조, 승인/취소를 그대로 유지한다. 다른 내용/소유 또는 일부 기록만 있으면 `task_conflict`로 거부한다.
+`plans.models.TaskPlan`은 작업/계획 식별자, 대상과 원래 요청, 계획 이유/문맥/상세를 받는다. `plans.validation`이 입력을 검사하고 `plans.store.task_record`가 DB 저장과 재전달 대조에 쓰는 행을 만든다. 자료형 자체가 검증/저장 구현을 불러오지 않는다. `prepare_task`는 같은 트랜잭션에서 작업과 change 계획 초안을 저장한다. 같은 식별자/내용의 재전달은 기존 생성 시각과 현재 참조, 승인/취소를 그대로 유지한다. 다른 내용/소유 또는 일부 기록만 있으면 `task_conflict`로 거부한다.
 
 초안 생성은 계획 공개나 사용자 승인, 실행 시작이 아니다. `current_change_plan_id`는 NULL, revision은 0으로 시작하며 실행 시도나 연결 행도 만들지 않는다. 아래 「변경 단위와 검사 의무의 준비」가 내용을 채운 뒤 현재 참조를 연결한다. 이 단계가 실제 대상의 유효성이나 사용자 허용을 증명하지 않으며 범위 해시 생산과 확인/적용은 아직 연결 전이다.
 
 DDL 또는 첫 기록 저장 중 오류는 같은 트랜잭션에서 취소한다. 파일과 journal은 자동 삭제하지 않고, 남은 빈/미완료 파일을 초기화 재시도로 덮지 않는다. COMMIT 뒤 연결 종료/재조회에서 실패했다면 이미 저장됐을 수 있으므로 같은 작업 기록을 먼저 확인한다. 중단 파일의 소유를 판단하고 안전하게 재개하는 CLI는 후속이다. [초기화의 Windows 관측](../../evidence/experiments/recovery/2026-11-30_09-51-02-database-initialization.md)에 실제 종료, 주입 오류와 미확인 범위를 구분했다.
 
+### 계획의 고정 값과 저장 표현
+
+계획의 필요성, 검사 시점/실행 정책, 변경 동작, 계획 종류와 확인 값은 `plans.models`의 의미별 `StrEnum`으로 관리한다. 예를 들어 입력의 `"required"`와 `Requirement.REQUIRED`는 같은 뜻이며 검증 후 같은 Enum 값으로 정규화한다. DB와 JSON에는 `.value`의 기존 문자열을 저장한다. SQL의 `NOT NULL`과 `CHECK`도 유지해 Python 검사를 우회한 잘못된 저장을 거부한다.
+
+이 경계는 지정된 고정 값 필드에만 적용한다. 작업 상세의 일반 JSON 객체는 기존대로 정확한 문자열 키와 JSON 기본 값만 허용하고 임의 Enum 객체를 문자열로 바꾸지 않는다. DB 구조나 기존 기록의 표현을 바꾸지 않았으므로 이번 분리로 형식 버전을 올리거나 기존 DB를 다시 작성하지 않는다. 허용값을 추가할 때는 Python 정의, SQL 제약, 소비부와 이전 정책을 함께 검토해야 한다.
+
+표준 [StrEnum](https://docs.python.org/3.13/library/enum.html#enum.StrEnum)과 SQLite의 [CHECK 제약](https://www.sqlite.org/lang_createtable.html#check_constraints)은 각각 코드와 DB의 경계를 담당한다. 두 정의의 일치와 기존 기록 보존은 [계획 패키지와 고정 값 검증](../../evidence/experiments/recovery/2026-12-01_07-38-09-plan-boundary.md)에서 실제 제품 SQL과 Windows DB로 확인했다.
+
 ### 변경 단위와 검사 의무의 준비
 
-`plan_store.prepare_plan`은 `TaskPlan`의 첫 변경 초안에 `VerificationPlan`과 `PlanUnit` 목록을 함께 저장한다. 검사 정의는 `PlanCheck`, 단위 안의 변경은 `PlanChange`로 받는다. 같은 DB에 다음 작업을 추가할 때도 기존 `prepare_task`를 사용하며, 별도 파일/승인 DB나 실행 시도를 만들지 않는다. 후속 계획으로 내용 자체를 변경하는 기능과는 구별한다.
+`plans.store.prepare_plan`은 `TaskPlan`의 첫 변경 초안에 `VerificationPlan`과 `PlanUnit` 목록을 함께 저장한다. 검사 정의는 `PlanCheck`, 단위 안의 변경은 `PlanChange`로 받는다. `plans.validation.validate_plan`이 고정 값과 관계를 검사한 뒤 저장 코드가 같은 트랜잭션에서 기존 DB 상태와 대조한다. 같은 DB에 다음 작업을 추가할 때도 기존 `prepare_task`를 사용하며, 별도 파일/승인 DB나 실행 시도를 만들지 않는다. 후속 계획으로 내용 자체를 변경하는 기능과는 구별한다.
 
 1. 모든 입력의 JSON 형식, 식별자/중복, 단위 안의 변경 순서와 검사 필요성을 확인한다. 선행 단위의 존재와 자기 참조/중복을 검사한 뒤 Python `graphlib.TopologicalSorter`로 순환을 거부한다. 관계 목록은 비교용으로 정렬하며 이를 실행 순서로 사용하지 않는다.
 2. 기존 작업/초안의 원문과 현재 계획/변경 번호를 대조한다. 필수 적용/복원 검사에는 같은 검증 계획의 실제 필수 검사 참조가 있어야 한다. 제외/미확정 검사를 필수 검사 대신 연결하거나 불필요로 선언한 검사에 의무를 붙이지 않는다. 미확정 필요성 자체는 그대로 보존하며 승인 또는 PASS로 바꾸지 않는다.
@@ -215,7 +223,7 @@ ID와 필수 참조는 `NOT NULL`과 빈 값 검사를 명시한다. `requiremen
 
 ### 변경 계획의 확인 기록
 
-11/23 [CLI와 AI의 계획 확인 — 「계획 참조와 확인의 재사용」](../runtime/management.md)에 필요한 저장 확장이다. 기존 DB 안의 `plan_decisions` 관계와 저장 함수는 코드 저장소의 `oneploom/plan_decisions.sql`, `oneploom/plan_store.py`에 구현했다. 기존 공통 작업/계획을 입력으로 받는 내부 단위이며 최초 DB 준비, 계획 생성과 실제 사용자 확인은 아직 연결 전이다. 별도 승인 DB, 수정 가능한 계획 JSON 원본, 사용자별 전역 허용 목록을 만들지 않는다.
+11/23 [CLI와 AI의 계획 확인 — 「계획 참조와 확인의 재사용」](../runtime/management.md)에 필요한 저장 확장이다. 기존 DB 안의 `plan_decisions` 관계와 저장 함수는 코드 저장소의 `oneploom/plan_decisions.sql`, `oneploom/plans/store.py`에 구현했다. 기존 공통 작업/계획을 입력으로 받는 내부 단위다. 최초 DB와 계획 준비 함수는 구현했지만 실제 사용자 확인과 CLI 적용은 아직 연결 전이다. 별도 승인 DB, 수정 가능한 계획 JSON 원본, 사용자별 전역 허용 목록을 만들지 않는다.
 
 | 필드 | 의미와 연결 |
 | --- | --- |
