@@ -24,3 +24,4 @@
 
 - [새 DB 파일 확보와 SQLite 연결](2026-11-30_08-32-19-database-creation.md)
 - [새 DB의 구조와 첫 작업 기록](2026-11-30_09-51-02-database-initialization.md)
+- [변경 단위와 검사 의무의 원자적 준비](2026-11-30_12-16-13-plan-preparation.md)
