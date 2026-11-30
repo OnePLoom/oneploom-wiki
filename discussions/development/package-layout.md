@@ -1,0 +1,148 @@
+# 실행 패키지의 책임과 디렉터리 구성
+
+조사일: 2026-12-01. **전체 배치 방향을 채택했다. 구현은 공통 오류와 Windows 분리부터 단위별로 진행하며 전체 전환/검증은 아직 완료하지 않았다.** [ADR 0026](../../decisions/architecture/0026-package-layout.md)이 채택 범위를 기록한다. 현재 공통 오류와 Windows 구현을 먼저 나눈 작업과 구분한다. 현행 규칙은 [개발 공간](../../development/workspace.md)의 「실행 코드의 책임 분리」, 설계 원칙은 [아키텍처](../../design/architecture.md)의 「확장을 위한 경계」가 소유한다.
+
+## 결론과 조사 범위
+
+현재 Windows 패키지 분리는 첫 단계로 유효하지만 전체 배치의 최종안으로는 부족하다. 실제 코드에는 프로젝트 선택 화면과 설정 판독, 계획 자료형과 SQL 저장, DB 수명과 최초 작업 생성이 섞여 있다. **기능별 묶음과 작은 공통 기반을 함께 두는 방식**을 추천한다. 디렉터리 개수나 대기업의 폴더 이름을 정답으로 삼지 않는다.
+
+비교 대상으로 Python CLI인 pip, Poetry, Hatch, pipx와 Microsoft Azure CLI를 선택했다. 작은 라이브러리의 반례로 Requests, 기능 안의 세부 책임 분리 사례로 Django의 DB 코드를 확인했다. 각 저장소의 특정 커밋에서 디렉터리 목록과 대표 실행 파일의 import 및 호출을 읽었다. 전체 소스의 품질 감사나 해당 프로젝트의 설계 의도를 모두 입증한 조사는 아니다.
+
+이전 Windows 분리의 근거는 Python 패키지/오류 주입 규칙과 일부 공개 코드, 운영체제 API 경계에 집중돼 있었다. 이번에는 제품 패키지 전체의 현행 책임과 이동 대상을 대조했다. 공개 코드의 구조를 관측한 사실과 OnepLoom에 적용하는 판단을 아래에서 구분한다.
+
+## 공개 구현에서 확인한 방식
+
+| 공개 구현 | 확인한 코드와 관측 | OnepLoom 적용 판단 | 라이선스 |
+| --- | --- | --- | --- |
+| [pypa/pip](https://github.com/pypa/pip/tree/0d0a297457c29ebde0dad0341ed66ca36ad7db67/src/pip/_internal) | [대표 코드](https://github.com/pypa/pip/blob/0d0a297457c29ebde0dad0341ed66ca36ad7db67/src/pip/_internal/commands/install.py)의 확인 결과: cli, commands, models, operations, network 같은 역할별 묶음. install 명령이 여러 책임을 조합 | 명령 조합과 실제 작업의 위치를 구분하되 pip 전체 계층을 복제하지 않음 | [MIT](https://github.com/pypa/pip/blob/0d0a297457c29ebde0dad0341ed66ca36ad7db67/LICENSE.txt) |
+| [python-poetry/poetry](https://github.com/python-poetry/poetry/tree/3cc663a738522c90dc2b50fcadc74e39ada4b73a/src/poetry) | [대표 코드](https://github.com/python-poetry/poetry/blob/3cc663a738522c90dc2b50fcadc74e39ada4b73a/src/poetry/installation/installer.py)의 확인 결과: console, config, installation, repositories 등으로 분리. Installer가 Executor/Transaction과 저장소를 사용 | 큰 기능 안에서 실행/저장 책임을 나누는 근거 | [MIT](https://github.com/python-poetry/poetry/blob/3cc663a738522c90dc2b50fcadc74e39ada4b73a/LICENSE) |
+| [pypa/hatch](https://github.com/pypa/hatch/tree/893fa13ccd6129550194a4964c22c1cc6b63bc0d/src/hatch) | [대표 코드](https://github.com/pypa/hatch/blob/893fa13ccd6129550194a4964c22c1cc6b63bc0d/src/hatch/project/core.py)의 확인 결과: cli, config, project, env, publish 등 기능 패키지. project/core가 환경과 파일/실행 기능을 참조 | 프로젝트 관련 기능을 모으는 사례. 모든 내부 의존이 순수한 단방향이라고 일반화하지 않음 | [MIT](https://github.com/pypa/hatch/blob/893fa13ccd6129550194a4964c22c1cc6b63bc0d/LICENSE.txt) |
+| [Azure/azure-cli](https://github.com/Azure/azure-cli/tree/55a0fae4a1f1a48209e105aa6faf273c96607e0c/src/azure-cli-core/azure/cli/core) | [대표 코드](https://github.com/Azure/azure-cli/blob/55a0fae4a1f1a48209e105aa6faf273c96607e0c/src/azure-cli-core/azure/cli/core/commands/__init__.py)의 확인 결과: commands 패키지 안에 constants, parameters, validators가 있으며 명령 조합 코드가 이를 사용. core 루트에도 많은 파일이 남음 | 관련 정의를 기능 가까이에 두는 사례. 대기업 구현이라는 이유로 큰 core나 긴 파일까지 모방하지 않음 | [MIT](https://github.com/Azure/azure-cli/blob/55a0fae4a1f1a48209e105aa6faf273c96607e0c/LICENSE) |
+| [pypa/pipx](https://github.com/pypa/pipx/tree/2f62ad629ce50acbd0604c43280fd8553439bb98/src/pipx) | [대표 코드](https://github.com/pypa/pipx/blob/2f62ad629ce50acbd0604c43280fd8553439bb98/src/pipx/main.py)의 확인 결과: commands와 backends를 나누면서 main/options/paths 등은 같은 깊이에 유지 | 기능 패키지와 작은 루트 모듈을 함께 둘 수 있음. 폴더 수를 최대화하는 근거가 아님 | [MIT](https://github.com/pypa/pipx/blob/2f62ad629ce50acbd0604c43280fd8553439bb98/LICENSE) |
+| [psf/requests](https://github.com/psf/requests/tree/3c7baaa05ab4aa49cc819ce3a819d260de19c157/src/requests) | [대표 코드](https://github.com/psf/requests/blob/3c7baaa05ab4aa49cc819ce3a819d260de19c157/src/requests/api.py)의 확인 결과: api, sessions, models, adapters 등 대부분 같은 깊이. api가 sessions를 호출 | 범위가 좁은 라이브러리의 평면 구조도 유효함. OnepLoom의 계획/저장/OS 혼합을 그대로 둘 근거는 아님 | [Apache-2.0](https://github.com/psf/requests/blob/3c7baaa05ab4aa49cc819ce3a819d260de19c157/LICENSE) |
+| [django/django](https://github.com/django/django/tree/fe7b7dc8b47937e6e4e7979a8b2ec1ba0fa122b2/django/db) | [대표 코드](https://github.com/django/django/blob/fe7b7dc8b47937e6e4e7979a8b2ec1ba0fa122b2/django/db/migrations/executor.py)의 확인 결과: db 아래 backends, migrations, models를 나눔. migration Executor가 Loader/Recorder/State를 사용 | 기능별 묶음 안에서 세부 책임을 나눌 수 있음. Django/ORM을 도입하자는 의미가 아님 | [BSD-3-Clause](https://github.com/django/django/blob/fe7b7dc8b47937e6e4e7979a8b2ec1ba0fa122b2/LICENSE) |
+
+사례에서 공통으로 얻을 수 있는 판단은 다음과 같다.
+
+- 기능이 커지면 관련 동작을 패키지로 묶지만, 작은 오류 정의나 진입 파일까지 모두 하위 폴더에 넣지는 않는다.
+- 기능별 분리와 기술별 분리는 함께 쓰인다. 한 가지 전역 계층 규칙을 모든 파일에 적용하는 것이 유일한 표준은 아니다.
+- 상위 명령이 기능을 조합하고 하위 모듈이 실제 일을 맡는 관계를 볼 수 있다. 다만 큰 저장소에도 긴 파일과 상호 참조가 있으므로 그대로 복제할 이유는 없다.
+- `src/`의 존재와 패키지 내부 책임의 분리는 서로 다른 판단이다. Requests도 `src/`를 쓰지만 내부 파일은 대부분 같은 깊이에 있다.
+
+위 항목은 확인한 범위의 종합이며, 모든 기업이나 Python 프로젝트가 같은 구조를 쓴다는 주장이 아니다. 외부 구현을 제품에 복사하거나 새 라이브러리를 추가하지 않았다. 참고한 저장소의 라이선스는 각 행에 연결했다.
+
+## 현행 코드에서 확인한 문제
+
+현재 작업 트리의 `oneploom/` 바로 아래에는 Python 파일 8개와 SQL 파일 3개가 있고, Windows 코드는 하위 패키지로 나뉘어 있다. 파일 수 자체보다 다음 변경 책임의 혼합이 문제다.
+
+| 현재 위치 | 함께 들어 있는 책임 | 보완할 이유 |
+| --- | --- | --- |
+| `project.py` | Git 작업 사본 발견, JSON 판독, 설치 설정, 등록 목록, 터미널 선택 입력 | 선택 화면을 바꾸는 일이 설정 판독 모듈에 들어감. 사용자 입출력은 CLI가 소유하는 편이 명확함 |
+| `connection.py` | 저장된 연결 값의 형식 검사와 실제 WIKI/위치표 접근 | DB 조회가 `parse_settings`를 쓰기 위해 실제 WIKI 확인 모듈까지 불러옴. 값 해석과 파일 접근을 나눌 근거가 있음 |
+| `plan_store.py` | 계획/검사/확인 자료형, 고정 값 검사, 관계 검증, 직렬화와 SQL | 자료형만 필요한 코드도 저장 구현을 함께 읽음. Enum을 넣는 것만으로 이 혼합이 없어지지 않음 |
+| `storage.py` | Windows 파일 확보/경로 확인, SQLite 연결/트랜잭션, DDL 실행, 첫 작업 생성 | 공통 DB 수명 관리가 `TaskPlan`과 `prepare_task`를 import함. Windows API 호출도 일부 남아 있음 |
+
+현재 `TaskPlan.records()`가 검증과 JSON 직렬화까지 수행한다. 자료형만 새 파일로 옮기고 이 메서드가 저장/검증 모듈을 역으로 불러오게 하면 순환 참조를 만들 수 있다. 함수가 속할 책임부터 정해야 한다.
+
+`connection_store.read_settings()`는 DB 값 외에도 실제 작업 사본의 동일성을 확인한다. 이것을 순수 SQL 함수라고 잘못 분류하거나, 디렉터리 정리를 이유로 `samefile` 등의 검사를 제거해서는 안 된다.
+
+## 대안 비교
+
+| 방식 | 이점 | 비용과 한계 | 판단 |
+| --- | --- | --- | --- |
+| Windows만 분리하고 나머지 평면 배치 유지 | 이동이 적고 현재 import를 대부분 보존 | 위의 입력/검증/저장 혼합이 남음. 기능 확장 시 수정 위치를 찾기 어려움 | 중간 단계로만 유지 |
+| 기능별 패키지와 공통 DB/OS 경계 | 프로젝트 연결과 계획 변경을 관련 위치에서 찾음. 공통 저장 기반은 재사용 | 이동표, import, SQL 탐색과 테스트를 함께 바꿔야 함 | 현재 추천 |
+| 전역 `models/`, `services/`, `repositories/` 계층으로 전면 분리 | 기술 역할은 일정하게 보임 | 한 기능의 변경이 여러 전역 폴더에 퍼짐. 현재 없는 인터페이스와 위임을 만들 가능성 | 현재 규모와 호출 구조에는 우선하지 않음 |
+
+세 번째 방식 자체가 잘못된 것은 아니다. 이 제품에서는 현재 함께 바뀌는 기능을 모으면서 실제 공통 기반만 분리하는 편이 더 직접적이라는 판단이다. 성능이나 토큰 절감량을 측정한 결론은 아니다.
+
+## 추천 배치와 파일별 대응
+
+아래는 현재 구현된 책임에 대해 채택한 목표 배치다. 하위 패키지의 `__init__.py`는 생략했다. 이름은 기능 구현과 연결해 확정하며 아직 없는 기능을 빈 디렉터리로 미리 생성하지 않는다.
+
+```text
+oneploom/
+  __init__.py
+  cli.py
+  errors.py
+  projects/
+    discovery.py
+    config.py
+    connection.py
+    store.py
+  plans/
+    models.py
+    validation.py
+    store.py
+  state/
+    database.py
+    initialization.py
+    sql/
+      schema.sql
+      connection.sql
+      plan_decisions.sql
+  platforms/
+    windows/
+      paths.py
+      files.py
+      constants.py
+```
+
+`oneploom`은 Python에서 이 제품의 코드를 구별하는 최상위 패키지다. 모든 코드가 그 아래에 있다는 사실은 자연스럽다. 그 안에서 서로 다른 기능을 같은 깊이에 계속 늘리는 것을 개선한다. `cli.py`와 `errors.py`는 현재 크기와 역할상 별도 하위 패키지를 만들 필요가 없다.
+
+| 목표 위치 | 이전 코드에서 가져올 책임 | 함께 조정할 연결 |
+| --- | --- | --- |
+| `cli.py` | 기존 명령 해석과 실행 조합, `project.choose_project`의 화면 입력/출력 | 선택 화면의 테스트와 실제 CLI 호출. 프로젝트 검사 규칙을 CLI에 복제하지 않음 |
+| `projects/discovery.py` | `git_root`, `resolve_project`, `read_catalog` | 공통 JSON 판독은 config 사용. 목록을 읽는 일과 선택을 입력받는 일을 구분 |
+| `projects/config.py` | `Module`, `read_json`, `find_module`과 내부 설정 검사, `parse_settings`, `execution_settings` | 실제 WIKI 본문/위치표 접근은 가져오지 않음. 중복 JSON 키/잘못된 값 거부를 유지 |
+| `projects/connection.py` | `Connection`, `resolve_connection` | config에서 해석한 값으로 실제 WIKI와 위치표 경계를 확인 |
+| `projects/store.py` | `SavedSettings`, `read_settings` | config의 값 검사를 재사용. DB 식별/변경 번호와 실제 작업 사본 대조를 유지 |
+| `plans/models.py` | `TaskPlan`, `PlanCheck`, `VerificationPlan`, `PlanChange`, `PlanUnit`, `DecisionRequest`, 의미별 고정 값 | SQL과 CLI를 import하지 않음. Enum의 외부 문자열 표현은 기존 DB/JSON 계약과 동일하게 유지 |
+| `plans/validation.py` | 식별자/텍스트/JSON 및 계획의 선행 관계, 중복과 검사 의무 검증 | models를 읽되 DB를 열지 않음. 자료형이 validation을 역으로 불러오는 순환을 피함 |
+| `plans/store.py` | 검증한 자료의 저장 표현, `prepare_task`, `prepare_plan`, `save_decisions`와 조회 | 받은 SQLite 연결 사용. 이 파일 안에서 새 트랜잭션을 열거나 먼저 commit하지 않음 |
+| `state/database.py` | SQLite 실행 조건, DB 식별, 연결과 transaction 수명 | plans의 자료형/저장 함수를 import하지 않는 기반으로 분리 |
+| `state/initialization.py` | SQL 로드, 구조와 첫 작업 생성, 저장 뒤 재확인 | database와 plans.store를 조합하되 기존 하나의 저장 묶음을 유지 |
+| `state/sql/` | 현행 세 SQL 파일 | 테이블별 소유는 구분하되 같은 DB 스키마의 리소스로 함께 관리. 이번 폴더 변경만으로 DDL/DB 버전을 바꾸지 않음 |
+| `platforms/windows/` | 현재 Windows 구현과 storage에 남은 실제 파일/API 조작 | 경로/파일의 OS별 구현은 이곳에 모음. DB 의미의 오류 변환과 소유 판정은 호출 책임에 남김 |
+
+`models.py`는 제품 전체 자료형을 모으는 전역 파일이 아니라 변경 계획이라는 같은 기능의 자료형이다. 고정 값도 실제 의미가 같을 때만 같은 Enum으로 재사용한다. 프로젝트별 설정이나 모든 오류 문자열까지 한 Enum 파일에 합치지 않는다.
+
+## 호출 방향과 보존할 계약
+
+추천하는 흐름은 다음과 같다. 화살표는 호출 또는 참조 방향이며 모든 단계가 매 명령마다 실행된다는 뜻은 아니다.
+
+```text
+cli → projects.discovery / config / connection
+연결 작업 조합 → state.database.transaction → projects.store / plans.store
+최초 준비 → state.initialization → state.database + plans.store
+plans.store → plans.validation → plans.models
+실제 파일 접근 → platforms.windows
+각 책임의 오류 전달 → errors.Problem
+```
+
+예를 들어 DB를 처음 만드는 과정은 initialization이 조합한다. database는 연결과 BEGIN/COMMIT/ROLLBACK을 관리하고, plans.store는 그 연결로 첫 작업을 저장한다. **소스 파일을 나눠도 DB 파일을 나누거나 중간 commit을 추가하지 않는다.** 기존의 구조+첫 작업 동시 저장과 실패 시 취소 조건을 유지한다.
+
+현재 지원 대상이 Windows라는 조건도 유지한다. 디렉터리 이동만으로 다른 OS 지원이나 완전한 의존성 역전이 구현됐다고 주장하지 않는다. OS 교체 시 영향을 모으되, 현재 사용하지 않는 인터페이스/등록 프레임워크는 만들지 않는다.
+
+테스트는 `tests/projects/`, `tests/plans/`, `tests/state/`, `tests/platforms/`처럼 실제 제품 책임에 대응하도록 함께 정리할 수 있다. CLI/프로세스 통합 검사는 필요하면 tests 바로 아래에 둔다. 다른 테스트 파일에서 가져오는 준비 함수, 자식 프로세스 코드, 오류 주입 위치와 SQL 파일 경로도 이동 대상이다. [Python 3.13 unittest의 discovery](https://docs.python.org/3.13/library/unittest.html#test-discovery)는 하위 검사 패키지의 import 가능 조건을 요구하므로 폴더 이동 후 발견한 검사 목록을 이전과 대조해야 한다.
+
+## src 배치와 배포의 구분
+
+[PyPA의 src/flat 비교](https://packaging.python.org/en/latest/discussions/src-layout-vs-flat-layout/)는 저장소 루트에서 import되는 개발 사본과 설치된 패키지를 구별하는 장단점을 설명한다. `src/oneploom/`은 설치 누락을 찾는 데 도움이 되지만 개발 실행에도 설치 준비가 필요하다. 이 문서는 `projects`나 `plans` 같은 내부 기능 분류의 표준을 정하지 않는다.
+
+현재는 저장소 루트에서 `py -m oneploom.cli`로 실행하며 제품 전체의 빌드/설치 검증은 아직 없다. 따라서 이번 책임 분리에서 `src/`를 동시에 적용해 실행 전제를 조용히 바꾸지 않는 것을 추천한다. 배포 명세에서 소스 실행과 설치된 패키지의 관계를 확정할 때 다시 판단한다. 이미 채택한 기기 명령 연결용 wheel을 제품 전체 패키징 완료로 확대하지 않는다.
+
+SQL을 옮길 때는 현재 `Path(__file__).with_name(...)`도 함께 바꿔야 한다. [표준 importlib.resources](https://docs.python.org/3.13/library/importlib.resources.html)는 패키지에 포함된 SQL 같은 자료를 읽는 후보이다. 사용한다면 제품 내부에서 정한 파일명만 읽고, 실제 배포 파일에 SQL이 포함되는지는 별도 빌드/설치 검사로 확인한다. API가 존재한다는 사실만으로 배포 성공을 보장하지 않는다.
+
+## 적용 단위와 검증 조건
+
+전체 목표를 먼저 고정한 뒤 다음과 같이 검토 가능한 변경으로 나눈다. 서로 연결된 import와 테스트를 다음 커밋으로 미뤄 중간 상태를 깨뜨리지는 않는다.
+
+1. 공통 오류와 Windows 구현 분리: 현재 검토 중인 첫 단위의 범위를 명확히 한다. storage에 남은 OS 조작의 이동은 DB 책임 분리와 함께 연결한다.
+2. 계획 책임과 고정 값: 자료형/검증/저장 경계를 나누고 StrEnum, 문자열 변환과 DB CHECK의 일치를 함께 검사한다. 파일 위치만 바꾼 뒤 값의 의미를 후속에서 따로 수선하지 않는다.
+3. DB 기반과 최초 준비: SQL 로드, 파일 보호, 트랜잭션과 초기화 조합을 분리하고 같은 DB 및 중단 계약을 재검증한다.
+4. 프로젝트 발견과 연결: 설정 검사, 실제 파일 접근, DB 조회와 CLI 선택을 옮기고 명령/입력/오류를 대조한다.
+
+각 단위의 완료 조건은 변경된 호출/저장/소비가 실제 Windows에서 이어지는 것, 검사 발견 누락이나 순환 import가 없는 것, 기존 정상/오류/중단 의미가 보존되는 것이다. SQL과 JSON의 기존 값, 오류 코드, 저장 후 재조회, 승인/취소 이력, 실제 파일 보호를 확인한다. 제품 코드 이동과 해당 테스트/사용 안내는 같은 단위에서 닫는다.
+
+기존 첫 Windows 분리의 291개 통과는 그 변경의 근거다. 아직 구현하지 않은 위 전체 구조의 성공 근거로 재사용하지 않는다. 연결 저장, JSON 이전/복구와 Codex 실행 등 원래 기능의 미완료 항목도 이 정리로 완료 처리하지 않는다.

@@ -1,0 +1,106 @@
+{
+  "command": "py -3 -B -X utf8 -W error::DeprecationWarning tools/run_tests.py",
+  "environment": [
+    "Windows-11-10.0.26300-SP0",
+    "3.13.9 (tags/v3.13.9:8183fa5, Oct 14 2025, 14:09:13) [MSC v.1944 64 bit (AMD64)]",
+    "git version 2.52.0.windows.1",
+    "5.1.26100.10068"
+  ],
+  "tests": 291,
+  "new_tests": 0,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "suite_seconds": 16.224,
+  "process_seconds": 18.041816188999746,
+  "first_run": {
+    "tests": 291,
+    "errors": 7,
+    "cause": "PureWindowsPath import removed while project selection still used it",
+    "resolution": "restore standard library import and rerun the same whole suite"
+  },
+  "structure": {
+    "product_definitions_compared": 67,
+    "unexpected_body_changes": [],
+    "test_methods_before": 291,
+    "test_methods_after": 291,
+    "changed_test_bodies": [],
+    "removed_tests": [],
+    "added_tests": [],
+    "drive_constants_equivalent": true,
+    "normalized_import_paths": {
+      "oneploom.files": "oneploom.platforms.windows.files",
+      "oneploom.windows": "oneploom.platforms.windows.paths",
+      "oneploom.project.ctypes.WinDLL": "oneploom.platforms.windows.paths.ctypes.WinDLL",
+      "from oneploom.project import Problem": "from oneploom.errors import Problem"
+    }
+  },
+  "imports": {
+    "oneploom.errors": [
+      "oneploom",
+      "oneploom.errors"
+    ],
+    "oneploom.plan_store": [
+      "oneploom",
+      "oneploom.errors",
+      "oneploom.plan_store"
+    ],
+    "oneploom.storage": [
+      "oneploom",
+      "oneploom.errors",
+      "oneploom.plan_store",
+      "oneploom.platforms",
+      "oneploom.platforms.windows",
+      "oneploom.platforms.windows.constants",
+      "oneploom.platforms.windows.files",
+      "oneploom.platforms.windows.paths",
+      "oneploom.storage"
+    ],
+    "oneploom.platforms.windows.files": [
+      "oneploom",
+      "oneploom.errors",
+      "oneploom.platforms",
+      "oneploom.platforms.windows",
+      "oneploom.platforms.windows.constants",
+      "oneploom.platforms.windows.files",
+      "oneploom.platforms.windows.paths"
+    ]
+  },
+  "input_sha256": {
+    "oneploom/__init__.py": "0dcb2c6cee5929d2560d7e86793b6256325c1d56b53c9b45bdb3d9215a6b369b",
+    "oneploom/cli.py": "823ae956859f1be7c0d09d46f435f4f23ad6f8d68b6fb8bac53d3c7e161e4e14",
+    "oneploom/connection.py": "ae2fbf7f0f5fac30207e24fa3c42fd5b1523711c9aca74b34a6504331b6c11e1",
+    "oneploom/connection.sql": "435a67aea17f35a19ae41baf43c80e0564904bb0e2d3c81e47d573ddb60a18c5",
+    "oneploom/connection_store.py": "f817142e286cf4c6cfc07263a3eebd03c3f30376fa50ce70cf64e745cca2c7d6",
+    "oneploom/errors.py": "91b0fcb4141c45487effd20332d9e19cbc06a7ab55a3e9a1e716bbe53cdb64b3",
+    "oneploom/plan_decisions.sql": "29917c2019c84e45b4aedf09c7a985a2cfbcd1c495dc16facdd8b5067ac42a5f",
+    "oneploom/plan_store.py": "16cc96e866ccf26d32b2119e496304946eaf153c55edb02d157fdf61a9644f4c",
+    "oneploom/platforms/__init__.py": "64ea524e0637059291abd3cc4399c1c5f701a79dc3e0418949c6460a9ee8c2cf",
+    "oneploom/platforms/windows/__init__.py": "93b37a71f0cbd3ccfdb5c6022152cc1f45ac43a9beeb1794716eeb6e1aeb2939",
+    "oneploom/platforms/windows/constants.py": "7abbab216ef1661551bbd0380d253d8540b8a5044bfc589955690613193e7faf",
+    "oneploom/platforms/windows/files.py": "537df7a8e59e0da463fce5a5f44a2c70fb6fdfa09cf83938277b5e4a82debc22",
+    "oneploom/platforms/windows/paths.py": "66d3c2927b70f1cf57ff915d59a52398492ba359dafff032c348a92ae4b62bf0",
+    "oneploom/project.py": "1f7e2dc01a1e8de9ba58f556988c7282cb3a7f51c0bf8994261f57f7fd260d5d",
+    "oneploom/schema.sql": "84d5c5c8ce680709cab1d9a32186c303045920c4b4b15bdcef60bbfa08df8348",
+    "oneploom/storage.py": "29ffc4a0beb9c384cf74a9085831415698dbfa950a5704d8c29a55253e679f37",
+    "tests/__init__.py": "f4bb3129a7b15d720427dd7dfb7cacd8c71f9acf537b837626efcfcc38d067ec",
+    "tests/test_cli.py": "f45cd2ed0324da3e9f0ada18aa3e7040eb5a4fb7334a7d9bf4e64245be0c8dd2",
+    "tests/test_connection.py": "183c67577f3905834411324a995236808dab25fa1858d3b7b84bac4ecebeb31d",
+    "tests/test_connection_store.py": "1d2727b3a9a3c44eb56194a44096e52c9c54ffd6e42b1f40548aff017285ef83",
+    "tests/test_database_creation.py": "56d534fbc26a7e42203abf028319f6d0d729157f45b1b4498561d8161a47794f",
+    "tests/test_database_initialization.py": "fdffd0d9dc99eabeb41908ebd45f58a128040ae214b8a191d19ea86af629212f",
+    "tests/test_file_creation.py": "3f289b36ab808e83021089cc1b1c8fabdfbaca18d81e4f2597aedcf8279b667d",
+    "tests/test_file_rename.py": "c0a19416d59812bfc89e7f2ee1988d52d089a5351786c96098895f2b9c1008bd",
+    "tests/test_files.py": "2f955f6c60292e7b2ecbbd4a64bd3460b73706fc988d2afad3caf35e7d7c7ef4",
+    "tests/test_plan_preparation.py": "1a027f76cebd9b89b10952834b3c71384474b2960de852f4162dac880dc3e69e",
+    "tests/test_plan_store.py": "93293d25b9b6a201a279a04ff02543dc0a3d03884d23baaa3cc54a210d5c3298",
+    "tests/test_process.py": "fb1719323a244586a267c0dafbfea309e3ea924a0141b334ecfa3fe834057e00",
+    "tests/test_project.py": "7b9d8a57c9cb258ec53f2fefeeb77e4e794a61831c35b2527614bd231836d52b",
+    "tests/test_runner.py": "1cf617f4865fcf9148a8b31b5c29e6daabdd7fcd66c08f441ac31b9448ecea0d",
+    "tests/test_storage.py": "b2f7a873e415ac82a7538c11d311fccd1beb13988f1ba4997fe146ee18ba0de7",
+    "tests/test_task_plan.py": "3acf323bd6a8899c52a75c097bf619f9a679a92c7af1b5f00101b3aa30114331",
+    "tests/test_windows.py": "23b87833316bae5988a0f42ca94f0331fdcbdc63bffaaff3db1f02aafd3fdd94",
+    "tools/run_tests.py": "67b0dca462c51768c4a74b2f4728dbe7fe3a392a5b69ff0d797278681c283383"
+  },
+  "boundary": "Windows development source regression and separate-process imports; no release package, complete connection flow or Codex session validation"
+}
