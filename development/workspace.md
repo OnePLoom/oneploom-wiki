@@ -35,9 +35,9 @@ workspace/
 
 이동 단위에는 일반 import뿐 아니라 별도 프로세스에서 실행하는 코드와 오류 주입 대상도 포함한다. 테스트를 발견하지 못하거나 오류 주입이 실제 사용 위치에 도달하지 않으면 이동 완료가 아니다. [Python 패키지](https://docs.python.org/3.13/tutorial/modules.html#packages)와 [mock의 적용 위치](https://docs.python.org/3.13/library/unittest.mock.html#where-to-patch)는 해당 연결을 확인하는 기준이다. 외부 코드를 복제하거나 새 라이브러리를 추가하지 않았다.
 
-계획 자료형과 고정 값의 공통 관리, 계획/DB 저장 책임과 프로젝트 구성의 후속 정리는 아직 남아 있다. 기존 DB 값과 제약, SQL 리소스 탐색, 명령 진입점과 사용 흐름을 함께 검증하며, 하위 폴더가 생겼다는 사실만으로 전체 구조 분리를 완료 처리하지 않는다.
+다음 단위에서는 `plans/models.py`, `validation.py`, `store.py`로 계획의 자료형/고정 값, 입력 검사와 DB 저장을 분리했다. 표준 `StrEnum`으로 지정된 값만 정규화하며 SQL/JSON에는 기존 문자열을 저장한다. 기존 291개 검사에 경계 검사 10개를 추가한 Windows 전체 301개가 통과했다. [계획 분리의 관측](../evidence/experiments/recovery/2026-12-01_07-38-09-plan-boundary.md)에 실패 수정과 남은 범위를 남겼다. 공통 DB 기반과 프로젝트 구성의 후속 정리는 아직 남아 있다. 기존 DB 값과 제약, SQL 리소스 탐색, 명령 진입점과 사용 흐름을 함께 검증하며, 하위 폴더가 생겼다는 사실만으로 전체 구조 분리를 완료 처리하지 않는다.
 
-후속 [패키지 전체 배치 검토](../discussions/development/package-layout.md)는 공개 Python 구현 7개의 실제 분류와 호출을 비교하고, 프로젝트/계획/상태의 이동표 및 검증 순서를 제안한다. [ADR 0026](../decisions/architecture/0026-package-layout.md)에 따라 기능별 패키지와 공통 DB/OS 경계를 채택했다. 위 첫 분리를 전체 구조의 완료로 보지 않으며 계획, DB 기반과 프로젝트 연결의 전환/검증은 이어서 진행한다.
+후속 [패키지 전체 배치 검토](../discussions/development/package-layout.md)는 공개 Python 구현 7개의 실제 분류와 호출을 비교하고, 프로젝트/계획/상태의 이동표 및 검증 순서를 제안한다. [ADR 0026](../decisions/architecture/0026-package-layout.md)에 따라 기능별 패키지와 공통 DB/OS 경계를 채택했다. Windows와 계획 분리를 전체 구조의 완료로 보지 않으며 DB 기반과 프로젝트 연결의 전환/검증은 이어서 진행한다.
 
 ## 최초 커밋과 기본 모듈
 

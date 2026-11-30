@@ -1,0 +1,106 @@
+{
+  "observed_date": "2026-12-01",
+  "command": "py -3 -B -X utf8 -W error::DeprecationWarning tools/run_tests.py",
+  "environment": {
+    "os": "Windows 11",
+    "python": "3.13.9",
+    "sqlite": "3.50.4"
+  },
+  "runs": [
+    {
+      "log": "2026-12-01_07-38-09-plan-boundary-first.log",
+      "returncode": 1,
+      "tests": 173,
+      "test_seconds": 8.656,
+      "wall_seconds": 10.034,
+      "errors": 8,
+      "skipped": 0,
+      "sha256": "8171405f2d6b425b3078d65353f9f728ecc4d741c0962775809e0bc2bfeaa4d5"
+    },
+    {
+      "log": "2026-12-01_07-38-09-plan-boundary-second.log",
+      "returncode": 1,
+      "tests": 173,
+      "test_seconds": 8.693,
+      "wall_seconds": 10.06,
+      "errors": 8,
+      "skipped": 0,
+      "sha256": "ee341765db22eb2cb4be1939bb4ab2dfc93e13a9724b085b0c5418c1c566419e"
+    },
+    {
+      "log": "2026-12-01_07-38-09-plan-boundary.log",
+      "returncode": 0,
+      "tests": 301,
+      "test_seconds": 19.316,
+      "wall_seconds": 21.377,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "0f8e3f4076abea96e67ac08cb94bde33c446575261a62aa56e0ed2e4e7c78fa1"
+    }
+  ],
+  "test_discovery": {
+    "before_count": 291,
+    "after_count": 301,
+    "removed": [],
+    "added": [
+      "PlanValueTests.test_decision_and_channel_are_serialized_without_changing_evidence",
+      "PlanValueTests.test_enum_then_string_delivery_keeps_the_same_rows_and_database_bytes",
+      "PlanValueTests.test_generic_json_does_not_silently_accept_enum_objects",
+      "PlanValueTests.test_invalid_decision_or_channel_preserves_existing_plan",
+      "PlanValueTests.test_invalid_fixed_fields_leave_no_partial_plan",
+      "PlanValueTests.test_string_then_enum_delivery_keeps_the_existing_progress",
+      "PlanValueTests.test_validation_normalizes_values_without_mutating_the_input",
+      "SchemaValueTests.test_models_and_validation_do_not_load_storage_or_platform_code",
+      "SchemaValueTests.test_product_sql_accepts_every_member_and_rejects_other_values",
+      "SchemaValueTests.test_values_keep_the_existing_external_spelling"
+    ]
+  },
+  "preservation": {
+    "unchanged_sql": {
+      "oneploom/connection.sql": true,
+      "oneploom/plan_decisions.sql": true,
+      "oneploom/schema.sql": true
+    },
+    "passed_inputs": 39,
+    "input_changes_after_pass": [
+      "oneploom/plans/models.py",
+      "oneploom/plans/validation.py",
+      "oneploom/plans/store.py",
+      "tests/plans/test_decisions.py"
+    ],
+    "old_import_or_records_references": [],
+    "empty_identifier_absent": true,
+    "nonbehavioral_changes": {
+      "oneploom/plans/models.py": {
+        "tested_sha256": "f29bc5e43adedd9c67590482d9aba846a01baeabdb069d0df8fc727f7ed0f4f2",
+        "current_sha256": "83662ba07ff7969117efaaa64857b78e48d3f115852613a18029c3403e972d73",
+        "change": "remove one empty line at EOF",
+        "ast_unchanged": true
+      },
+      "oneploom/plans/validation.py": {
+        "tested_sha256": "45a7a9d8b8d91b67585d63e2cba39f63435cc65b1aae4c65bfecbf0d44b2e980",
+        "current_sha256": "dfc0bf918ba76815272655583f84419b4c7dc1972c8fb3b9f5009371131079dc",
+        "change": "remove one empty line at EOF",
+        "ast_unchanged": true
+      },
+      "oneploom/plans/store.py": {
+        "tested_sha256": "d618dd1b23b66a31d69317a37fc34108c9b3682e5bf310feed6d0d6a496f9308",
+        "current_sha256": "416e5cd285ec4153bb27c798d77c6a477871ddd54cb5838499768e0883d98fde",
+        "change": "remove one empty line at EOF",
+        "ast_unchanged": true
+      },
+      "tests/plans/test_decisions.py": {
+        "tested_sha256": "816a4d4b631571d501cfddd30e39b6eaa74c96483686a8259bc0f912a19d270a",
+        "current_sha256": "676e4346b50442b1baad9b6afce6d1d8ed3d458ac3a95b1f49bce9e4eca21445",
+        "change": "update moved test filename in a comment",
+        "ast_unchanged": true
+      }
+    },
+    "test_reuse_reason": "Three final empty lines removed and one test filename comment corrected. Python AST unchanged in all four files; Windows 301 PASS reused."
+  },
+  "limits": [
+    "Internal plan and DB boundary verification, not actual wiki connect or Codex launch",
+    "First two runs failed while importing modules and did not discover the full suite",
+    "Common DB and project package migration remains pending"
+  ]
+}

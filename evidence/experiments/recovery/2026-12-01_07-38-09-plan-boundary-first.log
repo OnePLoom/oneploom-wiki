@@ -1,0 +1,334 @@
+Windows-11-10.0.26300-SP0
+3.13.9 (tags/v3.13.9:8183fa5, Oct 14 2025, 14:09:13) [MSC v.1944 64 bit (AMD64)]
+git version 2.52.0.windows.1
+5.1.26100.10068
+tests.plans.test_decisions (unittest.loader._FailedTest.tests.plans.test_decisions) ... ERROR
+tests.plans.test_preparation (unittest.loader._FailedTest.tests.plans.test_preparation) ... ERROR
+tests.plans.test_task (unittest.loader._FailedTest.tests.plans.test_task) ... ERROR
+tests.plans.test_values (unittest.loader._FailedTest.tests.plans.test_values) ... ERROR
+test_default_start_and_explicit_start_agree (tests.test_cli.ParsingTests.test_default_start_and_explicit_start_agree) ... ok
+test_forwarded_arguments_remain_an_array (tests.test_cli.ParsingTests.test_forwarded_arguments_remain_an_array) ... ok
+test_help_and_version_do_not_open_project_or_catalog (tests.test_cli.ParsingTests.test_help_and_version_do_not_open_project_or_catalog) ... ok
+test_invalid_input_does_not_echo_secret_value (tests.test_cli.ParsingTests.test_invalid_input_does_not_echo_secret_value) ... ok
+test_invalid_inputs_do_not_become_start (tests.test_cli.ParsingTests.test_invalid_inputs_do_not_become_start) ... ok
+test_json_in_forwarded_arguments_is_not_consumed (tests.test_cli.ParsingTests.test_json_in_forwarded_arguments_is_not_consumed) ... ok
+test_machine_error_is_single_json_without_prompt (tests.test_cli.ParsingTests.test_machine_error_is_single_json_without_prompt) ... ok
+test_projects_without_action_shows_help (tests.test_cli.ParsingTests.test_projects_without_action_shows_help) ... ok
+test_resume_parse_error_keeps_requested_operation (tests.test_cli.ParsingTests.test_resume_parse_error_keeps_requested_operation) ... ok
+test_current_project_does_not_depend_on_catalog (tests.test_cli.RoutingTests.test_current_project_does_not_depend_on_catalog) ... ok
+test_explicit_failure_never_reads_catalog (tests.test_cli.RoutingTests.test_explicit_failure_never_reads_catalog) ... ok
+test_interrupted_connection_reports_cancelled (tests.test_cli.RoutingTests.test_interrupted_connection_reports_cancelled) ... ok
+test_selection_in_json_never_prompts_or_reads_catalog (tests.test_cli.RoutingTests.test_selection_in_json_never_prompts_or_reads_catalog) ... ok
+test_displayed_paths_are_not_reloaded (tests.test_cli.SelectionTests.test_displayed_paths_are_not_reloaded) ... ok
+test_empty_and_q_cancel_even_one_item (tests.test_cli.SelectionTests.test_empty_and_q_cancel_even_one_item) ... ok
+test_eof_and_noninteractive_require_input (tests.test_cli.SelectionTests.test_eof_and_noninteractive_require_input) ... ok
+test_interrupt_is_cancelled (tests.test_cli.SelectionTests.test_interrupt_is_cancelled) ... ok
+test_selection_is_exact_and_invalid_number_reprompts (tests.test_cli.SelectionTests.test_selection_is_exact_and_invalid_number_reprompts) ... ok
+test_access_error_is_not_missing_folder (tests.test_connection.ConnectionTests.test_access_error_is_not_missing_folder) ... ok
+test_directory_is_not_map_file (tests.test_connection.ConnectionTests.test_directory_is_not_map_file) ... ok
+test_external_path_rejects_relative_uri_and_invalid_values (tests.test_connection.ConnectionTests.test_external_path_rejects_relative_uri_and_invalid_values) ... ok
+test_external_wiki_missing_registration_is_not_internal_fallback (tests.test_connection.ConnectionTests.test_external_wiki_missing_registration_is_not_internal_fallback) ... ok
+test_external_wiki_uses_registered_folder_and_wiki_relative_map (tests.test_connection.ConnectionTests.test_external_wiki_uses_registered_folder_and_wiki_relative_map) ... ok
+test_file_is_not_wiki_directory (tests.test_connection.ConnectionTests.test_file_is_not_wiki_directory) ... ok
+test_internal_and_external_settings_are_not_silently_prioritized (tests.test_connection.ConnectionTests.test_internal_and_external_settings_are_not_silently_prioritized) ... ok
+test_internal_junction_cannot_escape_project_or_select_root (tests.test_connection.ConnectionTests.test_internal_junction_cannot_escape_project_or_select_root) ... ok
+test_internal_junction_within_project_returns_real_location (tests.test_connection.ConnectionTests.test_internal_junction_within_project_returns_real_location) ... ok
+test_internal_wiki_uses_project_base_without_local_file (tests.test_connection.ConnectionTests.test_internal_wiki_uses_project_base_without_local_file) ... ok
+test_interrupt_during_read_is_not_reported_as_success (tests.test_connection.ConnectionTests.test_interrupt_during_read_is_not_reported_as_success) ... ok
+test_map_junction_cannot_escape_wiki (tests.test_connection.ConnectionTests.test_map_junction_cannot_escape_wiki) ... ok
+test_map_read_error_preserves_source (tests.test_connection.ConnectionTests.test_map_read_error_preserves_source) ... ok
+test_missing_map_is_not_replaced_by_another_file (tests.test_connection.ConnectionTests.test_missing_map_is_not_replaced_by_another_file) ... ok
+test_missing_wiki_is_not_created (tests.test_connection.ConnectionTests.test_missing_wiki_is_not_created) ... ok
+test_network_or_unknown_drive_is_unsupported (tests.test_connection.ConnectionTests.test_network_or_unknown_drive_is_unsupported) ... ok
+test_context_requires_exact_lowercase_sha256_format (tests.test_connection.ExecutionSettingsTests.test_context_requires_exact_lowercase_sha256_format) ... ok
+test_default_does_not_create_saved_choices (tests.test_connection.ExecutionSettingsTests.test_default_does_not_create_saved_choices) ... ok
+test_explicit_choices_preserve_values_without_running_them (tests.test_connection.ExecutionSettingsTests.test_explicit_choices_preserve_values_without_running_them) ... ok
+test_invalid_codex_path_does_not_echo_its_value (tests.test_connection.ExecutionSettingsTests.test_invalid_codex_path_does_not_echo_its_value) ... ok
+test_launch_arguments_must_be_nonempty_strings (tests.test_connection.ExecutionSettingsTests.test_launch_arguments_must_be_nonempty_strings) ... ok
+test_launch_requires_both_known_fields (tests.test_connection.ExecutionSettingsTests.test_launch_requires_both_known_fields) ... ok
+tests.test_connection_store (unittest.loader._FailedTest.tests.test_connection_store) ... ERROR
+tests.test_database_creation (unittest.loader._FailedTest.tests.test_database_creation) ... ERROR
+tests.test_database_initialization (unittest.loader._FailedTest.tests.test_database_initialization) ... ERROR
+test_conversion_failure_retains_file_and_closes_handle (tests.test_file_creation.CreationTests.test_conversion_failure_retains_file_and_closes_handle) ... ok
+test_exception_and_keyboard_interrupt_retain_partial_file (tests.test_file_creation.CreationTests.test_exception_and_keyboard_interrupt_retain_partial_file) ... ok
+test_existing_directory_and_child_are_preserved (tests.test_file_creation.CreationTests.test_existing_directory_and_child_are_preserved) ... ok
+test_existing_file_content_and_identity_are_unchanged (tests.test_file_creation.CreationTests.test_existing_file_content_and_identity_are_unchanged) ... ok
+test_existing_hard_link_is_preserved (tests.test_file_creation.CreationTests.test_existing_hard_link_is_preserved) ... ok
+test_existing_junction_parent_is_not_followed (tests.test_file_creation.CreationTests.test_existing_junction_parent_is_not_followed) ... ok
+test_handle_blocks_other_process_access_until_context_ends (tests.test_file_creation.CreationTests.test_handle_blocks_other_process_access_until_context_ends) ... ok
+test_invalid_paths_do_not_reach_creation (tests.test_file_creation.CreationTests.test_invalid_paths_do_not_reach_creation) ... ok
+test_late_hard_link_is_visible_and_is_not_promised_to_be_blocked (tests.test_file_creation.CreationTests.test_late_hard_link_is_visible_and_is_not_promised_to_be_blocked) ... ok
+test_late_other_process_creation_is_preserved (tests.test_file_creation.CreationTests.test_late_other_process_creation_is_preserved) ... ok
+test_late_parent_junction_creates_nothing_outside (tests.test_file_creation.CreationTests.test_late_parent_junction_creates_nothing_outside) ... ok
+test_missing_parent_is_not_created (tests.test_file_creation.CreationTests.test_missing_parent_is_not_created) ... ok
+test_native_failure_does_not_fall_back_to_path_creation (tests.test_file_creation.CreationTests.test_native_failure_does_not_fall_back_to_path_creation) ... ok
+test_new_file_read_write_truncate_flush_identity_and_noninheritance (tests.test_file_creation.CreationTests.test_new_file_read_write_truncate_flush_identity_and_noninheritance) ... ok
+test_oversized_name_is_not_truncated_to_another_name (tests.test_file_creation.CreationTests.test_oversized_name_is_not_truncated_to_another_name) ... ok
+test_path_check_failure_retains_created_file_and_releases_it (tests.test_file_creation.CreationTests.test_path_check_failure_retains_created_file_and_releases_it) ... ok
+test_process_exit_retains_partial_file_and_releases_handles (tests.test_file_creation.CreationTests.test_process_exit_retains_partial_file_and_releases_handles) ... ok
+test_readonly_existing_file_is_preserved (tests.test_file_creation.CreationTests.test_readonly_existing_file_is_preserved) ... ok
+test_stream_close_failure_preserves_written_file (tests.test_file_creation.CreationTests.test_stream_close_failure_preserves_written_file) ... ok
+test_unconfirmed_created_status_releases_handle_without_deleting (tests.test_file_creation.CreationTests.test_unconfirmed_created_status_releases_handle_without_deleting) ... ok
+test_unrepresentable_unicode_name_creates_nothing (tests.test_file_creation.CreationTests.test_unrepresentable_unicode_name_creates_nothing) ... ok
+test_actual_process_exit_before_and_after_rename (tests.test_file_rename.RenameTests.test_actual_process_exit_before_and_after_rename) ... ok
+test_both_parent_paths_are_protected_during_rename (tests.test_file_rename.RenameTests.test_both_parent_paths_are_protected_during_rename) ... ok
+test_changed_body_rejects_old_state (tests.test_file_rename.RenameTests.test_changed_body_rejects_old_state) ... ok
+test_close_failure_after_rename_keeps_actual_file (tests.test_file_rename.RenameTests.test_close_failure_after_rename_keeps_actual_file) ... ok
+test_destination_directory_is_preserved (tests.test_file_rename.RenameTests.test_destination_directory_is_preserved) ... ok
+test_destination_file_is_never_overwritten_even_with_same_bytes (tests.test_file_rename.RenameTests.test_destination_file_is_never_overwritten_even_with_same_bytes) ... ok
+test_destination_junction_parent_is_rejected (tests.test_file_rename.RenameTests.test_destination_junction_parent_is_rejected) ... ok
+test_empty_parent_is_protected_without_child_file_handle (tests.test_file_rename.RenameTests.test_empty_parent_is_protected_without_child_file_handle) ... ok
+test_existing_alias_as_destination_is_not_overwritten (tests.test_file_rename.RenameTests.test_existing_alias_as_destination_is_not_overwritten) ... ok
+test_interruption_before_and_after_native_rename_preserves_actual_result (tests.test_file_rename.RenameTests.test_interruption_before_and_after_native_rename_preserves_actual_result) ... ok
+test_invalid_destination_paths_do_not_change_source (tests.test_file_rename.RenameTests.test_invalid_destination_paths_do_not_change_source) ... ok
+test_invalid_rename_flag_and_missing_state_have_no_effect (tests.test_file_rename.RenameTests.test_invalid_rename_flag_and_missing_state_have_no_effect) ... ok
+test_late_destination_alias_keeps_same_file_identity_and_data (tests.test_file_rename.RenameTests.test_late_destination_alias_keeps_same_file_identity_and_data) ... ok
+test_late_destination_creation_by_other_process_is_preserved (tests.test_file_rename.RenameTests.test_late_destination_creation_by_other_process_is_preserved) ... ok
+test_late_destination_junction_does_not_redirect_rename (tests.test_file_rename.RenameTests.test_late_destination_junction_does_not_redirect_rename) ... ok
+test_late_hard_link_retains_original_bytes_after_rename_and_new_file (tests.test_file_rename.RenameTests.test_late_hard_link_retains_original_bytes_after_rename_and_new_file) ... ok
+test_missing_destination_parent_is_not_created (tests.test_file_rename.RenameTests.test_missing_destination_parent_is_not_created) ... ok
+test_normal_read_handle_cannot_rename (tests.test_file_rename.RenameTests.test_normal_read_handle_cannot_rename) ... ok
+test_postcheck_failure_keeps_moved_file_without_automatic_rollback (tests.test_file_rename.RenameTests.test_postcheck_failure_keeps_moved_file_without_automatic_rollback) ... ok
+test_rename_access_does_not_grant_data_write (tests.test_file_rename.RenameTests.test_rename_access_does_not_grant_data_write) ... ok
+test_rename_api_failure_preserves_files_and_releases_parents (tests.test_file_rename.RenameTests.test_rename_api_failure_preserves_files_and_releases_parents) ... ok
+test_rename_preserves_attributes_stream_and_security (tests.test_file_rename.RenameTests.test_rename_preserves_attributes_stream_and_security) ... ok
+test_rename_preserves_file_and_open_stream (tests.test_file_rename.RenameTests.test_rename_preserves_file_and_open_stream) ... ok
+test_replaced_file_with_same_body_rejects_old_identity (tests.test_file_rename.RenameTests.test_replaced_file_with_same_body_rejects_old_identity) ... ok
+test_same_volume_other_folder_rename_and_return (tests.test_file_rename.RenameTests.test_same_volume_other_folder_rename_and_return) ... ok
+test_source_and_destination_must_differ (tests.test_file_rename.RenameTests.test_source_and_destination_must_differ) ... ok
+test_state_hashes_whole_file_and_preserves_position (tests.test_file_rename.RenameTests.test_state_hashes_whole_file_and_preserves_position) ... ok
+test_actual_path_mismatch_rejects_and_releases (tests.test_files.FileTests.test_actual_path_mismatch_rejects_and_releases) ... ok
+test_bytes_identity_noninheritance_and_close (tests.test_files.FileTests.test_bytes_identity_noninheritance_and_close) ... ok
+test_close_failure_is_not_success_and_other_handles_are_closed (tests.test_files.FileTests.test_close_failure_is_not_success_and_other_handles_are_closed) ... ok
+test_default_stream_cannot_write (tests.test_files.FileTests.test_default_stream_cannot_write) ... ok
+test_descriptor_does_not_grant_write_access_either (tests.test_files.FileTests.test_descriptor_does_not_grant_write_access_either) ... ok
+test_directory_and_hard_links_are_not_normal_files (tests.test_files.FileTests.test_directory_and_hard_links_are_not_normal_files) ... ok
+test_exceptions_and_keyboard_interrupt_release_all_handles (tests.test_files.FileTests.test_exceptions_and_keyboard_interrupt_release_all_handles) ... ok
+test_existing_reader_prevents_exclusive_access_then_retry_works (tests.test_files.FileTests.test_existing_reader_prevents_exclusive_access_then_retry_works) ... ok
+test_existing_writable_mapping_prevents_exclusive_access (tests.test_files.FileTests.test_existing_writable_mapping_prevents_exclusive_access) ... ok
+test_failed_descriptor_or_stream_conversion_releases_owner_once (tests.test_files.FileTests.test_failed_descriptor_or_stream_conversion_releases_owner_once) ... ok
+test_held_file_blocks_read_write_delete_and_replace (tests.test_files.FileTests.test_held_file_blocks_read_write_delete_and_replace) ... ok
+test_information_failure_or_incomplete_path_does_not_continue (tests.test_files.FileTests.test_information_failure_or_incomplete_path_does_not_continue) ... ok
+test_junction_parent_is_rejected_and_released (tests.test_files.FileTests.test_junction_parent_is_rejected_and_released) ... ok
+test_missing_file_or_parent_is_never_created (tests.test_files.FileTests.test_missing_file_or_parent_is_never_created) ... ok
+test_new_hard_link_is_possible_but_alias_cannot_write_while_held (tests.test_files.FileTests.test_new_hard_link_is_possible_but_alias_cannot_write_while_held) ... ok
+test_open_errors_release_previously_held_parents (tests.test_files.FileTests.test_open_errors_release_previously_held_parents) ... ok
+test_other_process_is_blocked_until_context_exits (tests.test_files.FileTests.test_other_process_is_blocked_until_context_exits) ... ok
+test_parent_rename_is_blocked_but_unrelated_file_can_change (tests.test_files.FileTests.test_parent_rename_is_blocked_but_unrelated_file_can_change) ... ok
+test_process_exit_releases_handle_without_modifying_file (tests.test_files.FileTests.test_process_exit_releases_handle_without_modifying_file) ... ok
+test_readonly_file_can_be_read_without_changing_attributes (tests.test_files.FileTests.test_readonly_file_can_be_read_without_changing_attributes) ... ok
+test_relative_parent_traversal_network_device_and_stream_are_rejected (tests.test_files.FileTests.test_relative_parent_traversal_network_device_and_stream_are_rejected) ... ok
+test_actual_powershell_keeps_project_argument (tests.test_process.ProcessTests.test_actual_powershell_keeps_project_argument) ... ok
+test_actual_subprocess_preserves_project_and_returns_utf8_json (tests.test_process.ProcessTests.test_actual_subprocess_preserves_project_and_returns_utf8_json) ... ok
+test_actual_windows_share_denial_is_not_empty_config (tests.test_process.ProcessTests.test_actual_windows_share_denial_is_not_empty_config) ... ok
+test_current_directory_and_nested_directory_resolve_same_root (tests.test_process.ProcessTests.test_current_directory_and_nested_directory_resolve_same_root) ... ok
+test_external_wiki_is_reused_without_saving_or_creating_files (tests.test_process.ProcessTests.test_external_wiki_is_reused_without_saving_or_creating_files) ... ok
+test_help_without_git (tests.test_process.ProcessTests.test_help_without_git) ... ok
+test_invalid_saved_execution_choice_stops_without_echoing_input (tests.test_process.ProcessTests.test_invalid_saved_execution_choice_stops_without_echoing_input) ... ok
+test_missing_external_connection_does_not_fall_back_to_internal_docs (tests.test_process.ProcessTests.test_missing_external_connection_does_not_fall_back_to_internal_docs) ... ok
+test_outside_json_is_not_interactive (tests.test_process.ProcessTests.test_outside_json_is_not_interactive) ... ok
+test_two_projects_with_same_id_keep_separate_external_wikis (tests.test_process.ProcessTests.test_two_projects_with_same_id_keep_separate_external_wikis) ... ok
+test_valid_explicit_target_outside_current_project (tests.test_process.ProcessTests.test_valid_explicit_target_outside_current_project) ... ok
+test_bad_catalog_is_not_repaired (tests.test_project.JsonTests.test_bad_catalog_is_not_repaired) ... ok
+test_catalog_does_not_open_registered_projects (tests.test_project.JsonTests.test_catalog_does_not_open_registered_projects) ... ok
+test_catalog_missing_does_not_create_files (tests.test_project.JsonTests.test_catalog_missing_does_not_create_files) ... ok
+test_invalid_json_and_duplicate_keys_preserve_bytes (tests.test_project.JsonTests.test_invalid_json_and_duplicate_keys_preserve_bytes) ... ok
+test_permission_failure_is_not_missing_catalog (tests.test_project.JsonTests.test_permission_failure_is_not_missing_catalog) ... ok
+test_bare_repository_is_not_a_project (tests.test_project.ProjectTests.test_bare_repository_is_not_a_project) ... ok
+test_broken_git_boundary_is_not_outside (tests.test_project.ProjectTests.test_broken_git_boundary_is_not_outside) ... ok
+test_custom_install_is_used (tests.test_project.ProjectTests.test_custom_install_is_used) ... ok
+test_default_install_is_read_only (tests.test_project.ProjectTests.test_default_install_is_read_only) ... ok
+test_different_project_id_and_unknown_fields_are_rejected (tests.test_project.ProjectTests.test_different_project_id_and_unknown_fields_are_rejected) ... ok
+test_external_local_directory_is_rejected_even_without_config (tests.test_project.ProjectTests.test_external_local_directory_is_rejected_even_without_config) ... ok
+test_git_worktree_configuration_cannot_redirect_explicit_target (tests.test_project.ProjectTests.test_git_worktree_configuration_cannot_redirect_explicit_target) ... ok
+test_home_and_drive_root_are_not_targets (tests.test_project.ProjectTests.test_home_and_drive_root_are_not_targets) ... ok
+test_inherited_git_directory_is_not_used (tests.test_project.ProjectTests.test_inherited_git_directory_is_not_used) ... ok
+test_junction_outside_project_is_rejected (tests.test_project.ProjectTests.test_junction_outside_project_is_rejected) ... ok
+test_local_configuration_copied_from_other_clone (tests.test_project.ProjectTests.test_local_configuration_copied_from_other_clone) ... ok
+test_missing_git_is_explicit (tests.test_project.ProjectTests.test_missing_git_is_explicit) ... ok
+test_missing_or_file_target_is_rejected (tests.test_project.ProjectTests.test_missing_or_file_target_is_rejected) ... ok
+test_missing_registered_location_does_not_fall_back (tests.test_project.ProjectTests.test_missing_registered_location_does_not_fall_back) ... ok
+test_module_path_invalid_values_do_not_select_default (tests.test_project.ProjectTests.test_module_path_invalid_values_do_not_select_default) ... ok
+test_moved_checkout_with_old_local_path_is_not_repaired (tests.test_project.ProjectTests.test_moved_checkout_with_old_local_path_is_not_repaired) ... ok
+test_nested_repository_cannot_be_module (tests.test_project.ProjectTests.test_nested_repository_cannot_be_module) ... ok
+test_nested_repository_is_not_parent (tests.test_project.ProjectTests.test_nested_repository_is_not_parent) ... ok
+test_network_drive_classification_stops_before_git (tests.test_project.ProjectTests.test_network_drive_classification_stops_before_git) ... ok
+test_normalized_module_cannot_use_private_state_directory (tests.test_project.ProjectTests.test_normalized_module_cannot_use_private_state_directory) ... ok
+test_permissions_error_is_not_missing_installation (tests.test_project.ProjectTests.test_permissions_error_is_not_missing_installation) ... ok
+test_project_identity_not_found_in_another_registered_clone (tests.test_project.ProjectTests.test_project_identity_not_found_in_another_registered_clone) ... ok
+test_project_outside_does_not_scan_children (tests.test_project.ProjectTests.test_project_outside_does_not_scan_children) ... ok
+test_root_and_nested_directory (tests.test_project.ProjectTests.test_root_and_nested_directory) ... ok
+test_shared_wiki_shape_is_checked (tests.test_project.ProjectTests.test_shared_wiki_shape_is_checked) ... ok
+test_worktree_git_file_is_supported (tests.test_project.ProjectTests.test_worktree_git_file_is_supported) ... ok
+test_assertion_failure_fails (tests.test_runner.RunnerTests.test_assertion_failure_fails) ... ok
+test_deprecation_warning_fails (tests.test_runner.RunnerTests.test_deprecation_warning_fails) ... ok
+test_entrypoint_uses_its_repository_instead_of_working_directory (tests.test_runner.RunnerTests.test_entrypoint_uses_its_repository_instead_of_working_directory) ... ok
+test_import_error_fails (tests.test_runner.RunnerTests.test_import_error_fails) ... ok
+test_interruption_does_not_pass (tests.test_runner.RunnerTests.test_interruption_does_not_pass) ... ok
+test_missing_required_tool_does_not_start_tests (tests.test_runner.RunnerTests.test_missing_required_tool_does_not_start_tests) ... ok
+test_no_tests_fails (tests.test_runner.RunnerTests.test_no_tests_fails) ... ok
+test_setup_error_fails (tests.test_runner.RunnerTests.test_setup_error_fails) ... ok
+test_skip_with_or_without_passing_test_fails (tests.test_runner.RunnerTests.test_skip_with_or_without_passing_test_fails) ... ok
+test_success_requires_actual_tests (tests.test_runner.RunnerTests.test_success_requires_actual_tests) ... ok
+tests.test_storage (unittest.loader._FailedTest.tests.test_storage) ... ERROR
+test_absolute_paths_are_required_for_saved_roots (tests.test_windows.PathFormatTests.test_absolute_paths_are_required_for_saved_roots) ... ok
+test_ambiguous_or_unsupported_inputs (tests.test_windows.PathFormatTests.test_ambiguous_or_unsupported_inputs) ... ok
+test_relative_scope_rules (tests.test_windows.PathFormatTests.test_relative_scope_rules) ... ok
+test_actual_known_folder_lookup_without_creation (tests.test_windows.WindowsTests.test_actual_known_folder_lookup_without_creation) ... ok
+
+======================================================================
+ERROR: tests.plans.test_decisions (unittest.loader._FailedTest.tests.plans.test_decisions)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: tests.plans.test_decisions
+Traceback (most recent call last):
+  File "<user-home>\AppData\Local\Programs\Python\Python313\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "<user-home>\AppData\Local\Programs\Python\Python313\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "<workspace>\tests\plans\test_decisions.py", line 14, in <module>
+    from oneploom.plans.store import save_decisions
+  File "<workspace>\oneploom\plans\store.py", line 9, in <module>
+    from .validation import (is_identifier, is_text, json_object, validate_decisions,
+                             validate_plan, validate_task)
+ImportError: cannot import name 'is_text' from 'oneploom.plans.validation' (<workspace>\oneploom\plans\validation.py)
+
+
+======================================================================
+ERROR: tests.plans.test_preparation (unittest.loader._FailedTest.tests.plans.test_preparation)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: tests.plans.test_preparation
+Traceback (most recent call last):
+  File "<user-home>\AppData\Local\Programs\Python\Python313\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "<user-home>\AppData\Local\Programs\Python\Python313\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "<workspace>\tests\plans\test_preparation.py", line 16, in <module>
+    from oneploom.plans.store import prepare_plan, prepare_task, save_decisions
+  File "<workspace>\oneploom\plans\store.py", line 9, in <module>
+    from .validation import (is_identifier, is_text, json_object, validate_decisions,
+                             validate_plan, validate_task)
+ImportError: cannot import name 'is_text' from 'oneploom.plans.validation' (<workspace>\oneploom\plans\validation.py)
+
+
+======================================================================
+ERROR: tests.plans.test_task (unittest.loader._FailedTest.tests.plans.test_task)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: tests.plans.test_task
+Traceback (most recent call last):
+  File "<user-home>\AppData\Local\Programs\Python\Python313\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "<user-home>\AppData\Local\Programs\Python\Python313\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "<workspace>\tests\plans\test_task.py", line 13, in <module>
+    from oneploom.plans.store import prepare_task, save_decisions
+  File "<workspace>\oneploom\plans\store.py", line 9, in <module>
+    from .validation import (is_identifier, is_text, json_object, validate_decisions,
+                             validate_plan, validate_task)
+ImportError: cannot import name 'is_text' from 'oneploom.plans.validation' (<workspace>\oneploom\plans\validation.py)
+
+
+======================================================================
+ERROR: tests.plans.test_values (unittest.loader._FailedTest.tests.plans.test_values)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: tests.plans.test_values
+Traceback (most recent call last):
+  File "<user-home>\AppData\Local\Programs\Python\Python313\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "<user-home>\AppData\Local\Programs\Python\Python313\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "<workspace>\tests\plans\test_values.py", line 17, in <module>
+    from oneploom.plans.store import prepare_plan, prepare_task, save_decisions
+  File "<workspace>\oneploom\plans\store.py", line 9, in <module>
+    from .validation import (is_identifier, is_text, json_object, validate_decisions,
+                             validate_plan, validate_task)
+ImportError: cannot import name 'is_text' from 'oneploom.plans.validation' (<workspace>\oneploom\plans\validation.py)
+
+
+======================================================================
+ERROR: tests.test_connection_store (unittest.loader._FailedTest.tests.test_connection_store)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: tests.test_connection_store
+Traceback (most recent call last):
+  File "<user-home>\AppData\Local\Programs\Python\Python313\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "<user-home>\AppData\Local\Programs\Python\Python313\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "<workspace>\tests\test_connection_store.py", line 16, in <module>
+    from oneploom.storage import transaction
+  File "<workspace>\oneploom\storage.py", line 14, in <module>
+    from .plans.store import prepare_task, task_record
+  File "<workspace>\oneploom\plans\store.py", line 9, in <module>
+    from .validation import (is_identifier, is_text, json_object, validate_decisions,
+                             validate_plan, validate_task)
+ImportError: cannot import name 'is_text' from 'oneploom.plans.validation' (<workspace>\oneploom\plans\validation.py)
+
+
+======================================================================
+ERROR: tests.test_database_creation (unittest.loader._FailedTest.tests.test_database_creation)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: tests.test_database_creation
+Traceback (most recent call last):
+  File "<user-home>\AppData\Local\Programs\Python\Python313\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "<user-home>\AppData\Local\Programs\Python\Python313\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "<workspace>\tests\test_database_creation.py", line 18, in <module>
+    from oneploom.storage import reserve_database, transaction
+  File "<workspace>\oneploom\storage.py", line 14, in <module>
+    from .plans.store import prepare_task, task_record
+  File "<workspace>\oneploom\plans\store.py", line 9, in <module>
+    from .validation import (is_identifier, is_text, json_object, validate_decisions,
+                             validate_plan, validate_task)
+ImportError: cannot import name 'is_text' from 'oneploom.plans.validation' (<workspace>\oneploom\plans\validation.py)
+
+
+======================================================================
+ERROR: tests.test_database_initialization (unittest.loader._FailedTest.tests.test_database_initialization)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: tests.test_database_initialization
+Traceback (most recent call last):
+  File "<user-home>\AppData\Local\Programs\Python\Python313\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "<user-home>\AppData\Local\Programs\Python\Python313\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "<workspace>\tests\test_database_initialization.py", line 16, in <module>
+    from oneploom.storage import SCHEMA_VERSION, initialize_database, transaction
+  File "<workspace>\oneploom\storage.py", line 14, in <module>
+    from .plans.store import prepare_task, task_record
+  File "<workspace>\oneploom\plans\store.py", line 9, in <module>
+    from .validation import (is_identifier, is_text, json_object, validate_decisions,
+                             validate_plan, validate_task)
+ImportError: cannot import name 'is_text' from 'oneploom.plans.validation' (<workspace>\oneploom\plans\validation.py)
+
+
+======================================================================
+ERROR: tests.test_storage (unittest.loader._FailedTest.tests.test_storage)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: tests.test_storage
+Traceback (most recent call last):
+  File "<user-home>\AppData\Local\Programs\Python\Python313\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "<user-home>\AppData\Local\Programs\Python\Python313\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "<workspace>\tests\test_storage.py", line 15, in <module>
+    from oneploom.storage import transaction
+  File "<workspace>\oneploom\storage.py", line 14, in <module>
+    from .plans.store import prepare_task, task_record
+  File "<workspace>\oneploom\plans\store.py", line 9, in <module>
+    from .validation import (is_identifier, is_text, json_object, validate_decisions,
+                             validate_plan, validate_task)
+ImportError: cannot import name 'is_text' from 'oneploom.plans.validation' (<workspace>\oneploom\plans\validation.py)
+
+
+----------------------------------------------------------------------
+Ran 173 tests in 8.656s
+
+FAILED (errors=8)
