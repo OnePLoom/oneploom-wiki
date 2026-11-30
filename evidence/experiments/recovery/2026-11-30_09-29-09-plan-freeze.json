@@ -1,0 +1,29 @@
+{
+  "exit_code": 0,
+  "elapsed_seconds": 10.584852455998771,
+  "inputs_sha256": {
+    "probe.py": "595f01044a9f33325c6cda7582fd2cf0b29765c7b25899edf454735d4cb73884",
+    "wiki/design/workflow/schema.sql": "8d99ecc3d6c11cd54cad5687b17a2c255207ac8fd33e08c0249e50dd21250de9",
+    "code/oneploom/plan_decisions.sql": "29917c2019c84e45b4aedf09c7a985a2cfbcd1c495dc16facdd8b5067ac42a5f",
+    "code/oneploom/connection.sql": "435a67aea17f35a19ae41baf43c80e0564904bb0e2d3c81e47d573ddb60a18c5",
+    "code/oneploom/plan_store.py": "554457549fa7b59dee7a4d9371f67dd7ce260f3cdcdb4d030873cf1bf8e3ea29",
+    "code/oneploom/storage.py": "1b56f140b53d1a8429047822b66a7e746e762c03b850e886ebeb93bfe0388ba6"
+  },
+  "input_unchanged": true,
+  "result": {
+    "tests": 7,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "sqlite": "3.50.4",
+    "observed": {
+      "candidate_late_change": "rejected",
+      "candidate_unused_draft": "accepted",
+      "candidate_approved_after_reference_removed": "rejected",
+      "candidate_cancelled_after_reference_removed": "rejected",
+      "candidate_previous_plan": "rejected",
+      "current_plan": "rejected",
+      "baseline_approved_after_reference_removed": "accepted; contract gap reproduced"
+    }
+  }
+}
