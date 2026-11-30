@@ -333,6 +333,8 @@ OS 사용자 폴더 조회, 파일 쓰기와 Git 제외, AI CLI의 실제 쓰기
 
 [새 DB 파일 확보의 Windows 검사](../evidence/experiments/recovery/2026-11-30_08-32-19-database-creation.md)는 기존 파일 거부, SQLite 연결과 작성자 잠금, 늦은 경로 변경, 생성/COMMIT 전후 종료를 확인했다. 후속 [제품 초기화 검사](../evidence/experiments/recovery/2026-11-30_09-51-02-database-initialization.md)에서는 실제 구조와 첫 작업/계획의 동시 저장, 저장 전후 종료, 동일 요청 재전달과 승인/취소 계획의 고정을 확인했다. 남은 파일의 소유/복구 판정, 최초 인계와 JSON 이전/CLI 재개는 아직이므로 위 전체 수용 항목은 체크하지 않는다.
 
+[첫 변경 계획 준비의 Windows 검사](../evidence/experiments/recovery/2026-11-30_12-16-13-plan-preparation.md)는 실제 단위/검사 의무 저장, 필수 참조 누락/순환/부분 기록 거부, 동일 요청 재전달과 현재 참조 연결 전후 종료를 확인했다. 실제 대상의 의미/파일 검사와 범위 해시/확인 입력, JSON 이전 및 CLI 사용은 남아 있으므로 전체 PR 전 수용 항목은 미완료로 유지한다.
+
 ### 파일 반영의 기존 확인 입력
 
 | 입력, 실패 지점 | 확인할 결과 |
