@@ -15,7 +15,7 @@
 | [검증과 복구 기록](workflow/records.md) | `design/workflow/records.md` |
 | [SQLite 저장 규칙](workflow/storage.md) | `design/workflow/storage.md` |
 | [복구 자료의 백업과 정리](workflow/maintenance.md) | `design/workflow/maintenance.md` |
-| [저장 제약 SQL 초안](workflow/schema.sql) | `design/workflow/schema.sql` |
+| [현재 저장 구조와 이전 SQL의 경계](workflow/storage.md#DDL과%20저장%20코드의%20경계) | 제품 SQL은 코드 저장소, `design/workflow/schema.sql`은 고정된 예비 검사 입력 |
 | [진입과 프로젝트 연결](runtime/entry.md) | `design/runtime/entry.md` |
 | [설치와 기존 자료 보존](runtime/install.md) | `design/runtime/install.md` |
 | [갱신과 복원](runtime/update.md) | `design/runtime/update.md` |
