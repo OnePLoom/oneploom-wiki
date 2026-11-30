@@ -1,0 +1,14 @@
+{"tests": 7, "failures": 0, "errors": 0, "skipped": 0, "sqlite": "3.50.4", "observed": {"candidate_late_change": "rejected", "candidate_unused_draft": "accepted", "candidate_approved_after_reference_removed": "rejected", "candidate_cancelled_after_reference_removed": "rejected", "candidate_previous_plan": "rejected", "current_plan": "rejected", "baseline_approved_after_reference_removed": "accepted; contract gap reproduced"}}
+
+test_candidate_changes_rejected_for_existing_unit (__main__.FreezeTests.test_candidate_changes_rejected_for_existing_unit) ... ok
+test_candidate_does_not_freeze_unused_draft (__main__.FreezeTests.test_candidate_does_not_freeze_unused_draft) ... ok
+test_candidate_keeps_approved_plan_frozen (__main__.FreezeTests.test_candidate_keeps_approved_plan_frozen) ... ok
+test_candidate_keeps_cancelled_plan_frozen (__main__.FreezeTests.test_candidate_keeps_cancelled_plan_frozen) ... ok
+test_candidate_preserves_previous_plan_rule (__main__.FreezeTests.test_candidate_preserves_previous_plan_rule) ... ok
+test_current_plan_is_already_frozen (__main__.FreezeTests.test_current_plan_is_already_frozen) ... ok
+test_existing_schema_allows_late_unit_after_reference_removed (__main__.FreezeTests.test_existing_schema_allows_late_unit_after_reference_removed) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 10.128s
+
+OK
