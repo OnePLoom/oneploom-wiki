@@ -94,9 +94,9 @@ oneploom/
 
 | 목표 위치 | 이전 코드에서 가져올 책임 | 함께 조정할 연결 |
 | --- | --- | --- |
-| `cli.py` | 기존 명령 해석과 실행 조합, `project.choose_project`의 화면 입력/출력 | 선택 화면의 테스트와 실제 CLI 호출. 프로젝트 검사 규칙을 CLI에 복제하지 않음 |
-| `projects/discovery.py` | `git_root`, `resolve_project`, `read_catalog` | 공통 JSON 판독은 config 사용. 목록을 읽는 일과 선택을 입력받는 일을 구분 |
-| `projects/config.py` | `Module`, `read_json`, `find_module`과 내부 설정 검사, `parse_settings`, `execution_settings` | 실제 WIKI 본문/위치표 접근은 가져오지 않음. 중복 JSON 키/잘못된 값 거부를 유지 |
+| `cli.py` | 기존 명령 해석과 실행 조합, `_choose_project`의 화면 입력/출력 | 선택 화면의 테스트와 실제 CLI 호출. 프로젝트 검사 규칙을 CLI에 복제하지 않음 |
+| `projects/discovery.py` | `_git_root`, `resolve_project`, `read_catalog`, `find_module`과 실제 경로 경계 검사 | config의 JSON 판독과 자료형 사용. Git 경계와 설치 경로를 같은 발견 책임에 두며 목록 선택 화면은 CLI에 둠 |
+| `projects/config.py` | `Module`, `read_json`, `parse_settings`, `_execution_settings`와 JSON 판독 보조 함수 | JSON 읽기와 운영 선택의 형식을 소유. Git 발견이나 실제 WIKI 조회는 불러오지 않고 중복 키/잘못된 값 거부를 유지 |
 | `projects/connection.py` | `Connection`, `resolve_connection` | config에서 해석한 값으로 실제 WIKI와 위치표 경계를 확인 |
 | `projects/store.py` | `SavedSettings`, `read_settings` | config의 값 검사를 재사용. DB 식별/변경 번호와 실제 작업 사본 대조를 유지 |
 | `plans/models.py` | `TaskPlan`, `PlanCheck`, `VerificationPlan`, `PlanChange`, `PlanUnit`, `DecisionRequest`, 의미별 고정 값 | SQL과 CLI를 import하지 않음. Enum의 외부 문자열 표현은 기존 DB/JSON 계약과 동일하게 유지 |
@@ -156,6 +156,25 @@ plans.store → plans.validation → plans.models
 참고 코드의 [CPython PSF 고지](https://github.com/python/cpython/blob/v3.13.9/LICENSE), [Requests Apache-2.0 고지](https://github.com/psf/requests/blob/v2.32.5/LICENSE), [SciPy BSD-3-Clause 고지](https://github.com/scipy/scipy/blob/v1.16.2/LICENSE.txt)를 확인했다. 이번에는 명명/호출 사례를 비교했으며 외부 소스나 새 의존성을 제품에 편입하지 않았다.
 
 현재 입력과 실제 Windows 확인은 [내부 함수 명명 검증](../../evidence/experiments/recovery/2026-12-01_08-42-53-internal-interfaces.md)에 보존한다.
+
+## 프로젝트 발견과 설정의 의존 방향
+
+프로젝트 분리 구현 때 초안의 `config.find_module` 배치를 조정했다. 설치 위치 확인은 Git 작업 사본의 경계 확인이 필요하고, discovery의 등록 목록 읽기는 config의 JSON 판독이 필요하다. 초안 그대로면 config와 discovery가 서로를 불러오므로 실제 위치를 찾는 `find_module`과 `_inside`를 discovery에 둔다. 발견 시점의 프로젝트 식별/설치 필드 대조도 기존 순서로 함께 유지한다.
+
+```text
+cli → projects.discovery / projects.connection
+projects.discovery → projects.config + Windows 경로 검사
+projects.connection → projects.config + Windows 경로 검사
+projects.store → projects.config + Windows 경로 형식
+```
+
+config는 JSON을 읽고 운영 선택을 해석하며 Git 발견, WIKI 확인이나 DB 조회를 호출하지 않는다. store는 확인한 DB 연결에서 현재 값을 읽어 같은 형식 검사에 전달한다. 실제 WIKI 접근이 필요한 호출자가 connection을 조합한다. config에서 discovery를 함수 안에 늦게 import해 순환을 숨기거나 별도 공통 Git 모듈을 추가하는 대신 기존 발견 책임을 한곳에 모았다.
+
+`git_root`는 discovery 내부의 `_git_root`, 실행 옵션 일부만 검사하는 함수는 config의 `_execution_settings`, 화면 선택은 CLI 내부의 `_choose_project`로 표시한다. 다른 기능이 사용할 `resolve_project`, `read_catalog`, `find_module`, `read_json`, `parse_settings`, `resolve_connection`, `read_settings`는 현재 이름을 유지한다. 접두어의 의미는 위 내부 함수 기준을 따른다.
+
+기존 프로젝트/연결 테스트는 `tests/projects/`로 함께 옮겼다. JSON/설정, 발견/목록, 실제 WIKI, DB 조회를 나누고 기존 CLI/프로세스 검사는 진입점에서 유지한다. 오류 주입 경로와 SQL 상대 경로, 하위 기반의 금지 의존 검사도 새 위치에 맞췄다. 테스트 발견 목록을 대조해 기존304개가 유지됐고 실제 Windows 전체 검사가 통과했다. 독립 Python 프로세스에서도 config와 store가 발견/실제 WIKI/CLI/DB 수명 모듈을 불러오지 않는지 확인했다.
+
+[프로젝트 패키지 검증](../../evidence/experiments/runtime/2026-12-01_09-03-42-project-boundary.md)에 함수 본문의 대응과 실제 검사, 남은 사용자 실행 범위를 보존한다. 이 분리는 CLI가 운영 값을 DB에서 읽도록 전환하거나 전체 연결 명령을 구현한 결과가 아니다.
 
 ## src 배치와 배포의 구분
 

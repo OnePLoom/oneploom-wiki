@@ -162,7 +162,7 @@ WIKI를 예로 들면, 재사용할 코드는 **허용 경로 확인, 원문 읽
 
 첫 구현에는 실제 필요한 계약과 Codex 연결만 만들고, 미사용 provider, 거대한 공통 인터페이스, 동적 plugin 프레임워크를 미리 만들지 않는다. Codex plugin을 배포 수단으로 채택하더라도 핵심 정책은 plugin의 전용 경로/이벤트에서 분리해 호출한다. 아키텍처의 연결부 분리와 Codex의 plugin 상품 기능은 다른 개념이다. 변경 이유별 의존 경계를 유지하되 예상 기능을 모두 선행 구현하지 않는 기준은 [Robert C. Martin의 OCP 설명](https://blog.cleancoder.com/uncle-bob/2014/05/12/TheOpenClosedPrinciple.html)과 [Martin Fowler의 YAGNI 설명](https://martinfowler.com/bliki/Yagni.html)을 참고한 이 설계의 적용 판단이다.
 
-현재 제품 구현에서는 공통 오류와 Windows 경로/파일 처리를 분리하고, 계획 자료형/입력 검사/저장을 `plans` 안에서 구분했다. 호출부와 테스트를 함께 이전한 범위, 평면 배치 및 전체 선행 계층화와 비교한 이유는 [실행 코드의 책임 분리](../development/workspace.md#실행%20코드의%20책임%20분리)에 둔다. 공통 DB 기반은 `state/database.py`, 최초 작업 생성의 조합은 `state/initialization.py`, SQL은 `state/sql/`에 둔다. 초기화 조합만 DB 기반과 계획 저장을 함께 사용하고, DB 기반은 이 상위 흐름을 불러오지 않는다. 프로젝트 연결의 후속 정리, 다른 OS와 호스트 지원은 미완료다.
+현재 제품 구현에서는 공통 오류와 Windows 경로/파일 처리를 분리하고, 계획 자료형/입력 검사/저장을 `plans` 안에서 구분했다. 호출부와 테스트를 함께 이전한 범위, 평면 배치 및 전체 선행 계층화와 비교한 이유는 [실행 코드의 책임 분리](../development/workspace.md#실행%20코드의%20책임%20분리)에 둔다. 공통 DB 기반은 `state/database.py`, 최초 작업 생성의 조합은 `state/initialization.py`, SQL은 `state/sql/`에 둔다. 초기화 조합만 DB 기반과 계획 저장을 함께 사용하고, DB 기반은 이 상위 흐름을 불러오지 않는다. 프로젝트 발견/설정/WIKI 확인/현용 DB 조회는 `projects` 안에서 구분하고 사용자 번호 선택은 CLI가 맡는다. discovery/connection/store는 config를 사용하되 config가 이 상위 흐름을 불러오지 않는다. CLI의 DB 소비 전환, 다른 OS와 호스트 지원은 미완료다.
 
 ## 검증과 복구, 이식의 책임 경계
 
