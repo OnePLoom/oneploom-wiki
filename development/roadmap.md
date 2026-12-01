@@ -12,7 +12,7 @@
 
 독립 코드/WIKI의 준비와 MIT 적용 뒤 첫 발견 기능을 구현하고, 2026-11-27 양쪽 PR의 main 반영과 작업 마감까지 확인한 단계다. 명령, 대상 선택과 설정 읽기의 Windows 자동 검사 59개는 구현 당시의 통과 결과이며, 병합된 코드와 검사 입력의 동일성을 확인해 재사용했다. 실제 WIKI/권한 연결, Codex 실행, 설치 패키지와 릴리스는 아직이다. [첫 구현 기록의 「병합과 작업 마감」](../evidence/experiments/runtime/2026-11-25_16-13-58-project-discovery.md)에서 실제 PR과 최종 커밋을 확인한다. 첫 기능의 main 반영과 제품 전체의 배포 완료를 구분한다.
 
-현재 구조 보완에서는 [공통 오류와 Windows 구현의 분리](../evidence/experiments/recovery/2026-12-01_06-30-18-windows-boundary.md)를 먼저 적용했고, 기존 Windows 291개 검사를 유지해 재검증했다. 이어서 [계획 패키지와 고정 값](../evidence/experiments/recovery/2026-12-01_07-38-09-plan-boundary.md)을 분리했고 Windows 전체 301개가 통과했다. DB 기반과 프로젝트 책임의 후속 정리 뒤 실제 계획 작성과 연결 구현으로 이어간다.
+현재 구조 보완에서는 [공통 오류와 Windows 구현의 분리](../evidence/experiments/recovery/2026-12-01_06-30-18-windows-boundary.md)를 먼저 적용했고, 기존 Windows 291개 검사를 유지해 재검증했다. 이어서 [계획 패키지와 고정 값](../evidence/experiments/recovery/2026-12-01_07-38-09-plan-boundary.md)을 분리했고 Windows 전체 301개가 통과했다. 이후 [DB 기반과 초기화 분리](../evidence/experiments/recovery/2026-12-01_08-16-18-state-boundary.md)를 적용해 기존 301개와 새 경계 3개를 포함한 Windows 전체 304개가 통과했다. [내부 함수 명명 보완](../evidence/experiments/recovery/2026-12-01_08-42-53-internal-interfaces.md)에서도 같은 Windows304개를 재확인했다. 프로젝트 책임의 후속 정리 뒤 실제 계획 작성과 연결 구현으로 이어간다.
 
 ## 순서
 
