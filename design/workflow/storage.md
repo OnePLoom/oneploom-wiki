@@ -46,7 +46,7 @@ SQLite의 JSON 확장, ORM이나 별도 서버를 첫 필수 의존성으로 추
 | wiki_path, codex_path | 선택한 외부 WIKI와 실행 진입 경로. SQL NULL은 선택 부재이며 빈 문자열/잘못된 경로와 구별 |
 | launch_args, launch_context | 실행 옵션 문자열 배열의 JSON과 재사용 조건 비교 값. 두 열 모두 값이 있거나 둘 다 NULL |
 
-`read_settings`는 호출자가 `state.database.transaction`으로 확인한 DB에서 행 수, 대상과 형식을 대조하고 변경 번호/운영 값을 함께 반환한다. 연결 행 부재를 기본값으로 바꾸지 않는다. `parse_settings`와 `resolve_connection`은 저장 위치에 의존하지 않고 허용 필드/형식과 실제 WIKI/위치표를 확인한다. 조회 결과는 Codex 실행 허가, 현재 접근 성공 또는 변경 승인 증명이 아니다. 기존 CLI는 최초 준비/이전을 연결하기 전까지 이전 JSON 값을 명시적으로 전달한다.
+`read_settings`는 호출자가 확인한 DB에서 행 수, 대상과 형식을 대조하고 변경 번호/운영 값을 함께 반환한다. 기존 식별자를 아는 호출은 `state.database.transaction`, 시작 시 첫 조회는 아래 `inspect_database`를 사용한다. 연결 행 부재를 기본값으로 바꾸지 않는다. `parse_settings`와 `resolve_connection`은 저장 위치에 의존하지 않고 허용 필드/형식과 실제 WIKI/위치표를 확인한다. DB 조회 결과는 Codex 실행 허가, 실제 WIKI 접근 성공 또는 변경 승인 증명이 아니다. CLI는 DB 운영 값을 전달하며 기존 JSON의 잔존/충돌을 별도로 구분한다.
 
 변경 저장은 공통 작업/계획/확인 기록에 연결한다. 연결 전용 승인 DB나 이력 엔진을 따로 만들지 않는다. 대상, 현재 revision, 유효한 계획 확인과 취소/대체 여부를 같은 쓰기 트랜잭션에서 검사한 뒤 현용 값과 적용 기록을 함께 저장해야 한다. 이 쓰기 관계는 아래 내부 적용 코드로 연결했다. 명시적으로 허용한 새 DB의 연결 기준과 계획 준비도 아래에 연결하며, 최초 준비의 호출 조건과 이전 자료 판별은 후속이다. 실제 WIKI 접근, 발견 정보의 파일 변경과 Codex 실행은 DB 커밋으로 대신하지 않는다.
 
@@ -88,6 +88,30 @@ SQLite의 JSON 확장, ORM이나 별도 서버를 첫 필수 의존성으로 추
 `prepare_connection`의 기존 검사와 저장을 재사용해 파일 생성 전 관측과 트랜잭션 안의 관측을 대조한다. 오류/중단이면 구조를 포함한 준비가 취소된다. COMMIT과 첫 기록 확인 뒤에는 연결 기준과 전체 확인 범위를 다시 읽는다. 저장 후 응답 실패나 파일 잔존을 초기화 반복으로 해결하지 않으며, 기존 기록의 조회/복구로 구분해야 한다.
 
 이 함수는 **새 DB 생성이 허용됐다고 확인한 호출자**가 사용한다. DB가 없다는 사실만으로 자동 호출하지 않는다. 새 clone/유실/이전 중단, 상태 위치/소유/제외와 사용자 흐름의 구분은 아래 PR 전 조건을 계속 따른다. 기존 정상 DB에서 다음 작업을 준비할 때는 새 DB를 만들지 않고 `prepare_connection`을 사용한다. [Windows 최초 연결 준비 검사](../../evidence/experiments/recovery/2026-12-01_16-00-30-connection-setup.md)가 관측 범위를 소유한다.
+
+### 시작 전 운영 연결 조회
+
+시작/재개 명령은 `projects.loading.load_connection`에서 실제 프로젝트와 설치본을 확인하고 고정된 `.harness/state/state.db`를 조회한다. 발견용 JSON은 유지하며 `wiki_path`, `codex_path`, `launch` 같은 운영 값은 DB의 현용 연결에서 받는다. `projects.store.read_settings`가 같은 조회 트랜잭션 안에서 프로젝트 ID와 작업 사본 루트를 대조한 뒤 기존 WIKI/위치표 검사로 전달한다.
+
+| 실제 상태 | 현재 조회의 반환 |
+| --- | --- |
+| 유효한 DB, JSON에 운영 값 없음 | DB의 값으로 WIKI/위치표를 확인. 실제 Codex 실행은 아직 미구현 |
+| JSON에만 운영 값 있음 | `connection_migration_required`. 원문을 유지하며 자동 이전하지 않음 |
+| DB와 JSON의 운영 값이 다름 | `connection_conflict`. 임의 우선순위/병합 없음 |
+| 양쪽 운영 값이 같음 | `connection_migration_required`. 값의 일치를 이전 완료 기록으로 대신하지 않음 |
+| DB와 기존 운영 값 모두 없음 | `connection_setup_required`. 최초 준비/기록 유실을 부재만으로 확정하지 않음 |
+| DB 본문 없이 journal/wal/shm이 남음 | `state_recovery_required`. 새 DB 생성이나 잔여 파일 삭제 없음 |
+| 빈/손상 DB, 다른 형식/작업 사본, 접근 실패 | 원인에 맞는 오류. JSON이나 기본값으로 후퇴하지 않음 |
+
+내부 WIKI도 같은 기록 확인을 거친다. 이를 위해 빈 DB를 만드는 것이 아니라, 기존 기록의 존재와 대상을 확인한 뒤 기본 WIKI 경로를 해석한다. 새 clone이나 유실의 실제 준비/복구 절차는 아래 PR 전 조건에 남아 있다.
+
+`state.database.inspect_database`는 아직 예상 DB 식별자를 모르는 첫 조회에만 사용한다. 지원 형식과 식별 행을 검사하고 호출자가 같은 조회 안에서 프로젝트/작업 사본을 대조한다. 쓰기나 기존 식별자를 아는 `transaction`은 명시적인 `db_id` 검사를 유지한다. 이 조회 성공으로 생성 소유나 미완료 작업이 없음을 확정하지 않는다.
+
+SQLite의 `mode=ro`만으로 파일 생성까지 막을 수는 없다. WAL 형식에서는 조회 중 보조 파일이 생길 수 있어, `state.header._check_header`가 공식 파일 머리말의 쓰기/읽기 형식을 먼저 검사한다. 지원하는 rollback journal 형식만 허용하며 `immutable` 또는 잠금 생략 옵션을 쓰지 않는다. SQLite 파일 형식과 제품 스키마 버전 2는 별개다.
+
+이 검사와 실제 조회 동안 Windows 파일 보호를 유지하되 `read_shared=True`로 다른 읽기만 허용한다. 쓰기/교체는 허용하지 않아 머리말 확인 뒤 파일이 바뀌는 틈을 줄인다. 기존 기본 보호/이름 변경의 공유 모드는 그대로다. 다른 프로그램이 쓰기 핸들이나 쓰기 가능한 메모리 매핑을 보유하면 조회가 거부될 수 있으며, 프로세스를 종료하거나 권한을 바꾸지 않는다. 머리말 검사는 전체 DB 무결성 검사나 모든 메타데이터 변경 차단을 뜻하지 않는다.
+
+[Windows 전체 428개 검사와 WAL 재현](../../evidence/experiments/recovery/2026-12-01_19-02-40-connection-entry.md)에 실제 CLI/파일 검사, 주입 조건과 남은 사용자 흐름을 구분한다. 이 단계는 읽기 분기이며 최초 준비/이전/재개를 완료시키지 않는다.
 
 ### 이전 형식과 최초 준비의 처리
 

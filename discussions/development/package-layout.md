@@ -71,6 +71,7 @@ oneploom/
   errors.py
   projects/
     discovery.py
+    loading.py
     config.py
     connection.py
     planning.py
@@ -82,6 +83,7 @@ oneploom/
     review.py
   state/
     database.py
+    header.py
     initialization.py
     sql/
       schema.sql
@@ -121,7 +123,8 @@ oneploom/
 추천하는 흐름은 다음과 같다. 화살표는 호출 또는 참조 방향이며 모든 단계가 매 명령마다 실행된다는 뜻은 아니다.
 
 ```text
-cli → projects.discovery / config / connection
+cli → projects.discovery / projects.loading
+projects.loading → discovery / config / store / connection + state.database.inspect_database
 연결 작업 조합 → state.database.transaction → projects.store / plans.store
 최초 준비 → state.initialization → state.database + plans.store
 plans.store → plans.validation → plans.models
@@ -169,7 +172,8 @@ plans.store → plans.validation → plans.models
 프로젝트 분리 구현 때 초안의 `config.find_module` 배치를 조정했다. 설치 위치 확인은 Git 작업 사본의 경계 확인이 필요하고, discovery의 등록 목록 읽기는 config의 JSON 판독이 필요하다. 초안 그대로면 config와 discovery가 서로를 불러오므로 실제 위치를 찾는 `find_module`과 `_inside`를 discovery에 둔다. 발견 시점의 프로젝트 식별/설치 필드 대조도 기존 순서로 함께 유지한다.
 
 ```text
-cli → projects.discovery / projects.connection
+cli → projects.discovery / projects.loading
+projects.loading → discovery / config / store / connection + state.database.inspect_database
 projects.discovery → projects.config + Windows 경로 검사
 projects.connection → projects.config + Windows 경로 검사
 projects.store → projects.config + Windows 경로 형식
@@ -182,6 +186,8 @@ config는 JSON을 읽고 운영 선택을 해석하며 Git 발견, WIKI 확인�
 기존 프로젝트/연결 테스트는 `tests/projects/`로 함께 옮겼다. JSON/설정, 발견/목록, 실제 WIKI, DB 조회를 나누고 기존 CLI/프로세스 검사는 진입점에서 유지한다. 오류 주입 경로와 SQL 상대 경로, 하위 기반의 금지 의존 검사도 새 위치에 맞췄다. 테스트 발견 목록을 대조해 기존304개가 유지됐고 실제 Windows 전체 검사가 통과했다. 독립 Python 프로세스에서도 config와 store가 발견/실제 WIKI/CLI/DB 수명 모듈을 불러오지 않는지 확인했다.
 
 [프로젝트 패키지 검증](../../evidence/experiments/runtime/2026-12-01_09-03-42-project-boundary.md)에 함수 본문의 대응과 실제 검사, 남은 사용자 실행 범위를 보존한다. 이 분리는 CLI가 운영 값을 DB에서 읽도록 전환하거나 전체 연결 명령을 구현한 결과가 아니다.
+
+후속 시작 조회에서는 `projects/loading.py`가 기존 발견/설정/저장/WIKI 검사와 읽기 전용 DB 수명을 조합한다. JSON/DB의 이전 상태 판단을 CLI나 저수준 DB 코드에 넣지 않는다. `state/header.py`는 SQLite 파일 규격을 state 안에 모으고 `_check_header`를 같은 기능의 내부 검사로 표시한다. Windows 파일 보호의 읽기 공유 선택은 기존 파일 모듈이 소유한다. 별도 전역 상수 파일이나 한 줄 위임 계층은 추가하지 않았다. 이 후속 범위는 [시작 전 조회의 관측](../../evidence/experiments/recovery/2026-12-01_19-02-40-connection-entry.md)을 따른다.
 
 ## src 배치와 배포의 구분
 
