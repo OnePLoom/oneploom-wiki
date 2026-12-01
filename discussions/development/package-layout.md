@@ -71,6 +71,7 @@ oneploom/
     discovery.py
     config.py
     connection.py
+    planning.py
     store.py
   plans/
     models.py
@@ -99,6 +100,7 @@ oneploom/
 | `projects/discovery.py` | `_git_root`, `resolve_project`, `read_catalog`, `find_module`과 실제 경로 경계 검사 | config의 JSON 판독과 자료형 사용. Git 경계와 설치 경로를 같은 발견 책임에 두며 목록 선택 화면은 CLI에 둠 |
 | `projects/config.py` | `Module`, `read_json`, `parse_settings`, `_execution_settings`와 JSON 판독 보조 함수 | JSON 읽기와 운영 선택의 형식을 소유. Git 발견이나 실제 WIKI 조회는 불러오지 않고 중복 키/잘못된 값 거부를 유지 |
 | `projects/connection.py` | `Connection`, `resolve_connection` | config에서 해석한 값으로 실제 WIKI와 위치표 경계를 확인 |
+| `projects/planning.py` | 실제 WIKI 입력과 현용 연결을 변경/검증 계획으로 구성 | 발견/설정/WIKI 확인과 plans의 저장/확인을 조합. 현용 값과 SQL/DB 수명은 직접 변경하지 않음 |
 | `projects/store.py` | `SavedSettings`, `read_settings` | config의 값 검사를 재사용. DB 식별/변경 번호와 실제 작업 사본 대조를 유지 |
 | `plans/models.py` | `TaskPlan`, `PlanCheck`, `VerificationPlan`, `PlanChange`, `PlanUnit`, `DecisionRequest`, `PlanReference`, `PlanReview`, 의미별 고정 값 | SQL과 CLI를 import하지 않음. Enum의 외부 문자열 표현은 기존 DB/JSON 계약과 동일하게 유지 |
 | `plans/validation.py` | 식별자/텍스트/JSON 및 계획의 선행 관계, 중복과 검사 의무 검증 | models를 읽되 DB를 열지 않음. 자료형이 validation을 역으로 불러오는 순환을 피함 |
