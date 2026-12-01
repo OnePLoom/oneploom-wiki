@@ -1,0 +1,52 @@
+{
+  "observed_date": "2026-12-01",
+  "run": {
+    "command": "py -3 -B -X utf8 -W error::DeprecationWarning tools/run_tests.py",
+    "returncode": 0,
+    "wall_seconds": 21.699,
+    "tests": 304,
+    "test_seconds": 19.617,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "log": "2026-12-01_08-42-53-internal-interfaces.log",
+    "sha256": "d3cffaa2af5498efd13fbc2a6ec50128bd9d620ae8235f287c63d59f635fd44d"
+  },
+  "environment": {
+    "os": "Windows 11",
+    "python": "3.13.9",
+    "git": "2.52.0.windows.1",
+    "powershell": "5.1.26100.10068"
+  },
+  "changed_inputs": [
+    "oneploom/state/database.py",
+    "oneploom/state/initialization.py",
+    "tests/state/test_database.py"
+  ],
+  "names": {
+    "mapping": {
+      "state_path": "_state_path",
+      "check_identity": "_check_identity",
+      "check_runtime": "_check_runtime",
+      "check_request": "_check_request",
+      "open_transaction": "_open_transaction"
+    },
+    "ast_equal_after_name_mapping": {
+      "oneploom/state/database.py": true,
+      "oneploom/state/initialization.py": true,
+      "tests/state/test_database.py": true
+    }
+  },
+  "input_count": 45,
+  "inputs_unchanged_after_pass": true,
+  "unchanged_sql": [
+    "oneploom/state/sql/connection.sql",
+    "oneploom/state/sql/plan_decisions.sql",
+    "oneploom/state/sql/schema.sql"
+  ],
+  "limits": [
+    "Naming is not access control",
+    "Internal source/DB verification, not actual connect/start or public SDK compatibility",
+    "JSON migration, automatic resume and E-032 remain incomplete"
+  ]
+}

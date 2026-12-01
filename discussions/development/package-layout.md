@@ -128,19 +128,48 @@ plans.store → plans.validation → plans.models
 
 테스트는 `tests/projects/`, `tests/plans/`, `tests/state/`, `tests/platforms/`처럼 실제 제품 책임에 대응하도록 함께 정리할 수 있다. CLI/프로세스 통합 검사는 필요하면 tests 바로 아래에 둔다. 다른 테스트 파일에서 가져오는 준비 함수, 자식 프로세스 코드, 오류 주입 위치와 SQL 파일 경로도 이동 대상이다. [Python 3.13 unittest의 discovery](https://docs.python.org/3.13/library/unittest.html#test-discovery)는 하위 검사 패키지의 import 가능 조건을 요구하므로 폴더 이동 후 발견한 검사 목록을 이전과 대조해야 한다.
 
+## 호출 경계와 내부 함수 이름
+
+파일 분리로 import가 늘어났다는 이유만으로 모든 보조 함수를 호출용 인터페이스로 바꾸지 않는다. 내부 구현 표시와 다른 기능이 의존할 진입점을 먼저 정한다. `_`는 Python의 관례이며 호출 차단 기능이 아니다.
+
+| 근거 | 확인한 사실과 적용 범위 |
+| --- | --- |
+| [PEP 8: 공개와 내부 인터페이스](https://peps.python.org/pep-0008/#public-and-internal-interfaces) | 내부 이름의 접두어와 문서화된 공개 경계를 구분한다. import 가능 여부만으로 공개 계약을 판단하지 않음 |
+| [CPython 3.13.9 unittest/case.py](https://github.com/python/cpython/blob/v3.13.9/Lib/unittest/case.py#L15-L16) | 같은 패키지의 util에서 `_count_diff_all_purpose`, `_count_diff_hashable`, `_common_shorten_repr`를 명시적으로 import한다. 여러 모듈이 공유하는 내부 함수의 실제 사례 |
+| [Requests 2.32.5 sessions.py](https://github.com/psf/requests/blob/v2.32.5/src/requests/sessions.py#L12-L14)와 [_internal_utils.py](https://github.com/psf/requests/blob/v2.32.5/src/requests/_internal_utils.py) | `_basic_auth_str`는 함수에, `to_native_string`은 소유 모듈에 내부 표시가 있다. 모든 이름에 같은 표식을 기계적으로 붙이는 방식은 아님 |
+| [SciPy 1.16.2의 API 범위](https://docs.scipy.org/doc/scipy-1.16.2/reference/index.html#api-definition) | 접두어뿐 아니라 문서에 공개 모듈 범위를 정한다. 접두어 부재를 외부 호환 보장의 유일한 증거로 삼지 않음 |
+
+이를 현재 코드에 적용하는 선택은 다음과 같다. 아래 판단은 위 프로젝트의 구조를 그대로 복제하는 것이 아니다.
+
+| 방식 | 장점과 비용 | 판단 |
+| --- | --- | --- |
+| 다른 파일에서 쓰면 `_` 제거 | 짧은 import가 되지만 내부 조합 함수를 일반 호출용으로 오해할 수 있음 | 호출 개수나 파일 위치만으로 판단하지 않음 |
+| 호출 진입점은 유지하고 내부 보조 함수에 `_` | 현재 역할과 필요한 검사 순서가 드러나며 작은 이름/호출 수정으로 적용 가능 | 현재 DB 단위에 적용 |
+| `_database.py`와 재노출 계층으로 분리 | 큰 라이브러리의 내부 모듈 전체를 감출 때 유용하지만 현재 작은 DB 기반에는 이동/재노출 관리가 늘어남 | 현재 추가하지 않음 |
+
+`state.database.transaction`과 `state.initialization.initialize_database`는 다른 기능이 사용할 진입점이다. DB 경로/식별/환경/입력 확인과 저수준 트랜잭션 조합은 `_state_path`, `_check_identity`, `_check_runtime`, `_check_request`, `_open_transaction`으로 표시한다. 초기화 모듈은 같은 state 기능 안에서 이 보조 함수를 직접 import한다. 의존 방향은 그대로이며 내부 호출을 숨기려고 한 줄 위임 함수를 추가하지 않는다.
+
+특히 `_open_transaction`에는 기존 DB 식별 확인이 포함되지 않는다. 일반 저장은 `transaction`을 사용하고, 최초 생성기만 입력과 새 파일 확보를 먼저 확인한 뒤 공통 연결을 사용한다. 이 구분이 필요한 이유는 안전한 호출 순서를 명확히 하기 위해서이며 `_` 자체가 오용을 실행 시 차단하지는 않는다. `__all__`이나 재노출 계층만으로 이 검사 경계를 대신하지 않는다.
+
+현재 제품은 외부에서 import해 사용하는 Python SDK의 호환 API를 제공하지 않는다. 개발 내부의 진입점 구분을 SDK 배포/호환 보장으로 확대하지 않는다. 별도로 검토한 Windows 파일 보호의 호출 계약과 실제 OS 검사는 유지하며 무관한 이름을 접두어 규칙만으로 한꺼번에 바꾸지 않는다.
+
+참고 코드의 [CPython PSF 고지](https://github.com/python/cpython/blob/v3.13.9/LICENSE), [Requests Apache-2.0 고지](https://github.com/psf/requests/blob/v2.32.5/LICENSE), [SciPy BSD-3-Clause 고지](https://github.com/scipy/scipy/blob/v1.16.2/LICENSE.txt)를 확인했다. 이번에는 명명/호출 사례를 비교했으며 외부 소스나 새 의존성을 제품에 편입하지 않았다.
+
+현재 입력과 실제 Windows 확인은 [내부 함수 명명 검증](../../evidence/experiments/recovery/2026-12-01_08-42-53-internal-interfaces.md)에 보존한다.
+
 ## src 배치와 배포의 구분
 
 [PyPA의 src/flat 비교](https://packaging.python.org/en/latest/discussions/src-layout-vs-flat-layout/)는 저장소 루트에서 import되는 개발 사본과 설치된 패키지를 구별하는 장단점을 설명한다. `src/oneploom/`은 설치 누락을 찾는 데 도움이 되지만 개발 실행에도 설치 준비가 필요하다. 이 문서는 `projects`나 `plans` 같은 내부 기능 분류의 표준을 정하지 않는다.
 
 현재는 저장소 루트에서 `py -m oneploom.cli`로 실행하며 제품 전체의 빌드/설치 검증은 아직 없다. 따라서 이번 책임 분리에서 `src/`를 동시에 적용해 실행 전제를 조용히 바꾸지 않는 것을 추천한다. 배포 명세에서 소스 실행과 설치된 패키지의 관계를 확정할 때 다시 판단한다. 이미 채택한 기기 명령 연결용 wheel을 제품 전체 패키징 완료로 확대하지 않는다.
 
-SQL을 옮길 때는 현재 `Path(__file__).with_name(...)`도 함께 바꿔야 한다. [표준 importlib.resources](https://docs.python.org/3.13/library/importlib.resources.html)는 패키지에 포함된 SQL 같은 자료를 읽는 후보이다. 사용한다면 제품 내부에서 정한 파일명만 읽고, 실제 배포 파일에 SQL이 포함되는지는 별도 빌드/설치 검사로 확인한다. API가 존재한다는 사실만으로 배포 성공을 보장하지 않는다.
+SQL은 DB 분리 단위에서 `state/sql/`로 옮기고 기존 `Path(__file__).with_name(...)`을 [표준 importlib.resources](https://docs.python.org/3.13/library/importlib.resources.html)로 전환했다. 제품 내부에서 정한 패키지/파일명만 읽는다. 다른 작업 폴더에서 실행하거나 SQL을 못 읽는 경우도 [실제 Windows 검사](../../evidence/experiments/recovery/2026-12-01_08-16-18-state-boundary.md)에 포함했다. 실제 배포 파일에 SQL이 포함되는지는 별도 빌드/설치 검사로 확인하며 API의 존재만으로 배포 성공을 보장하지 않는다.
 
 ## 적용 단위와 검증 조건
 
 전체 목표를 먼저 고정한 뒤 다음과 같이 검토 가능한 변경으로 나눈다. 서로 연결된 import와 테스트를 다음 커밋으로 미뤄 중간 상태를 깨뜨리지는 않는다.
 
-1. 공통 오류와 Windows 구현 분리: 현재 검토 중인 첫 단위의 범위를 명확히 한다. storage에 남은 OS 조작의 이동은 DB 책임 분리와 함께 연결한다.
+1. 공통 오류와 Windows 구현 분리: 공통 오류와 Windows 경로/파일 구현을 먼저 모았다. 새 DB 파일의 Windows 확보는 아래 DB 책임 분리 단위에서 함께 이전했다.
 2. 계획 책임과 고정 값: 자료형/검증/저장 경계를 나누고 StrEnum, 문자열 변환과 DB CHECK의 일치를 함께 검사한다. 파일 위치만 바꾼 뒤 값의 의미를 후속에서 따로 수선하지 않는다.
 3. DB 기반과 최초 준비: SQL 로드, 파일 보호, 트랜잭션과 초기화 조합을 분리하고 같은 DB 및 중단 계약을 재검증한다.
 4. 프로젝트 발견과 연결: 설정 검사, 실제 파일 접근, DB 조회와 CLI 선택을 옮기고 명령/입력/오류를 대조한다.

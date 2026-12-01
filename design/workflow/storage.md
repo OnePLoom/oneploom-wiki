@@ -1,12 +1,22 @@
 # SQLite 저장 규칙
 
-2026-11-17에 유지 관리 관계를 보강했고 11/30에 최초 DB 생성과 작업/계획 초안 저장을 제품 코드에 연결했다. [기록의 의미와 파일](records.md)을 관계, 키, 저장/조회 규칙으로 옮긴다. 현재 구조의 원본은 코드 저장소의 `oneploom/schema.sql`, `connection.sql`, `plan_decisions.sql`이다. WIKI의 [schema.sql](schema.sql)은 이전 예비 검사를 재현하는 고정 설계 입력으로 보존하며 제품 실행은 참조하지 않는다.
+2026-11-17에 유지 관리 관계를 보강했고 11/30에 최초 DB 생성과 작업/계획 초안 저장을 제품 코드에 연결했다. [기록의 의미와 파일](records.md)을 관계, 키, 저장/조회 규칙으로 옮긴다. 현재 구조의 원본은 코드 저장소의 `oneploom/state/sql/schema.sql`, `connection.sql`, `plan_decisions.sql`이다. WIKI의 [schema.sql](schema.sql)은 이전 예비 검사를 재현하는 고정 설계 입력으로 보존하며 제품 실행은 참조하지 않는다.
 
 이전 WSL 메모리 검사의 저장 29개, 인계 6개와 유지 관리 29개는 당시 관계의 관측이다. 현재 [Windows 초기화 검사](../../evidence/experiments/recovery/2026-11-30_09-51-02-database-initialization.md)는 제품 SQL과 최초 기록을 다루며 설치/인계/업데이트 전체 효과, 장치 장애와 실제 복원 완료를 증명하지 않는다. 같은 DB를 사용한다는 이유로 효과를 가짜 검사나 PASS로 바꾸지 않는다.
 
 읽는 순서는 저장 값/연결 조건 → 관계의 의미 → [DDL과 저장 코드의 경계](storage.md#DDL%EA%B3%BC%20%EC%A0%80%EC%9E%A5%20%EC%BD%94%EB%93%9C%EC%9D%98%20%EA%B2%BD%EA%B3%84) → 필요한 SQL 정의다. 백업/형식 변환/정리의 관계와 [공통 입력/파일 대조 — 「공통 입력과 파일 대조」](maintenance.md)는 유지 관리 명세에 연결했다. 현재 의존과 승인/파일을 대조하는 코드, 전체 인계/변환과 실제 재중단 검증은 남아 있다. SQLite 채택과 이 설정 후보의 실증을 구분하며 공통 기능의 구조를 이 문서 한 번으로 구현 완료 처리하지 않는다.
 
 2026-11-28에는 아래 연결 계약 중 기존 파일의 조회/쓰기와 짧은 트랜잭션을 코드 `oneploom/storage.py`에 구현하고 Windows에서 부분 검증했다. 이 결과는 전체 DDL, 최초 생성과 인계, 계획/승인 및 파일 반영의 완료가 아니다. [Windows 연결 검사](../../evidence/experiments/recovery/2026-11-28_17-57-33-state-connection.md)의 범위와 한계를 따른다.
+
+## 실행 코드와 SQL 위치
+
+현재 `state/database.py`는 DB 식별, 실행 조건과 트랜잭션 수명을 맡는다. `state/initialization.py`는 이를 이용해 제품 SQL과 첫 작업/계획을 함께 생성한다. Windows의 새 파일 확보는 `platforms/windows/files.py`에 두며 DB 기반은 계획 저장이나 초기화 모듈을 역으로 불러오지 않는다. 분리 전 `storage.py`의 기록은 당시 구현 위치다.
+
+최초 생성기는 고정한 제품 패키지의 `state/sql/`에서 SQL 세 파일을 읽는다. [Python 표준 패키지 리소스 API](https://docs.python.org/3.13/library/importlib.resources.html)를 사용하며 현재 작업 폴더나 사용자 입력을 SQL 탐색 기준으로 삼지 않는다. 세 파일을 모두 읽고 해독한 뒤 새 DB를 확보하므로 누락/접근/UTF-8 오류가 빈 DB를 남기지 않는다. 패키지에 SQL이 실제 포함되는지는 후속 빌드/설치 검사에서 별도로 확인한다.
+
+다른 기능의 기존 DB 접근은 `state.database.transaction`, 최초 생성은 `state.initialization.initialize_database`를 사용한다. `_state_path`, `_check_identity`, `_check_runtime`, `_check_request`, `_open_transaction`은 state 내부 조합용이며 일반 저장에서 앞선 확인을 건너뛰는 대체 진입점으로 사용하지 않는다. [내부 함수의 호출 경계](../../discussions/development/package-layout.md#호출%20경계와%20내부%20함수%20이름)를 따른다.
+
+파일과 책임을 나눠도 DB는 하나이며 구조, metadata와 첫 작업/계획은 같은 트랜잭션에서 저장한다. 파일 보호의 공유 범위, 기존 DB의 조회/쓰기와 실패/중단 계약도 유지한다. [DB 책임 분리 검증](../../evidence/experiments/recovery/2026-12-01_08-16-18-state-boundary.md)에서 기존 301개를 포함한 Windows 전체 304개와 SQL 정의 보존을 확인했다. 실제 CLI 연결 저장이나 이전/복구 전체의 완료는 아니다.
 
 ## 저장할 내용의 구분
 
@@ -26,7 +36,7 @@ SQLite의 JSON 확장, ORM이나 별도 서버를 첫 필수 의존성으로 추
 
 2026-11-29에 현용 운영 연결을 기존 DB에 두는 책임 분리를 채택했다. 발견용 project_id/project_root/module_path는 local.json의 현재값이며, DB의 대상 식별은 그 작업 사본과 기록의 관계를 대조하는 참조다. 기기 명령은 이 테이블을 읽어 설치본을 찾지 않는다.
 
-현용 연결은 코드 저장소의 `oneploom/connection.sql`에 정의한 `current_connection`이다. 최초 생성기는 공통 구조와 확인 관계를 함께 생성하되 현용 연결 행은 만들지 않는다. 실제 연결 저장이 검증된 계획과 함께 값을 반영해야 한다. 조회 시 CREATE나 형식 변경을 실행하지 않는다.
+현용 연결은 코드 저장소의 `oneploom/state/sql/connection.sql`에 정의한 `current_connection`이다. 최초 생성기는 공통 구조와 확인 관계를 함께 생성하되 현용 연결 행은 만들지 않는다. 실제 연결 저장이 검증된 계획과 함께 값을 반영해야 한다. 조회 시 CREATE나 형식 변경을 실행하지 않는다.
 
 | 열 | 의미와 소비 |
 | --- | --- |
@@ -36,7 +46,7 @@ SQLite의 JSON 확장, ORM이나 별도 서버를 첫 필수 의존성으로 추
 | wiki_path, codex_path | 선택한 외부 WIKI와 실행 진입 경로. SQL NULL은 선택 부재이며 빈 문자열/잘못된 경로와 구별 |
 | launch_args, launch_context | 실행 옵션 문자열 배열의 JSON과 재사용 조건 비교 값. 두 열 모두 값이 있거나 둘 다 NULL |
 
-`read_settings`는 호출자가 `storage.transaction`으로 확인한 DB에서 행 수, 대상과 형식을 대조하고 변경 번호/운영 값을 함께 반환한다. 연결 행 부재를 기본값으로 바꾸지 않는다. `parse_settings`와 `resolve_connection`은 저장 위치에 의존하지 않고 허용 필드/형식과 실제 WIKI/위치표를 확인한다. 조회 결과는 Codex 실행 허가, 현재 접근 성공 또는 변경 승인 증명이 아니다. 기존 CLI는 최초 준비/이전을 연결하기 전까지 이전 JSON 값을 명시적으로 전달한다.
+`read_settings`는 호출자가 `state.database.transaction`으로 확인한 DB에서 행 수, 대상과 형식을 대조하고 변경 번호/운영 값을 함께 반환한다. 연결 행 부재를 기본값으로 바꾸지 않는다. `parse_settings`와 `resolve_connection`은 저장 위치에 의존하지 않고 허용 필드/형식과 실제 WIKI/위치표를 확인한다. 조회 결과는 Codex 실행 허가, 현재 접근 성공 또는 변경 승인 증명이 아니다. 기존 CLI는 최초 준비/이전을 연결하기 전까지 이전 JSON 값을 명시적으로 전달한다.
 
 변경 저장은 공통 작업/계획/확인 기록에 연결한다. 연결 전용 승인 DB나 이력 엔진을 따로 만들지 않는다. 대상, 현재 revision, 유효한 계획 확인과 취소/대체 여부를 같은 쓰기 트랜잭션에서 검사한 뒤 현용 값과 적용 기록을 함께 저장해야 한다. 이 쓰기 관계와 최초 생성은 첫 조회 구현의 완료 범위가 아니다. 실제 WIKI 접근, 발견 정보의 파일 변경과 Codex 실행은 DB 커밋으로 대신하지 않는다.
 
@@ -107,7 +117,7 @@ DB 잠금 대기는 실제 AI/검사 명령의 실행 제한이 아니다. BUSY�
 
 ### 새 DB 파일 확보
 
-`storage.reserve_database(path)`는 최초 DB를 초기화할 **새 파일의 자리만** 확보하는 내부 함수다. 호출자는 생성 승인, 대상/소유와 상태 영역의 제외 효력을 먼저 확인한다. 부모 폴더가 있어야 하며 기존 파일은 0바이트여도 재사용하지 않는다. 최초 설치의 외부 보존과 프로젝트 상태 위치의 선택은 [설치 시작 — 「첫 기록 생성과 인계」](../runtime/install.md)가 소유한다.
+`platforms.windows.files.reserve_database(path)`는 최초 DB를 초기화할 **새 파일의 자리만** 확보하는 내부 함수다. 호출자는 생성 승인, 대상/소유와 상태 영역의 제외 효력을 먼저 확인한다. 부모 폴더가 있어야 하며 기존 파일은 0바이트여도 재사용하지 않는다. 최초 설치의 외부 보존과 프로젝트 상태 위치의 선택은 [설치 시작 — 「첫 기록 생성과 인계」](../runtime/install.md)가 소유한다.
 
 일반 파일 후보는 다른 읽기/쓰기까지 거부하는 `files.candidate_file`을 유지한다. 같은 방식으로 DB를 잡으면 SQLite 자신도 열지 못하므로, DB용 함수는 읽기/쓰기 공유를 허용하고 삭제 공유는 허용하지 않는다. 같은 `files.create_handle`과 부모 보호를 사용하되 호출자가 용도에 맞는 접근/공유를 명시한다. 이름 변경과 권한 복원을 위한 추가 접근도 DB용 핸들에는 요청하지 않는다.
 
@@ -119,7 +129,7 @@ DB 잠금 대기는 실제 AI/검사 명령의 실행 제한이 아니다. BUSY�
 
 ### 최초 구조와 작업 초안 생성
 
-`storage.initialize_database(path, db_id, task)`는 허용된 새 상태 위치를 입력받는 내부 함수다. Python/SQLite, 입력과 배포 SQL 읽기를 먼저 확인하고 파일을 확보한 뒤, 공통 트랜잭션 안에서 구조와 metadata, 첫 tasks/plans를 저장한다. 기존 DB 조회/쓰기와 같은 외래키, DELETE/EXTRA와 명시적 COMMIT/ROLLBACK/close 계약을 재사용한다. 외래키를 검사하고 COMMIT한 뒤 같은 DB에 재연결해 첫 기록을 대조한다.
+`state.initialization.initialize_database(path, db_id, task)`는 허용된 새 상태 위치를 입력받는 내부 함수다. Python/SQLite, 입력과 배포 SQL 읽기를 먼저 확인하고 파일을 확보한 뒤, 공통 트랜잭션 안에서 구조와 metadata, 첫 tasks/plans를 저장한다. 기존 DB 조회/쓰기와 같은 외래키, DELETE/EXTRA와 명시적 COMMIT/ROLLBACK/close 계약을 재사용한다. 외래키를 검사하고 COMMIT한 뒤 같은 DB에 재연결해 첫 기록을 대조한다.
 
 공통 구조와 연결/확인 관계를 합쳐 32개 테이블을 생성한다. 제품의 현재 `SCHEMA_VERSION`은 1이며 릴리스 태그와 다르다. 생성 SQL을 기존 사용자 DB에 실행하거나 누락 테이블만 자동 보충하지 않는다. 형식 이전은 별도의 백업/검증 경로가 필요하다.
 
@@ -223,7 +233,7 @@ ID와 필수 참조는 `NOT NULL`과 빈 값 검사를 명시한다. `requiremen
 
 ### 변경 계획의 확인 기록
 
-11/23 [CLI와 AI의 계획 확인 — 「계획 참조와 확인의 재사용」](../runtime/management.md)에 필요한 저장 확장이다. 기존 DB 안의 `plan_decisions` 관계와 저장 함수는 코드 저장소의 `oneploom/plan_decisions.sql`, `oneploom/plans/store.py`에 구현했다. 기존 공통 작업/계획을 입력으로 받는 내부 단위다. 최초 DB와 계획 준비 함수는 구현했지만 실제 사용자 확인과 CLI 적용은 아직 연결 전이다. 별도 승인 DB, 수정 가능한 계획 JSON 원본, 사용자별 전역 허용 목록을 만들지 않는다.
+11/23 [CLI와 AI의 계획 확인 — 「계획 참조와 확인의 재사용」](../runtime/management.md)에 필요한 저장 확장이다. 기존 DB 안의 `plan_decisions` 관계와 저장 함수는 코드 저장소의 `oneploom/state/sql/plan_decisions.sql`, `oneploom/plans/store.py`에 구현했다. 기존 공통 작업/계획을 입력으로 받는 내부 단위다. 최초 DB와 계획 준비 함수는 구현했지만 실제 사용자 확인과 CLI 적용은 아직 연결 전이다. 별도 승인 DB, 수정 가능한 계획 JSON 원본, 사용자별 전역 허용 목록을 만들지 않는다.
 
 | 필드 | 의미와 연결 |
 | --- | --- |
@@ -241,7 +251,7 @@ ID와 필수 참조는 `NOT NULL`과 빈 값 검사를 명시한다. `requiremen
 
 기존 `choices`는 업데이트 실패 뒤 retry/restore 선택을, `cleanup_decisions`는 정리 계획의 삭제 확인을 소유한다. 두 관계에 임의 값을 넣어 설치 승인을 표현하지 않는다. 반대로 새 plan_decisions도 실패 복원 선택이나 정리 확인을 대신하지 않는다. 필요한 확인의 반복 여부는 해당 기능의 기존 허용 범위와 실제 조건으로 판단한다.
 
-`save_decisions`는 기존 `storage.transaction(..., write=True)` 안에서 현재 계획, 직전 결정과 전체 확인 묶음을 대조한 뒤 기록한다. 같은 ID의 내용과 확인 묶음까지 같고 아직 최신인 경우에만 중복 저장 없이 반환한다. 일부 기록만 존재하면 누락분을 임의로 채우지 않는다. DB의 외래키와 부분 고유 인덱스는 다른 계획의 부모 참조, 최초 기록 중복과 이력 분기를 거부하고, 기존 확인 행의 수정/삭제는 금지한다. 오류는 바깥 트랜잭션으로 전달해 묶음 전체를 취소하며 함수 반환 자체는 COMMIT 완료가 아니다.
+`save_decisions`는 기존 `state.database.transaction(..., write=True)` 안에서 현재 계획, 직전 결정과 전체 확인 묶음을 대조한 뒤 기록한다. 같은 ID의 내용과 확인 묶음까지 같고 아직 최신인 경우에만 중복 저장 없이 반환한다. 일부 기록만 존재하면 누락분을 임의로 채우지 않는다. DB의 외래키와 부분 고유 인덱스는 다른 계획의 부모 참조, 최초 기록 중복과 이력 분기를 거부하고, 기존 확인 행의 수정/삭제는 금지한다. 오류는 바깥 트랜잭션으로 전달해 묶음 전체를 취소하며 함수 반환 자체는 COMMIT 완료가 아니다.
 
 호출자는 실제 소유/대상, 고정 계획의 범위 해시와 사용자 확인을 먼저 대조해야 한다. 이 함수에 해시와 응답 문자열을 전달하는 것만으로 사람이 동의했다는 사실이나 OS 권한을 증명하지 않는다. 원문/권한 변경과 계획 본문의 재대조, 적용 직전 확인은 상위 실행 흐름의 책임이다.
 
@@ -552,7 +562,7 @@ DB의 `schema_version`은 기존 메타데이터 한 곳에서 관리한다. SQL
 
 ## DDL과 저장 코드의 경계
 
-코드 저장소의 `oneploom/schema.sql`이 공통 테이블, 제약, view와 트리거의 현재 원본이다. 최초 생성기는 `connection.sql`, `plan_decisions.sql`과 함께 적용한다. [이전 설계 SQL](schema.sql)은 과거 예비 검사와 비교를 재현하기 위한 고정 입력이며 이후 제품 변경을 양쪽에 중복 반영하지 않는다. 제품도 기존 state.db에 이 생성 SQL을 실행하는 마이그레이션 경로로 사용하지 않는다. 저장 관계를 만들었다는 사실과 설치/갱신/복원의 의미 검증 및 실제 기능 구현은 구분한다.
+코드 저장소의 `oneploom/state/sql/schema.sql`이 공통 테이블, 제약, view와 트리거의 현재 원본이다. 최초 생성기는 `connection.sql`, `plan_decisions.sql`과 함께 적용한다. [이전 설계 SQL](schema.sql)은 과거 예비 검사와 비교를 재현하기 위한 고정 입력이며 이후 제품 변경을 양쪽에 중복 반영하지 않는다. 제품도 기존 state.db에 이 생성 SQL을 실행하는 마이그레이션 경로로 사용하지 않는다. 저장 관계를 만들었다는 사실과 설치/갱신/복원의 의미 검증 및 실제 기능 구현은 구분한다.
 
 별도 DB 서버, ORM, JSON 확장이나 추가 AI 호출은 요구하지 않는다. 보통 개발 대화마다 이 모든 테이블을 조회하거나 쓰는 구조도 아니다. 기존 [조건부 기록 시점 — 「기록이 필요한 때와 비용」](records.md)을 그대로 따른다.
 

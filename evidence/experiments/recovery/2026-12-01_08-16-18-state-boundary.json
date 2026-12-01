@@ -1,0 +1,72 @@
+{
+  "observed_date": "2026-12-01",
+  "environment": {
+    "os": "Windows 11",
+    "python": "3.13.9",
+    "git": "2.52.0.windows.1",
+    "powershell": "5.1.26100.10068"
+  },
+  "run": {
+    "command": "py -3 -B -X utf8 -W error::DeprecationWarning tools/run_tests.py",
+    "returncode": 0,
+    "wall_seconds": 21.74,
+    "tests": 304,
+    "test_seconds": 19.507,
+    "errors": 0,
+    "skipped": 0,
+    "log": "2026-12-01_08-16-18-state-boundary.log",
+    "sha256": "f4b0c525b3660cae05186d731d0b570c6f915b32dfaa67dc415aa5b59ff446cd"
+  },
+  "test_discovery": {
+    "before": 301,
+    "after": 304,
+    "removed": [],
+    "added": [
+      "DatabaseInitializationTests.test_resource_failure_at_each_sql_file_stops_before_database_creation",
+      "DatabaseInitializationTests.test_schema_resources_are_resolved_from_the_package_not_working_directory",
+      "ImportBoundaryTests.test_database_and_file_protection_do_not_load_task_workflows"
+    ]
+  },
+  "preservation": {
+    "functions_equivalent_after_name_mapping": {
+      "state_path": true,
+      "check_identity": true,
+      "transaction": true,
+      "_sqlite": true,
+      "_check_request": true,
+      "_transaction": true,
+      "reserve_database": true
+    },
+    "sql": {
+      "schema.sql": {
+        "bytes_equal": false,
+        "definition_equal": true
+      },
+      "connection.sql": {
+        "bytes_equal": true,
+        "definition_equal": true
+      },
+      "plan_decisions.sql": {
+        "bytes_equal": true,
+        "definition_equal": true
+      }
+    },
+    "inputs_after_pass": 45,
+    "changed_after_pass": [
+      "tests/test_connection_store.py"
+    ],
+    "empty_identifier_absent": true,
+    "nonbehavioral_changes": {
+      "tests/test_connection_store.py": {
+        "change": "Correct stale fixture comment; DB initializer already exists",
+        "ast_unchanged": true,
+        "current_sha256": "8a867d7d00063b011b1c79f3f7a498dcbeb010dcd06babd612d90eae613be95a"
+      }
+    }
+  },
+  "limits": [
+    "Internal source/DB boundary tests; no actual connect/start or Codex launch",
+    "No installed distribution or SQL packaging test",
+    "Known file security preservation failures and migration/recovery work remain open"
+  ]
+}
