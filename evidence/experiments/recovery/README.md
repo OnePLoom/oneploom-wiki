@@ -40,3 +40,5 @@
 - [승인한 WIKI 연결의 DB 적용](2026-12-01_12-12-08-connection-apply.md): 현용 값/적용 기록, 종류별 관측과 중단/재전달. Windows376개 통과.
 
 - [새 DB의 최초 외부 WIKI 연결 준비](2026-12-01_16-00-30-connection-setup.md): 구조/첫 작업/기준/계획의 묶음 준비, 기존 자료 보존과 저장 전후 중단. Windows395개 통과.
+
+- [시작 전 운영 연결 조회와 JSON 충돌 분기](2026-12-01_19-02-40-connection-entry.md): CLI의 DB 소비, 읽기 전용 WAL 문제 보완. Windows428개 통과.
