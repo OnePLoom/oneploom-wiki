@@ -240,7 +240,7 @@
 
 이름 변경은 보호한 부모 핸들을 받는 [NtSetInformationFile](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntsetinformationfile)과 `FILE_RENAME_INFORMATION`으로 구현했다. 이전 Win32 후보에서 상대 목적지 오류가 발생한 근거와 대체 후 검증은 위 이름 변경 기록에 있다. 새 파일 권한과 실제 사용자 편집기, DB 기록 사이의 중단 복구는 아직 검증 전이다. 보통 파일로 만든 후보가 원본의 권한과 추가 스트림을 자동 상속하지 않았으므로 본문만 복사하는 것으로 해결됐다고 보지 않는다.
 
-설정 소비의 구체적인 경계도 남아 있다. 현행 `project.find_module`은 로컬 설정이 없으면 기본 설치 경로를 찾는다. 원본 이동 후 종료를 신규 작업 사본과 구별하지 못하면 사용자 지정 설치 위치를 잃은 것처럼 판단할 수 있다. 미완료 작업 확인은 이 기본 경로 선택보다 먼저 가능해야 하며, 이것을 실제 연결 저장 전에 검증한다. DB에 진척을 기록했다는 사실만으로 파일과 DB가 함께 확정되거나 시작 명령이 안전해지는 것은 아니다.
+설정 소비의 구체적인 경계도 남아 있다. 현행 `projects.discovery.find_module`은 로컬 설정이 없으면 기본 설치 경로를 찾는다. 원본 이동 후 종료를 신규 작업 사본과 구별하지 못하면 사용자 지정 설치 위치를 잃은 것처럼 판단할 수 있다. 미완료 작업 확인은 이 기본 경로 선택보다 먼저 가능해야 하며, 이것을 실제 연결 저장 전에 검증한다. DB에 진척을 기록했다는 사실만으로 파일과 DB가 함께 확정되거나 시작 명령이 안전해지는 것은 아니다.
 
 후보를 완성하는 쓰기에서도 [WriteFile](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-writefile)의 실제 바이트 수, [SetEndOfFile](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-setendoffile)의 길이, [FlushFileBuffers](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-flushfilebuffers)와 재읽기를 확인한다. 이것을 기존 원본에 직접 덮어쓰는 지침으로 해석하지 않는다. DB와 여러 파일 전체의 원자성이나 모든 전원 장애의 무손실을 주장하지 않는다.
 

@@ -10,7 +10,7 @@
 
 ## 실행 코드와 SQL 위치
 
-현재 `state/database.py`는 DB 식별, 실행 조건과 트랜잭션 수명을 맡는다. `state/initialization.py`는 이를 이용해 제품 SQL과 첫 작업/계획을 함께 생성한다. Windows의 새 파일 확보는 `platforms/windows/files.py`에 두며 DB 기반은 계획 저장이나 초기화 모듈을 역으로 불러오지 않는다. 분리 전 `storage.py`의 기록은 당시 구현 위치다.
+현재 `state/database.py`는 DB 식별, 실행 조건과 트랜잭션 수명을 맡는다. `state/initialization.py`는 이를 이용해 제품 SQL과 첫 작업/계획을 함께 생성한다. Windows의 새 파일 확보는 `platforms/windows/files.py`에 두며 DB 기반은 계획 저장이나 초기화 모듈을 역으로 불러오지 않는다. 현용 프로젝트 연결 조회는 `projects/store.py`가 받은 트랜잭션에서 수행하며 `projects/config.py`의 값 검사를 재사용한다. 이 조회 모듈은 실제 WIKI 확인이나 DB 초기화를 호출하지 않는다. 분리 전 `storage.py`와 `connection_store.py`의 기록은 당시 구현 위치다.
 
 최초 생성기는 고정한 제품 패키지의 `state/sql/`에서 SQL 세 파일을 읽는다. [Python 표준 패키지 리소스 API](https://docs.python.org/3.13/library/importlib.resources.html)를 사용하며 현재 작업 폴더나 사용자 입력을 SQL 탐색 기준으로 삼지 않는다. 세 파일을 모두 읽고 해독한 뒤 새 DB를 확보하므로 누락/접근/UTF-8 오류가 빈 DB를 남기지 않는다. 패키지에 SQL이 실제 포함되는지는 후속 빌드/설치 검사에서 별도로 확인한다.
 

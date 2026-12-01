@@ -152,7 +152,7 @@ DB를 사용한다는 사실만으로 확장성이 좋아지지는 않는다. [�
 
 이 조건들은 기존 요구를 계승하기 위한 미완료 항목이다. 앞선 아홉 검사는 DB 안의 변경 묶음을 확인했으며 이 다섯 조건의 전체 구현/통과가 아니다. 채택 뒤에도 충족하지 못한 조건을 줄여 제품 완료로 처리하지 않는다.
 
-현재 직접 소비 코드는 `oneploom/project.py`, `oneploom/connection.py`이며 검사 입력은 `tests/test_project.py`, `tests/test_connection.py`, `tests/test_process.py`에 있다. 저장 기반은 `oneploom/storage.py`다. 이 파일 목록만 고치면 전체 기능이 완성된다는 뜻은 아니다.
+분리 후 직접 소비 코드는 `oneploom/projects/discovery.py`, `config.py`, `connection.py`이며 검사 입력은 `tests/projects/`와 `tests/test_process.py`에 있다. 현용 연결 조회는 `projects/store.py`, 공통 DB 기반은 `oneploom/state/database.py`다. [패키지 구성 검토](../development/package-layout.md)가 실제 책임과 호출 방향을 설명한다. 이 파일 목록만 고치면 전체 기능이 완성된다는 뜻은 아니다.
 
 설계의 영향 범위는 [진입](../../design/runtime/entry.md), [설치본 발견](../../design/runtime/project-entry.md), [설치](../../design/runtime/install.md), [반영/복원](../../design/runtime/update.md), [기록](../../design/workflow/records.md), [저장](../../design/workflow/storage.md), [유지 관리](../../design/workflow/maintenance.md), [수용 조건](../../verification/acceptance.md), 후속 [MCP](../../design/integration/mcp.md)다. 설계의 현재 원본은 진입/저장 명세로 맞추고, 기존 JSON을 읽는 개발 작업본과 변경 목표를 구별한다.
 
