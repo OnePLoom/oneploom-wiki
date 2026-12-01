@@ -76,6 +76,7 @@ oneploom/
     models.py
     validation.py
     store.py
+    review.py
   state/
     database.py
     initialization.py
@@ -99,9 +100,10 @@ oneploom/
 | `projects/config.py` | `Module`, `read_json`, `parse_settings`, `_execution_settings`와 JSON 판독 보조 함수 | JSON 읽기와 운영 선택의 형식을 소유. Git 발견이나 실제 WIKI 조회는 불러오지 않고 중복 키/잘못된 값 거부를 유지 |
 | `projects/connection.py` | `Connection`, `resolve_connection` | config에서 해석한 값으로 실제 WIKI와 위치표 경계를 확인 |
 | `projects/store.py` | `SavedSettings`, `read_settings` | config의 값 검사를 재사용. DB 식별/변경 번호와 실제 작업 사본 대조를 유지 |
-| `plans/models.py` | `TaskPlan`, `PlanCheck`, `VerificationPlan`, `PlanChange`, `PlanUnit`, `DecisionRequest`, 의미별 고정 값 | SQL과 CLI를 import하지 않음. Enum의 외부 문자열 표현은 기존 DB/JSON 계약과 동일하게 유지 |
+| `plans/models.py` | `TaskPlan`, `PlanCheck`, `VerificationPlan`, `PlanChange`, `PlanUnit`, `DecisionRequest`, `PlanReference`, `PlanReview`, 의미별 고정 값 | SQL과 CLI를 import하지 않음. Enum의 외부 문자열 표현은 기존 DB/JSON 계약과 동일하게 유지 |
 | `plans/validation.py` | 식별자/텍스트/JSON 및 계획의 선행 관계, 중복과 검사 의무 검증 | models를 읽되 DB를 열지 않음. 자료형이 validation을 역으로 불러오는 순환을 피함 |
 | `plans/store.py` | 검증한 자료의 저장 표현, `prepare_task`, `prepare_plan`, `save_decisions`와 조회 | 받은 SQLite 연결 사용. 이 파일 안에서 새 트랜잭션을 열거나 먼저 commit하지 않음 |
+| `plans/review.py` | 저장된 전체 계획의 범위와 해시, 확인 기록 전 재대조 | store의 조회와 저장/재전달을 재사용. 사용자 대기/실제 파일 적용은 호출자에 둠 |
 | `state/database.py` | SQLite 실행 조건, DB 식별, 연결과 transaction 수명 | plans의 자료형/저장 함수를 import하지 않는 기반으로 분리 |
 | `state/initialization.py` | SQL 로드, 구조와 첫 작업 생성, 저장 뒤 재확인 | database와 plans.store를 조합하되 기존 하나의 저장 묶음을 유지 |
 | `state/sql/` | 현행 세 SQL 파일 | 테이블별 소유는 구분하되 같은 DB 스키마의 리소스로 함께 관리. 이번 폴더 변경만으로 DDL/DB 버전을 바꾸지 않음 |
