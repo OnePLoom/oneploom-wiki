@@ -10,6 +10,8 @@
 
 이전 Windows 분리의 근거는 Python 패키지/오류 주입 규칙과 일부 공개 코드, 운영체제 API 경계에 집중돼 있었다. 이번에는 제품 패키지 전체의 현행 책임과 이동 대상을 대조했다. 공개 코드의 구조를 관측한 사실과 OnepLoom에 적용하는 판단을 아래에서 구분한다.
 
+프로젝트의 연결 변경은 `projects/planning.py`가 계획을 준비하고 `projects/changes.py`가 승인된 계획을 같은 DB에 반영한다. 실제 위치표 식별/본문 관측은 `projects/connection.py`의 `read_map_state`를 공유한다. `plans`는 변경 종류를 보존하고 `state/sql`은 종류별 관측과 완료 관계를 강제한다. 현용 연결을 바꾸는 업무를 DB 연결 수명 관리에 넣지 않는다.
+
 ## 공개 구현에서 확인한 방식
 
 | 공개 구현 | 확인한 코드와 관측 | OnepLoom 적용 판단 | 라이선스 |
@@ -99,8 +101,9 @@ oneploom/
 | `cli.py` | 기존 명령 해석과 실행 조합, `_choose_project`의 화면 입력/출력 | 선택 화면의 테스트와 실제 CLI 호출. 프로젝트 검사 규칙을 CLI에 복제하지 않음 |
 | `projects/discovery.py` | `_git_root`, `resolve_project`, `read_catalog`, `find_module`과 실제 경로 경계 검사 | config의 JSON 판독과 자료형 사용. Git 경계와 설치 경로를 같은 발견 책임에 두며 목록 선택 화면은 CLI에 둠 |
 | `projects/config.py` | `Module`, `read_json`, `parse_settings`, `_execution_settings`와 JSON 판독 보조 함수 | JSON 읽기와 운영 선택의 형식을 소유. Git 발견이나 실제 WIKI 조회는 불러오지 않고 중복 키/잘못된 값 거부를 유지 |
-| `projects/connection.py` | `Connection`, `resolve_connection` | config에서 해석한 값으로 실제 WIKI와 위치표 경계를 확인 |
+| `projects/connection.py` | `Connection`, `resolve_connection`, `read_map_state` | config에서 해석한 값으로 실제 WIKI 경계와 위치표 식별/본문을 확인 |
 | `projects/planning.py` | 실제 WIKI 입력과 현용 연결을 변경/검증 계획으로 구성 | 발견/설정/WIKI 확인과 plans의 저장/확인을 조합. 현용 값과 SQL/DB 수명은 직접 변경하지 않음 |
+| `projects/changes.py` | `_connection_change`, `apply_connection` | 기존 범위/승인/현용 값과 실제 연결 대조 뒤 같은 DB에 적용 사실 기록. 트랜잭션 시작/종료와 사용자 대기는 호출자가 담당 |
 | `projects/store.py` | `SavedSettings`, `read_settings` | config의 값 검사를 재사용. DB 식별/변경 번호와 실제 작업 사본 대조를 유지 |
 | `plans/models.py` | `TaskPlan`, `PlanCheck`, `VerificationPlan`, `PlanChange`, `PlanUnit`, `DecisionRequest`, `PlanReference`, `PlanReview`, 의미별 고정 값 | SQL과 CLI를 import하지 않음. Enum의 외부 문자열 표현은 기존 DB/JSON 계약과 동일하게 유지 |
 | `plans/validation.py` | 식별자/텍스트/JSON 및 계획의 선행 관계, 중복과 검사 의무 검증 | models를 읽되 DB를 열지 않음. 자료형이 validation을 역으로 불러오는 순환을 피함 |
