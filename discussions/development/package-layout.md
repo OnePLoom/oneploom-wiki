@@ -129,7 +129,7 @@ plans.store → plans.validation → plans.models
 각 책임의 오류 전달 → errors.Problem
 ```
 
-예를 들어 DB를 처음 만드는 과정은 initialization이 조합한다. database는 연결과 BEGIN/COMMIT/ROLLBACK을 관리하고, plans.store는 그 연결로 첫 작업을 저장한다. **소스 파일을 나눠도 DB 파일을 나누거나 중간 commit을 추가하지 않는다.** 기존의 구조+첫 작업 동시 저장과 실패 시 취소 조건을 유지한다.
+예를 들어 DB를 처음 만드는 과정은 initialization이 조합한다. database는 연결과 BEGIN/COMMIT/ROLLBACK을 관리하고, plans.store는 그 연결로 첫 작업을 저장한다. **소스 파일을 나눠도 DB 파일을 나누거나 중간 commit을 추가하지 않는다.** 기존의 구조+첫 작업 동시 저장과 실패 시 취소 조건을 유지한다. 최초 연결 준비는 projects.planning이 동기 준비 함수를 전달해 같은 트랜잭션에 기준과 계획을 더한다. 초기화 모듈은 이 함수를 호출하고 저장 수명을 관리하며 프로젝트 업무를 import하지 않는다. 별도 초기화 후 연결 INSERT를 COMMIT하는 분기를 늘리지 않는다.
 
 현재 지원 대상이 Windows라는 조건도 유지한다. 디렉터리 이동만으로 다른 OS 지원이나 완전한 의존성 역전이 구현됐다고 주장하지 않는다. OS 교체 시 영향을 모으되, 현재 사용하지 않는 인터페이스/등록 프레임워크는 만들지 않는다.
 
