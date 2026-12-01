@@ -19,7 +19,7 @@
 
 ## 설치 위치의 저장과 발견
 
-[연결 저장 책임 비교](../../discussions/runtime/connection-storage.md)의 보완안 E를 채택했다. 발견용 local.json을 유지하고 WIKI/실행 선택의 DB 조회는 프로젝트 코드가 맡는다. 기기 명령이 설치본을 찾기 전에 작업 DB 형식까지 해석하지 않는다. 기존 CLI의 전체 JSON 읽기는 최초 준비/이전 연결 전까지의 개발 상태이며 목표 계약과 구별한다.
+[연결 저장 책임 비교](../../discussions/runtime/connection-storage.md)의 보완안 E를 채택했다. 발견용 local.json을 유지하고 WIKI/실행 선택의 DB 조회는 프로젝트 코드가 맡는다. 기기 명령이 설치본을 찾기 전에 작업 DB 형식까지 해석하지 않는다. 개발 CLI는 [시작 전 운영 연결 조회](../workflow/storage.md#시작-전-운영-연결-조회)로 DB 값을 소비하며 남은 JSON 운영 값은 이전 필요/충돌로 구별한다. 최초 준비/이전과 실제 실행은 아직 연결 전이다.
 
 기존 `.harness/local.json`에 **`module_path` 하나를 선택 필드로 추가**한다. 설정 형식과 나머지 필드는 [연결 설정 — 「연결 설정의 필드와 읽기 규칙」](entry.md)을 따른다. 아래는 사용자 지정 위치와 내부 WIKI를 쓰는 작업 사본의 예시다.
 
