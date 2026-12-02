@@ -42,3 +42,5 @@
 - [새 DB의 최초 외부 WIKI 연결 준비](2026-12-01_16-00-30-connection-setup.md): 구조/첫 작업/기준/계획의 묶음 준비, 기존 자료 보존과 저장 전후 중단. Windows395개 통과.
 
 - [시작 전 운영 연결 조회와 JSON 충돌 분기](2026-12-01_19-02-40-connection-entry.md): CLI의 DB 소비, 읽기 전용 WAL 문제 보완. Windows428개 통과.
+
+- [프로젝트 상태 생성 전 Git 제외 확인](2026-12-02_06-10-45-state-prerequisites.md): 공유 제외, 실제 index, 보호 수명과 최초 준비 연결. Windows458개 통과.

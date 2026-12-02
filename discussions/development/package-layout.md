@@ -189,6 +189,8 @@ config는 JSON을 읽고 운영 선택을 해석하며 Git 발견, WIKI 확인�
 
 후속 시작 조회에서는 `projects/loading.py`가 기존 발견/설정/저장/WIKI 검사와 읽기 전용 DB 수명을 조합한다. JSON/DB의 이전 상태 판단을 CLI나 저수준 DB 코드에 넣지 않는다. `state/header.py`는 SQLite 파일 규격을 state 안에 모으고 `_check_header`를 같은 기능의 내부 검사로 표시한다. Windows 파일 보호의 읽기 공유 선택은 기존 파일 모듈이 소유한다. 별도 전역 상수 파일이나 한 줄 위임 계층은 추가하지 않았다. 이 후속 범위는 [시작 전 조회의 관측](../../evidence/experiments/recovery/2026-12-01_19-02-40-connection-entry.md)을 따른다.
 
+후속 제외 검사는 `projects/exclusion.py`가 Git의 index/ignore 결과와 Windows 보호 수명을 조합한다. 발견과 제외 조회가 공유하는 저장소 환경 준비는 같은 기능 영역의 `projects/git.py`로 옮겼다. `_git_environment`와 `_check_exclusion`은 내부 함수이며 다른 기능의 공개 진입점으로 늘리지 않는다. `projects.planning`만 새 DB 준비의 실제 선행 조건으로 연결하고 `state`는 프로젝트 업무를 import하지 않는다. [관측과 검증](../../evidence/experiments/recovery/2026-12-02_06-10-45-state-prerequisites.md)에서 새 입력과 기존 발견 검사 보존을 확인한다.
+
 ## src 배치와 배포의 구분
 
 [PyPA의 src/flat 비교](https://packaging.python.org/en/latest/discussions/src-layout-vs-flat-layout/)는 저장소 루트에서 import되는 개발 사본과 설치된 패키지를 구별하는 장단점을 설명한다. `src/oneploom/`은 설치 누락을 찾는 데 도움이 되지만 개발 실행에도 설치 준비가 필요하다. 이 문서는 `projects`나 `plans` 같은 내부 기능 분류의 표준을 정하지 않는다.
