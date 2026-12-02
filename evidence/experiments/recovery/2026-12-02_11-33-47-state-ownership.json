@@ -1,0 +1,19 @@
+{
+  "command": "py -3 -B -X utf8 -W error::DeprecationWarning tools/run_tests.py",
+  "exit_code": 0,
+  "tests": 482,
+  "baseline_preserved": 458,
+  "added": 24,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "suite_seconds": 61.62,
+  "test_inputs_unchanged": 68,
+  "platform_header": [
+    "Windows-11-10.0.26300-SP0",
+    "3.13.9 (tags/v3.13.9:8183fa5, Oct 14 2025, 14:09:13) [MSC v.1944 64 bit (AMD64)]",
+    "git version 2.52.0.windows.1",
+    "5.1.26100.10068",
+    "test_bound_parameters_preserve_literal_identifiers (tests.plans.test_decisions.PlanDecisionTests.test_bound_parameters_preserve_literal_identifiers) ... ok"
+  ]
+}
