@@ -87,7 +87,23 @@ SQLite의 JSON 확장, ORM이나 별도 서버를 첫 필수 의존성으로 추
 
 `prepare_connection`의 기존 검사와 저장을 재사용해 파일 생성 전 관측과 트랜잭션 안의 관측을 대조한다. 오류/중단이면 구조를 포함한 준비가 취소된다. COMMIT과 첫 기록 확인 뒤에는 연결 기준과 전체 확인 범위를 다시 읽는다. 저장 후 응답 실패나 파일 잔존을 초기화 반복으로 해결하지 않으며, 기존 기록의 조회/복구로 구분해야 한다.
 
-이 함수는 **새 DB 생성이 허용됐다고 확인한 호출자**가 사용한다. DB가 없다는 사실만으로 자동 호출하지 않는다. 새 clone/유실/이전 중단, 상태 위치/소유/제외와 사용자 흐름의 구분은 아래 PR 전 조건을 계속 따른다. 기존 정상 DB에서 다음 작업을 준비할 때는 새 DB를 만들지 않고 `prepare_connection`을 사용한다. [Windows 최초 연결 준비 검사](../../evidence/experiments/recovery/2026-12-01_16-00-30-connection-setup.md)가 관측 범위를 소유한다.
+이 함수는 **새 DB 생성이 허용됐다고 확인한 호출자**가 사용한다. DB가 없다는 사실만으로 자동 호출하지 않는다. 새 clone/유실/이전 중단, 프로젝트 내부의 실제 공유 제외는 아래 생성 전 검사로 확인한다. 상태 위치/소유와 사용자 흐름, 제외 규칙의 준비/이전은 아래 PR 전 조건을 계속 따른다. 기존 정상 DB에서 다음 작업을 준비할 때는 새 DB를 만들지 않고 `prepare_connection`을 사용한다. [Windows 최초 연결 준비 검사](../../evidence/experiments/recovery/2026-12-01_16-00-30-connection-setup.md)가 관측 범위를 소유한다.
+
+### 프로젝트 상태 생성 전 Git 제외 확인
+
+`projects.exclusion.protected_state_exclusion`은 확인한 Git 루트와 기존 `.harness` 폴더를 대상으로 조회한다. 루트 `.gitignore`를 Windows 읽기 공유로 보호하고 다음을 대조한다.
+
+1. `git ls-files --cached -z -- ":(icase).harness"`에서 index(다음 커밋에 사용할 등록 상태)의 파일이 없어야 한다. 실제 파일이 삭제됐거나 ignore 규칙에 맞아도 index에 남아 있으면 거부한다. `icase`는 Windows의 같은 폴더가 `.HARNESS` 등으로 등록된 경우도 포함한다.
+2. `git check-ignore --no-index --verbose --non-matching -z --stdin`으로 실제 `.harness` 폴더와 상태 DB 경로를 조회한다. 두 결과 모두 루트 `.gitignore`의 양수 규칙이어야 한다. 종료 코드만 보고 제외됐다고 판단하지 않는다.
+3. 개인 `info/exclude`나 외부 exclude 파일만 유효한 경우, 부모 제외 취소, 결과 누락/형식 오류와 조회 실패는 생성 허용으로 바꾸지 않는다. 사용자 파일과 index는 수정하지 않는다.
+
+첫 조회는 `--no-index` 때문에 이미 추적된 파일도 패턴에 맞을 수 있으므로 1번 검사를 생략할 수 없다. 기존 폴더를 `.harness`처럼 끝 슬래시 없이 조회해 자식만 제외한 규칙을 전체 폴더 제외로 오인하지 않는다. 실제로 부모가 제외됐다면 자식의 재포함 규칙은 효력이 없으며 Git의 해석을 따른다. 설치기가 쓰는 정확한 문자열과 동일해야만 통과하는 자체 패턴 해석기는 만들지 않는다.
+
+`prepare_initial_connection`은 프로젝트 내부 경로라면 `.harness` 안인지 확인한 뒤 위 보호를 초기화와 결과 재조회가 끝날 때까지 유지한다. 실제 사용 DB의 고정 위치는 기존 `.harness/state/state.db`다. 내부 준비 함수는 같은 제외 영역의 신규 후보 경로도 받을 수 있지만, 후보를 현용 DB로 자동 선택하지 않는다. 프로젝트 밖의 최초 보존 공간은 기존 소유/생성 허용 조건으로 준비하며 프로젝트의 제외 규칙이 아직 없다는 이유로 첫 기록까지 막지 않는다.
+
+이 검사는 폴더/규칙을 만들거나 기존 파일을 untrack하지 않는다. 제외 적용 전의 외부 최초 기록, 허용된 규칙 편집과 인계는 [설치의 최초 기록](../runtime/install.md)과 별도로 남는다. 실행 소유, 다른 Git 프로세스의 index 변경과 의도적인 강제 추가를 막는 기능도 아니다. 같은 조회 코드는 `projects.git._git_environment`를 통해 다른 저장소의 `GIT_DIR`, `GIT_WORK_TREE`, `GIT_INDEX_FILE` 같은 지역 환경을 제거하며 외부 pathspec 환경 선택도 제거하며 사용자 설정 파일을 바꾸지 않는다.
+
+[Windows 제외 검사와 입력/출력](../../evidence/experiments/recovery/2026-12-02_06-10-45-state-prerequisites.md)에서 실제 폴더 해석, 보존 조건과 남은 범위를 확인한다.
 
 ### 시작 전 운영 연결 조회
 
