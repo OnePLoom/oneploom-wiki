@@ -1,0 +1,365 @@
+test_candidate_junction_is_not_followed (tests.state.test_setup.SetupRecordTests.test_candidate_junction_is_not_followed) ... ERROR
+test_case_variants_find_the_same_record (tests.state.test_setup.SetupRecordTests.test_case_variants_find_the_same_record) ... ERROR
+test_creation_and_discovery_share_the_project_location (tests.state.test_setup.SetupRecordTests.test_creation_and_discovery_share_the_project_location) ... ERROR
+test_disappearing_candidate_is_not_skipped (tests.state.test_setup.SetupRecordTests.test_disappearing_candidate_is_not_skipped) ... ERROR
+test_empty_or_incomplete_record_blocks_duplicate_creation (tests.state.test_setup.SetupRecordTests.test_empty_or_incomplete_record_blocks_duplicate_creation) ... ERROR
+test_enumeration_failure_is_not_an_empty_result (tests.state.test_setup.SetupRecordTests.test_enumeration_failure_is_not_an_empty_result) ... ERROR
+test_exception_preserves_partial_record_and_releases_handles (tests.state.test_setup.SetupRecordTests.test_exception_preserves_partial_record_and_releases_handles) ... ERROR
+test_existing_initial_connection_generator_uses_reserved_location (tests.state.test_setup.SetupRecordTests.test_existing_initial_connection_generator_uses_reserved_location) ... ERROR
+test_existing_product_parent_file_is_preserved (tests.state.test_setup.SetupRecordTests.test_existing_product_parent_file_is_preserved) ... ok
+test_existing_project_owner_blocks_creation (tests.state.test_setup.SetupRecordTests.test_existing_project_owner_blocks_creation) ... ok
+test_external_storage_cannot_be_created_inside_project (tests.state.test_setup.SetupRecordTests.test_external_storage_cannot_be_created_inside_project) ... ok
+test_invalid_task_names_do_not_create_product_data (tests.state.test_setup.SetupRecordTests.test_invalid_task_names_do_not_create_product_data) ... ok
+test_lookup_does_not_create_missing_product_folders (tests.state.test_setup.SetupRecordTests.test_lookup_does_not_create_missing_product_folders) ... ok
+test_missing_or_non_path_project_is_not_an_empty_result (tests.state.test_setup.SetupRecordTests.test_missing_or_non_path_project_is_not_an_empty_result) ... ok
+test_missing_user_data_is_an_error_not_a_missing_record (tests.state.test_setup.SetupRecordTests.test_missing_user_data_is_an_error_not_a_missing_record) ... ok
+test_move_does_not_guess_or_relocate_old_records (tests.state.test_setup.SetupRecordTests.test_move_does_not_guess_or_relocate_old_records) ... ERROR
+test_multiple_candidates_are_returned_without_selecting_the_latest (tests.state.test_setup.SetupRecordTests.test_multiple_candidates_are_returned_without_selecting_the_latest) ... ERROR
+test_other_project_records_are_not_opened (tests.state.test_setup.SetupRecordTests.test_other_project_records_are_not_opened) ... ERROR
+test_product_parent_junction_is_not_followed (tests.state.test_setup.SetupRecordTests.test_product_parent_junction_is_not_followed) ... ok
+test_replaced_project_at_same_path_does_not_authorize_record_reuse (tests.state.test_setup.SetupRecordTests.test_replaced_project_at_same_path_does_not_authorize_record_reuse) ... ERROR
+test_root_and_record_are_protected_during_preparation (tests.state.test_setup.SetupRecordTests.test_root_and_record_are_protected_during_preparation) ... ERROR
+test_terminated_process_leaves_discoverable_record (tests.state.test_setup.SetupRecordTests.test_terminated_process_leaves_discoverable_record) ... FAIL
+test_unexpected_file_is_not_silently_skipped (tests.state.test_setup.SetupRecordTests.test_unexpected_file_is_not_silently_skipped) ... ERROR
+test_absolute_paths_are_required_for_saved_roots (tests.test_windows.PathFormatTests.test_absolute_paths_are_required_for_saved_roots) ... ok
+test_ambiguous_or_unsupported_inputs (tests.test_windows.PathFormatTests.test_ambiguous_or_unsupported_inputs) ... ok
+test_relative_scope_rules (tests.test_windows.PathFormatTests.test_relative_scope_rules) ... ok
+test_actual_known_folder_lookup_without_creation (tests.test_windows.WindowsTests.test_actual_known_folder_lookup_without_creation) ... ok
+
+======================================================================
+ERROR: test_candidate_junction_is_not_followed (tests.state.test_setup.SetupRecordTests.test_candidate_junction_is_not_followed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\tests\state\test_setup.py", line 196, in test_candidate_junction_is_not_followed
+    with reserve_setup_record(self.root, "work") as record:
+         ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "<Python>\Lib\contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "<repo>\oneploom\state\setup.py", line 91, in reserve_setup_record
+    protection.enter_context(protected_directory(parent, create=True))
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<Python>\Lib\contextlib.py", line 530, in enter_context
+    result = _enter(cm)
+  File "<Python>\Lib\contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "<repo>\oneploom\platforms\windows\files.py", line 295, in protected_directory
+    check_handle(api, handle, path, directory=True)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\oneploom\platforms\windows\files.py", line 125, in check_handle
+    raise Problem("file_information_failed", "열린 파일의 속성을 확인하지 못했습니다.")
+oneploom.errors.Problem: 열린 파일의 속성을 확인하지 못했습니다.
+
+======================================================================
+ERROR: test_case_variants_find_the_same_record (tests.state.test_setup.SetupRecordTests.test_case_variants_find_the_same_record)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\tests\state\test_setup.py", line 62, in test_case_variants_find_the_same_record
+    with reserve_setup_record(self.root, "work") as record:
+         ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "<Python>\Lib\contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "<repo>\oneploom\state\setup.py", line 91, in reserve_setup_record
+    protection.enter_context(protected_directory(parent, create=True))
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<Python>\Lib\contextlib.py", line 530, in enter_context
+    result = _enter(cm)
+  File "<Python>\Lib\contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "<repo>\oneploom\platforms\windows\files.py", line 295, in protected_directory
+    check_handle(api, handle, path, directory=True)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\oneploom\platforms\windows\files.py", line 125, in check_handle
+    raise Problem("file_information_failed", "열린 파일의 속성을 확인하지 못했습니다.")
+oneploom.errors.Problem: 열린 파일의 속성을 확인하지 못했습니다.
+
+======================================================================
+ERROR: test_creation_and_discovery_share_the_project_location (tests.state.test_setup.SetupRecordTests.test_creation_and_discovery_share_the_project_location)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\tests\state\test_setup.py", line 50, in test_creation_and_discovery_share_the_project_location
+    with reserve_setup_record(self.root, "작업-01") as record:
+         ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "<Python>\Lib\contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "<repo>\oneploom\state\setup.py", line 91, in reserve_setup_record
+    protection.enter_context(protected_directory(parent, create=True))
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<Python>\Lib\contextlib.py", line 530, in enter_context
+    result = _enter(cm)
+  File "<Python>\Lib\contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "<repo>\oneploom\platforms\windows\files.py", line 295, in protected_directory
+    check_handle(api, handle, path, directory=True)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\oneploom\platforms\windows\files.py", line 125, in check_handle
+    raise Problem("file_information_failed", "열린 파일의 속성을 확인하지 못했습니다.")
+oneploom.errors.Problem: 열린 파일의 속성을 확인하지 못했습니다.
+
+======================================================================
+ERROR: test_disappearing_candidate_is_not_skipped (tests.state.test_setup.SetupRecordTests.test_disappearing_candidate_is_not_skipped)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\tests\state\test_setup.py", line 171, in test_disappearing_candidate_is_not_skipped
+    with reserve_setup_record(self.root, "work") as record:
+         ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "<Python>\Lib\contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "<repo>\oneploom\state\setup.py", line 91, in reserve_setup_record
+    protection.enter_context(protected_directory(parent, create=True))
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<Python>\Lib\contextlib.py", line 530, in enter_context
+    result = _enter(cm)
+  File "<Python>\Lib\contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "<repo>\oneploom\platforms\windows\files.py", line 295, in protected_directory
+    check_handle(api, handle, path, directory=True)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\oneploom\platforms\windows\files.py", line 125, in check_handle
+    raise Problem("file_information_failed", "열린 파일의 속성을 확인하지 못했습니다.")
+oneploom.errors.Problem: 열린 파일의 속성을 확인하지 못했습니다.
+
+======================================================================
+ERROR: test_empty_or_incomplete_record_blocks_duplicate_creation (tests.state.test_setup.SetupRecordTests.test_empty_or_incomplete_record_blocks_duplicate_creation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\tests\state\test_setup.py", line 80, in test_empty_or_incomplete_record_blocks_duplicate_creation
+    with reserve_setup_record(self.root, "first") as record:
+         ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "<Python>\Lib\contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "<repo>\oneploom\state\setup.py", line 91, in reserve_setup_record
+    protection.enter_context(protected_directory(parent, create=True))
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<Python>\Lib\contextlib.py", line 530, in enter_context
+    result = _enter(cm)
+  File "<Python>\Lib\contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "<repo>\oneploom\platforms\windows\files.py", line 295, in protected_directory
+    check_handle(api, handle, path, directory=True)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\oneploom\platforms\windows\files.py", line 125, in check_handle
+    raise Problem("file_information_failed", "열린 파일의 속성을 확인하지 못했습니다.")
+oneploom.errors.Problem: 열린 파일의 속성을 확인하지 못했습니다.
+
+======================================================================
+ERROR: test_enumeration_failure_is_not_an_empty_result (tests.state.test_setup.SetupRecordTests.test_enumeration_failure_is_not_an_empty_result)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\tests\state\test_setup.py", line 163, in test_enumeration_failure_is_not_an_empty_result
+    with reserve_setup_record(self.root, "work"):
+         ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "<Python>\Lib\contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "<repo>\oneploom\state\setup.py", line 91, in reserve_setup_record
+    protection.enter_context(protected_directory(parent, create=True))
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<Python>\Lib\contextlib.py", line 530, in enter_context
+    result = _enter(cm)
+  File "<Python>\Lib\contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "<repo>\oneploom\platforms\windows\files.py", line 295, in protected_directory
+    check_handle(api, handle, path, directory=True)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\oneploom\platforms\windows\files.py", line 125, in check_handle
+    raise Problem("file_information_failed", "열린 파일의 속성을 확인하지 못했습니다.")
+oneploom.errors.Problem: 열린 파일의 속성을 확인하지 못했습니다.
+
+======================================================================
+ERROR: test_exception_preserves_partial_record_and_releases_handles (tests.state.test_setup.SetupRecordTests.test_exception_preserves_partial_record_and_releases_handles)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\tests\state\test_setup.py", line 223, in test_exception_preserves_partial_record_and_releases_handles
+    with reserve_setup_record(self.root, "work") as record:
+         ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "<Python>\Lib\contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "<repo>\oneploom\state\setup.py", line 91, in reserve_setup_record
+    protection.enter_context(protected_directory(parent, create=True))
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<Python>\Lib\contextlib.py", line 530, in enter_context
+    result = _enter(cm)
+  File "<Python>\Lib\contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "<repo>\oneploom\platforms\windows\files.py", line 295, in protected_directory
+    check_handle(api, handle, path, directory=True)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\oneploom\platforms\windows\files.py", line 125, in check_handle
+    raise Problem("file_information_failed", "열린 파일의 속성을 확인하지 못했습니다.")
+oneploom.errors.Problem: 열린 파일의 속성을 확인하지 못했습니다.
+
+======================================================================
+ERROR: test_existing_initial_connection_generator_uses_reserved_location (tests.state.test_setup.SetupRecordTests.test_existing_initial_connection_generator_uses_reserved_location)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\tests\state\test_setup.py", line 248, in test_existing_initial_connection_generator_uses_reserved_location
+    with reserve_setup_record(self.root, "connect-task") as record:
+         ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<Python>\Lib\contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "<repo>\oneploom\state\setup.py", line 91, in reserve_setup_record
+    protection.enter_context(protected_directory(parent, create=True))
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<Python>\Lib\contextlib.py", line 530, in enter_context
+    result = _enter(cm)
+  File "<Python>\Lib\contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "<repo>\oneploom\platforms\windows\files.py", line 295, in protected_directory
+    check_handle(api, handle, path, directory=True)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\oneploom\platforms\windows\files.py", line 125, in check_handle
+    raise Problem("file_information_failed", "열린 파일의 속성을 확인하지 못했습니다.")
+oneploom.errors.Problem: 열린 파일의 속성을 확인하지 못했습니다.
+
+======================================================================
+ERROR: test_move_does_not_guess_or_relocate_old_records (tests.state.test_setup.SetupRecordTests.test_move_does_not_guess_or_relocate_old_records)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\tests\state\test_setup.py", line 104, in test_move_does_not_guess_or_relocate_old_records
+    with reserve_setup_record(self.root, "work") as record:
+         ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "<Python>\Lib\contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "<repo>\oneploom\state\setup.py", line 91, in reserve_setup_record
+    protection.enter_context(protected_directory(parent, create=True))
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<Python>\Lib\contextlib.py", line 530, in enter_context
+    result = _enter(cm)
+  File "<Python>\Lib\contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "<repo>\oneploom\platforms\windows\files.py", line 295, in protected_directory
+    check_handle(api, handle, path, directory=True)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\oneploom\platforms\windows\files.py", line 125, in check_handle
+    raise Problem("file_information_failed", "열린 파일의 속성을 확인하지 못했습니다.")
+oneploom.errors.Problem: 열린 파일의 속성을 확인하지 못했습니다.
+
+======================================================================
+ERROR: test_multiple_candidates_are_returned_without_selecting_the_latest (tests.state.test_setup.SetupRecordTests.test_multiple_candidates_are_returned_without_selecting_the_latest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\tests\state\test_setup.py", line 96, in test_multiple_candidates_are_returned_without_selecting_the_latest
+    with reserve_setup_record(self.root, "z-last") as record:
+         ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "<Python>\Lib\contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "<repo>\oneploom\state\setup.py", line 91, in reserve_setup_record
+    protection.enter_context(protected_directory(parent, create=True))
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<Python>\Lib\contextlib.py", line 530, in enter_context
+    result = _enter(cm)
+  File "<Python>\Lib\contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "<repo>\oneploom\platforms\windows\files.py", line 295, in protected_directory
+    check_handle(api, handle, path, directory=True)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\oneploom\platforms\windows\files.py", line 125, in check_handle
+    raise Problem("file_information_failed", "열린 파일의 속성을 확인하지 못했습니다.")
+oneploom.errors.Problem: 열린 파일의 속성을 확인하지 못했습니다.
+
+======================================================================
+ERROR: test_other_project_records_are_not_opened (tests.state.test_setup.SetupRecordTests.test_other_project_records_are_not_opened)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\tests\state\test_setup.py", line 67, in test_other_project_records_are_not_opened
+    with reserve_setup_record(self.root, "a") as record:
+         ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "<Python>\Lib\contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "<repo>\oneploom\state\setup.py", line 91, in reserve_setup_record
+    protection.enter_context(protected_directory(parent, create=True))
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<Python>\Lib\contextlib.py", line 530, in enter_context
+    result = _enter(cm)
+  File "<Python>\Lib\contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "<repo>\oneploom\platforms\windows\files.py", line 295, in protected_directory
+    check_handle(api, handle, path, directory=True)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\oneploom\platforms\windows\files.py", line 125, in check_handle
+    raise Problem("file_information_failed", "열린 파일의 속성을 확인하지 못했습니다.")
+oneploom.errors.Problem: 열린 파일의 속성을 확인하지 못했습니다.
+
+======================================================================
+ERROR: test_replaced_project_at_same_path_does_not_authorize_record_reuse (tests.state.test_setup.SetupRecordTests.test_replaced_project_at_same_path_does_not_authorize_record_reuse)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\tests\state\test_setup.py", line 113, in test_replaced_project_at_same_path_does_not_authorize_record_reuse
+    with reserve_setup_record(self.root, "work") as record:
+         ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "<Python>\Lib\contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "<repo>\oneploom\state\setup.py", line 91, in reserve_setup_record
+    protection.enter_context(protected_directory(parent, create=True))
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<Python>\Lib\contextlib.py", line 530, in enter_context
+    result = _enter(cm)
+  File "<Python>\Lib\contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "<repo>\oneploom\platforms\windows\files.py", line 295, in protected_directory
+    check_handle(api, handle, path, directory=True)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\oneploom\platforms\windows\files.py", line 125, in check_handle
+    raise Problem("file_information_failed", "열린 파일의 속성을 확인하지 못했습니다.")
+oneploom.errors.Problem: 열린 파일의 속성을 확인하지 못했습니다.
+
+======================================================================
+ERROR: test_root_and_record_are_protected_during_preparation (tests.state.test_setup.SetupRecordTests.test_root_and_record_are_protected_during_preparation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\tests\state\test_setup.py", line 231, in test_root_and_record_are_protected_during_preparation
+    with reserve_setup_record(self.root, "work") as record:
+         ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "<Python>\Lib\contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "<repo>\oneploom\state\setup.py", line 91, in reserve_setup_record
+    protection.enter_context(protected_directory(parent, create=True))
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<Python>\Lib\contextlib.py", line 530, in enter_context
+    result = _enter(cm)
+  File "<Python>\Lib\contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "<repo>\oneploom\platforms\windows\files.py", line 295, in protected_directory
+    check_handle(api, handle, path, directory=True)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\oneploom\platforms\windows\files.py", line 125, in check_handle
+    raise Problem("file_information_failed", "열린 파일의 속성을 확인하지 못했습니다.")
+oneploom.errors.Problem: 열린 파일의 속성을 확인하지 못했습니다.
+
+======================================================================
+ERROR: test_unexpected_file_is_not_silently_skipped (tests.state.test_setup.SetupRecordTests.test_unexpected_file_is_not_silently_skipped)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\tests\state\test_setup.py", line 153, in test_unexpected_file_is_not_silently_skipped
+    with reserve_setup_record(self.root, "work") as record:
+         ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "<Python>\Lib\contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "<repo>\oneploom\state\setup.py", line 91, in reserve_setup_record
+    protection.enter_context(protected_directory(parent, create=True))
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<Python>\Lib\contextlib.py", line 530, in enter_context
+    result = _enter(cm)
+  File "<Python>\Lib\contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "<repo>\oneploom\platforms\windows\files.py", line 295, in protected_directory
+    check_handle(api, handle, path, directory=True)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\oneploom\platforms\windows\files.py", line 125, in check_handle
+    raise Problem("file_information_failed", "열린 파일의 속성을 확인하지 못했습니다.")
+oneploom.errors.Problem: 열린 파일의 속성을 확인하지 못했습니다.
+
+======================================================================
+FAIL: test_terminated_process_leaves_discoverable_record (tests.state.test_setup.SetupRecordTests.test_terminated_process_leaves_discoverable_record)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\tests\state\test_setup.py", line 279, in test_terminated_process_leaves_discoverable_record
+    self.assertEqual(messages.get(timeout=20).strip(), "ready")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '' != 'ready'
++ ready
+
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.479s
+
+FAILED (failures=1, errors=14)
