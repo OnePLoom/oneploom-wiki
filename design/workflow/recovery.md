@@ -366,23 +366,23 @@ Windows의 [LockFileEx](https://learn.microsoft.com/en-us/windows/win32/api/file
 
 #### 실행 소유의 식별과 반환
 
-11/16의 첫 구현 후보는 **Windows 이름 있는 뮤텍스(named mutex)로 같은 코드 작업 사본의 짧은 반영 구간을 조정하고, 기존 작업/시도 기록으로 중복 실행과 늦은 결과를 구별**하는 조합이다. 뮤텍스는 같은 이름을 사용하는 실행 중 하나만 해당 구간에 들어가게 하는 운영체제 객체다. 완료 기록이나 파일 백업을 저장하는 곳이 아니며 별도 서버를 설치하지 않는다. 이 절은 설계 후보이고 실제 Windows 통과 결과나 API의 최종 채택은 아니다.
+11/16의 첫 구현 후보는 **Windows 이름 있는 뮤텍스(named mutex)로 같은 코드 작업 사본의 짧은 반영 구간을 조정하고, 기존 작업/시도 기록으로 중복 실행과 늦은 결과를 구별**하는 조합이다. 뮤텍스는 같은 이름을 사용하는 실행 중 하나만 해당 구간에 들어가게 하는 운영체제 객체다. 완료 기록이나 파일 백업을 저장하는 곳이 아니며 별도 서버를 설치하지 않는다. 12/02에는 이 후보를 `CreateMutexExW`와 실제 폴더 식별로 구현해 새 연결 DB 준비에 연결했다. [실행 소유 검증](../../evidence/experiments/recovery/2026-12-02_11-33-47-state-ownership.md)이 구현과 관측 범위를 소유한다. 아래 전체 작업/시도 연결은 설계 계약이며 최초 설치와 모든 반영 경로가 구현됐다는 뜻은 아니다.
 
 | 비교할 수단 | 현재 판단 |
 | --- | --- |
-| 이름 있는 뮤텍스 | 프로젝트에 제외 영역이 생기기 전부터 같은 이름을 사용 가능. 마지막 핸들이 닫히면 객체가 사라져 잠금 파일 정리와 분리됨. Windows API 연결과 이름 공간/접근권 검증이 필요하며 우선 후보 |
+| 이름 있는 뮤텍스 | 프로젝트에 제외 영역이 생기기 전부터 같은 이름을 사용 가능. 마지막 핸들이 닫히면 객체가 사라져 잠금 파일 정리와 분리됨. 새 연결 DB 준비에서 실제 Windows 경합/종료/접근 거부를 검사함. 여러 로그인 세션/계정은 미검증 |
 | 전용 파일을 열어 `LockFileEx` 사용 | 파일 기반으로 실행을 조정할 수 있음. 최초 제외 준비 전후에 일관된 위치를 확보하고 잠금 중 삭제/교체를 금지해야 함. 사용자별 외부 경로만 쓰면 다른 경로/계정의 같은 대상을 놓칠 수 있어 대안으로 보존 |
 
 SQLite는 기존대로 짧은 DB 저장을 담당한다. DB의 쓰기 잠금만으로 실제 설치 파일이나 초기 외부 공간까지 조정하지 않는다. 반영 요청의 대상/시도 확인은 일반 코드가 처리하며 이 확인을 위해 AI를 별도 호출하지 않는다.
 
-**대상 식별**은 등록한 코드 작업 루트를 기준으로 한다. 명령을 실행한 하위 폴더, Git 원격 주소, 공유 `project_id`나 경로 문자열만으로 잠금 이름을 만들지 않는다. `CreateFileW`로 실제 디렉토리 핸들을 열고 `GetFileInformationByHandleEx(FileIdInfo)`의 볼륨/파일 식별값을 확인하는 후보를 사용한다. 같은 루트의 허용된 별칭 경로는 같은 대상을, 다른 clone/worktree의 루트는 다른 대상을 가리켜야 한다. 이 조정은 같은 코드 작업 사본에 한정하며, 별도 코드 루트가 같은 외부 문서에 쓰는 경우까지 보호했다고 확대하지 않는다.
+**대상 식별**은 등록한 코드 작업 루트를 기준으로 한다. 명령을 실행한 하위 폴더, Git 원격 주소, 공유 `project_id`나 경로 문자열만으로 잠금 이름을 만들지 않는다. `CreateFileW`로 실제 디렉토리 핸들을 열고 `GetFileInformationByHandleEx(FileIdInfo)`의 볼륨/파일 식별값을 확인하는 구현을 사용한다. 같은 루트의 허용된 별칭 경로는 같은 대상을, 다른 clone/worktree의 루트는 다른 대상을 가리켜야 한다. 이 조정은 같은 코드 작업 사본에 한정하며, 별도 코드 루트가 같은 외부 문서에 쓰는 경우까지 보호했다고 확대하지 않는다.
 
-잠금 이름 후보는 `Global\<제품 식별자>.<루트 식별값의 해시>`다. `Global`은 같은 Windows 기기의 여러 로그인 세션에 통하는 이름 공간이며 팀이나 원격 기기를 뜻하지 않는다. 이름에 사용자, 설치 단계나 배포 버전을 넣어 같은 대상의 잠금이 갈라지게 하지 않는다. 입력 경로와 식별을 다시 대조하며, 루트가 삭제/교체됐거나 식별 조회가 실패하면 경로 문자열만의 별도 잠금으로 우회하지 않는다. 이 식별값은 현재 대상 대조용이며 영구 프로젝트 ID나 사용자 허가를 대신하지 않는다.
+현재 잠금 이름은 `Global\OnepLoom.Workspace.<루트 식별값의 SHA-256>`다. 볼륨 식별값 8바이트와 파일 식별값 16바이트를 연결해 계산한다. `Global`은 같은 Windows 기기의 여러 로그인 세션에 통하는 이름 공간이며 팀이나 원격 기기를 뜻하지 않는다. 이름에 사용자, 설치 단계나 배포 버전을 넣어 같은 대상의 잠금이 갈라지게 하지 않는다. 입력 경로와 식별을 다시 대조하며, 루트가 삭제/교체됐거나 식별 조회가 실패하면 경로 문자열만의 별도 잠금으로 우회하지 않는다. 이 식별값은 현재 대상 대조용이며 영구 프로젝트 ID나 사용자 허가를 대신하지 않는다.
 
 | 순서 | 공통 실행 코드의 처리 |
 | --- | --- |
 | 1. 진입 확인 | 설정의 허용 루트와 실제 대상을 대조하고 해당 뮤텍스를 생성/열기. 자식에게 핸들을 상속하지 않음. 접근 거부, 다른 종류의 객체와 이름 충돌, 미지원 식별은 구별해 반환 |
-| 2. 반영 구간 획득 | 초기 소유 없이 연 뒤 `WaitForSingleObject`로 획득 여부 확인. 먼저 0 대기로 바쁜 상태를 반환하는 후보이며 기존 실행에 제한 시간을 걸거나 종료시키지 않음. 다른 이름으로 재시도해 보호를 우회하지 않음 |
+| 2. 반영 구간 획득 | 초기 소유 없이 연 뒤 `WaitForSingleObject`로 획득 여부 확인. 현재 구현은 0 대기로 바쁜 상태를 반환하며 기존 실행에 제한 시간을 걸거나 종료시키지 않음. 다른 이름으로 재시도해 보호를 우회하지 않음 |
 | 3. 현재 상태 대조 | 잠금 안에서 현재 진행 원본, 해당 `task_id`와 `attempt_id`, 미완료 반영, 관측한 프로세스와 입력을 다시 확인. 같은 시도가 살아 있거나 종료를 모르면 새 시도를 중복 시작하지 않음 |
 | 4. 준비/반영/기록 | 해당 경계의 준비 기록을 짧게 commit한 뒤 허용된 효과를 수행하고 실제 결과를 기록. 파일 보호 조건까지 충족한 단위만 반영. DB 트랜잭션을 유지한 채 AI, 사용자 응답이나 외부 명령 종료를 기다리지 않음 |
 | 5. 반환 | 결과를 기록하거나 미완료로 보존한 뒤 획득한 스레드가 `ReleaseMutex`, 핸들 닫기 수행. 반환/저장 오류는 성공으로 숨기지 않음. 예외 경로에서도 정리하며 소유하지 못한 실행은 반환을 시도하지 않음 |
@@ -397,7 +397,7 @@ SQLite는 기존대로 짧은 DB 저장을 담당한다. DB의 쓰기 잠금만�
 
 제품의 반영 경로와 새 호출은 미완료 설치 기록을 확인해 부분 설치를 사용하지 않아야 한다. 다만 이 뮤텍스가 일반 `codex`의 지침 읽기나 외부 편집기를 자동으로 중단시키지는 않는다. 사용 중인 hook/script와 호스트 재로드는 [갱신의 실행 경계 — 「실행 중인 구성의 갱신」](../runtime/update.md)에 연결했다. 이 후보만으로 설치 중 모든 외부 접근이 차단됐다고 설명하지 않는다.
 
-공식 근거: [CreateMutexW](https://learn.microsoft.com/en-us/windows/win32/api/synchapi/nf-synchapi-createmutexw)의 수명/소유/접근권, [Windows 이름 공간](https://learn.microsoft.com/en-us/windows/win32/termserv/kernel-object-namespaces), [WaitForSingleObject](https://learn.microsoft.com/en-us/windows/win32/api/synchapi/nf-synchapi-waitforsingleobject)의 반환 상태, [디렉토리 열기](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew), [파일 식별](https://learn.microsoft.com/en-us/windows/win32/api/winbase/ns-winbase-file_id_info)과 [조회 API](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-getfileinformationbyhandleex). 11/16 공식 자료를 대조했으며 실제 지원 파일시스템, 접근권과 강제 종료 시험은 아직이다.
+공식 근거: [CreateMutexExW](https://learn.microsoft.com/en-us/windows/win32/api/synchapi/nf-synchapi-createmutexexw)의 수명/소유/접근권, [Windows 이름 공간](https://learn.microsoft.com/en-us/windows/win32/termserv/kernel-object-namespaces), [WaitForSingleObject](https://learn.microsoft.com/en-us/windows/win32/api/synchapi/nf-synchapi-waitforsingleobject)의 반환 상태, [디렉토리 열기](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew), [파일 식별](https://learn.microsoft.com/en-us/windows/win32/api/winbase/ns-winbase-file_id_info)과 [조회 API](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-getfileinformationbyhandleex). 12/02 공식 계약을 재대조하고 실제 Windows의 경합, 합성 객체 접근 거부와 강제 종료를 확인했다. 다른 파일시스템/로그인 세션/계정과 전체 설치/인계는 미검증이다. 별도 제품 의존성을 설치하지 않고 기존 Python ctypes 연결을 사용하며 기본 객체 접근권과 비상속 조건을 유지한다.
 
 #### 외부 편집과 반영
 
