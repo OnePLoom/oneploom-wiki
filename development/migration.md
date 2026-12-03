@@ -65,7 +65,7 @@
 | `.codex/skills/followup-handoff/SKILL.md`, `docs/followup/README.md`, `docs/followup/000-active-task-template.md` | 의미 있는 현재 상태를 active에 남기고 재개 시 읽음 | **유지, 수정.** 의미 상태는 Markdown으로 유지. 제품의 로컬 상태 경로, 저장 시점과 조건부 재개에 연결. 현행 실행 상태 본문은 배포하지 않음 |
 | `.codex/hooks/followup_compact_guard.py` | `docs/followup/active`와 marker의 최신성 확인, compact snapshot, 재개 안내. active 내용은 자동 작성하지 않음 | **분리, 보강.** 공통 상태 조회와 Codex 이벤트의 해석을 구분. 등록한 코드/WIKI와 작업에 대응하고 hook이 누락돼도 필요한 저장과 재개 판단이 가능한 경계 마련 |
 | `.codex/hooks.json` | Bash 명령 치환과 `/usr/bin/python3`로 lifecycle hook 호출 | **수정.** 채택한 Windows 환경에서 실제 호출, 인용, 신뢰/권한을 검증할 연결로 변경. 기존 hook을 덮거나 단순 경로 치환만으로 호환 완료 처리하지 않음 |
-| `.gitignore`의 followup/state 제외, 실제 active/scope/marker와 결과 파일 | 현재 프로젝트의 로컬 기록을 Git에서 제외 | **분리, 제외.** 새 제품은 `/.harness/` 관리 규칙과 실제 추적 여부를 검증. 상태, 호스트 연결과 WIKI/공유 설정을 분리. 기존 사용자 기록은 자동 삭제나 untrack하지 않음 |
+| `.gitignore`의 followup/state 제외, 실제 active/scope/marker와 결과 파일 | 현재 프로젝트의 로컬 기록을 Git에서 제외 | **분리, 제외.** 새 제품은 `/.oneploom/` 관리 규칙과 실제 추적 여부를 검증. 상태, 호스트 연결과 WIKI/공유 설정을 분리. 기존 사용자 기록은 자동 삭제나 untrack하지 않음 |
 | `.codex/config/subagent-task-contract.md`, `.codex/skills/subagent-orchestration/SKILL.md` | 선택 호출, 제한된 packet, 결과 통합. 기존 역할에는 Worker 직접 편집 절차가 있음 | **유지, 수정.** 기본 메인 순차, 별도 후보와 단일 반영의 채택 경계에 맞춤. 역할 이름, 구체 호출, 별도 설치 여부는 미정. 로컬 모델 연결까지 구현된 것으로 취급하지 않음 |
 | `.codex/skills/commit-stage/SKILL.md`, `.codex/skills/commit-msg/SKILL.md`, `.codex/skills/commit-ready/SKILL.md` | 명시 요청의 stage와 저장소 스타일에 맞는 메시지 작성 | **첫 배포 제외, 후속 검토.** 적용 프로젝트의 index와 변경 보존 필요. 모듈 개발에서 현재 skill을 참고하는 것과 제품에 커밋 보조를 제공하는 것은 별개 |
 
