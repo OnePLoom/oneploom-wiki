@@ -191,7 +191,9 @@ config는 JSON을 읽고 운영 선택을 해석하며 Git 발견, WIKI 확인�
 
 후속 제외 검사는 `projects/exclusion.py`가 Git의 index/ignore 결과와 Windows 보호 수명을 조합한다. 발견과 제외 조회가 공유하는 저장소 환경 준비는 같은 기능 영역의 `projects/git.py`로 옮겼다. `_git_environment`와 `_check_exclusion`은 내부 함수이며 다른 기능의 공개 진입점으로 늘리지 않는다. `projects.planning`만 새 DB 준비의 실제 선행 조건으로 연결하고 `state`는 프로젝트 업무를 import하지 않는다. [관측과 검증](../../evidence/experiments/recovery/2026-12-02_06-10-45-state-prerequisites.md)에서 새 입력과 기존 발견 검사 보존을 확인한다.
 
-실행 소유는 `platforms/windows/ownership.py`가 실제 폴더 식별, 커널 객체 획득/반환과 오류를 맡는다. DB/계획을 import하지 않으며, `projects.planning`이 최초 준비에서 입력 재대조/생성/재조회를 조합한다. 비정상 종료 관측을 계획 취소나 생성 허가로 해석하는 책임을 OS 모듈에 넣지 않는다. [실제 검증](../../evidence/experiments/recovery/2026-12-02_11-33-47-state-ownership.md)에서 내부/외부 DB 위치가 같은 루트로 조정되는지 확인한다.
+실행 소유는 `platforms/windows/ownership.py`가 실제 폴더 식별에 따른 커널 객체 획득/반환과 오류를 맡는다. DB/계획을 import하지 않으며, `projects.planning`이 최초 준비에서 입력 재대조/생성/재조회를 조합한다. 비정상 종료 관측을 계획 취소나 생성 허가로 해석하는 책임을 OS 모듈에 넣지 않는다. [실제 검증](../../evidence/experiments/recovery/2026-12-02_11-33-47-state-ownership.md)에서 내부/외부 DB 위치가 같은 루트로 조정되는지 확인한다.
+
+기록 당시 폴더 대조를 연결하면서 `FILE_ID_INFO` 자료형과 조회를 `platforms/windows/files.py`의 `file_identity`로 모았다. `ownership`은 기존 잠금 이름에 이를 사용하고, `directory_identity`는 생성 시각까지 읽어 저장용 관측을 반환한다. 최초 연결 준비와 `projects/store.py`가 같은 관측을 저장/대조한다. Windows 모듈은 DB의 필드나 재사용 승인 규칙을 알지 않는다. [관측 검증](../../evidence/experiments/recovery/2026-12-02_19-08-14-project-binding.md)은 같은 파일 조회를 재사용하면서 잠금과 기록의 서로 다른 수명을 유지했는지 확인한다.
 
 ## src 배치와 배포의 구분
 
