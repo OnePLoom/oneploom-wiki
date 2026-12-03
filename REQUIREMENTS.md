@@ -21,6 +21,7 @@ OnepLoom의 핵심은 조건부 하네스다. 작업의 성격과 위험에 따�
 | 업데이트 | 공식 배포 변경과 사용자 수정의 충돌을 검사한다. 실패 시 재시도 또는 이번 업데이트 전체를 이전 구성으로 복원/검증하는 선택을 지원한다. |
 | 원격 연계 | 첫 범위는 GitHub 코드 저장소 하나와 WIKI 저장소 하나의 PR 생성/재사용/연결/상태 검사다. 승인/병합은 사람이 맡는다. |
 | 안내 | 배포 README의 필수 준비물과 실제 명령만으로 설치, 기기별 연결, 사용과 실패 대응을 따라갈 수 있어야 한다. |
+| 진행 표시 | 최초 설치와 이식 중 현재 단계와 실제 처리량을 실시간으로 보여준다. 전체량을 아는 작업은 진행 막대를 사용하고, 알 수 없는 작업은 실행 중 상태를 표시한다. 확인 대기, 실패와 최종 완료를 구분하며 비대화형 출력도 보존한다. |
 
 ## 지원과 배포
 
@@ -53,6 +54,7 @@ Git Release + Python 관리 도구로 제공하고, 사용자별 시작 명령�
 | 조건부 실행과 검증 | [검증 계약](design/workflow/verification.md) | [검증 ADR](decisions/README.md), [수용 입력](verification/acceptance.md) |
 | 연결/선택/명령 | [실행](design/runtime/entry.md), [프로젝트 목록](design/runtime/project-selection.md), [인계](design/runtime/project-entry.md) | [설치 도구 토의](discussions/runtime/distribution.md) |
 | 설치/갱신/기기 관리 | [설치](design/runtime/install.md), [갱신](design/runtime/update.md), [관리](design/runtime/management.md) | [역사적 대안](discussions/history/install.md) |
+| 설치 진행 표시 | [설치 — 「설치와 이식의 진행 표시」](design/runtime/install.md) | [수용 입력 — 「설치 진행 표시의 검증 입력」](verification/acceptance.md) |
 | 복원/문서/위치표 | [WIKI](design/knowledge/wiki.md), [문서](design/knowledge/documents.md), [위치표](design/knowledge/map.md) | [품질과 실행 토의](discussions/knowledge/reconstruction.md) |
 | 상태/재개/정리 | [복구](design/workflow/recovery.md), [기록](design/workflow/records.md), [저장](design/workflow/storage.md), [유지 관리](design/workflow/maintenance.md) | [SQL 초안](design/workflow/schema.sql), [수용 입력](verification/acceptance.md) |
 | 코드/WIKI 연계 | [동기화](design/sync.md) | [작업 연계 결정](decisions/integration/0017-work-sync.md) |
