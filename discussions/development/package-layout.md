@@ -198,6 +198,8 @@ config는 JSON을 읽고 운영 선택을 해석하며 Git 발견, WIKI 확인�
 
 실행 소유는 `platforms/windows/ownership.py`가 실제 폴더 식별에 따른 커널 객체 획득/반환과 오류를 맡는다. DB/계획을 import하지 않으며, `projects.planning`이 최초 준비에서 입력 재대조/생성/재조회를 조합한다. 비정상 종료 관측을 계획 취소나 생성 허가로 해석하는 책임을 OS 모듈에 넣지 않는다. [실제 검증](../../evidence/experiments/recovery/2026-12-02_11-33-47-state-ownership.md)에서 내부/외부 DB 위치가 같은 루트로 조정되는지 확인한다.
 
+DB 사본의 실제 책임은 `state/backup.py`에 둔다. Windows 파일 확보와 DB 연결을 조합하며 프로젝트/계획의 실행 허가는 다루지 않는다. Backup API가 대상 트랜잭션을 직접 소유하므로 `database._connect`에서 연결 설정/종료를 공유하고, 기존 `_open_transaction`은 일반 DB 작업의 BEGIN/COMMIT/ROLLBACK을 유지한다. 상위 업무 import 없이 기존 연결 정책을 재사용하는지 [사본 검사](../../evidence/experiments/recovery/2026-12-03_22-21-31-database-backup.md)에서 확인했다.
+
 기록 당시 폴더 대조를 연결하면서 `FILE_ID_INFO` 자료형과 조회를 `platforms/windows/files.py`의 `file_identity`로 모았다. `ownership`은 기존 잠금 이름에 이를 사용하고, `directory_identity`는 생성 시각까지 읽어 저장용 관측을 반환한다. 최초 연결 준비와 `projects/store.py`가 같은 관측을 저장/대조한다. Windows 모듈은 DB의 필드나 재사용 승인 규칙을 알지 않는다. [관측 검증](../../evidence/experiments/recovery/2026-12-02_19-08-14-project-binding.md)은 같은 파일 조회를 재사용하면서 잠금과 기록의 서로 다른 수명을 유지했는지 확인한다.
 
 ## src 배치와 배포의 구분

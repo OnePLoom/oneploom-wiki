@@ -76,6 +76,26 @@ Windows Python 3.13.9에 포함된 SQLite 3.50.4에서 합성 DB의 `revision=-1
 
 이는 모든 이력의 모든 CHECK를 재검사하는 전체 DB 인증기가 아니다. 인계/활성화에서는 옮길 전체 기록과 참조의 검증을 별도로 충족해야 한다. 공식 소스의 저작권 포기 고지를 확인했고 제품에 외부 구현을 복제하지 않았다. [실행 결과와 실패 기록](../../evidence/experiments/recovery/2026-12-03_21-00-03-setup-inspection.md)에 재현 조건과 검사 범위를 둔다.
 
+## 전체 DB 사본과 활성화의 구분
+
+최초 기록을 프로젝트 상태 위치로 인계할 때는 기존 B의 같은 DB 사본을 만든다. 첫 계획을 보여주는 읽기 전용 조회에 이 작업을 추가하지 않는다. 생성할 위치의 허가와 실행 소유를 확인한 호출에서만 새 후보를 만들고, 같은 DB ID와 구조, 계획/결정/시도 이력을 대조한다. 이전의 읽기 전용 CHECK 한계는 원본의 보호를 풀지 않고 새 후보를 다시 열어 검사하는 방식으로 다룬다.
+
+| 대안 | 장점과 비용 | 판단 |
+| --- | --- | --- |
+| DB 파일의 일반 바이트 복사 | 단순하지만 SQLite의 연결/저널 상태와 일관성을 별도로 책임져야 함 | 이 기능의 수단으로 사용하지 않음 |
+| 테이블의 행을 새 DB에 재등록 | 선택적으로 옮기기 쉬우나 참조/트리거 순서, 이력 누락과 새 ID 부여 위험이 있음 | 같은 기록을 이어 쓰는 인계 목적과 맞지 않음 |
+| SQLite Backup API로 같은 형식 사본 생성 | DB 전체의 일관된 사본을 만들 수 있음. 기존 대상을 덮을 수 있으므로 신규 대상 확보와 검증이 필요 | 기존 채택 수단을 제품 내부 함수로 구현 |
+
+[SQLite Backup API](https://www.sqlite.org/backup.html)는 대상 내용을 교체한다. 따라서 제품에서는 보호한 없는 경로만 허용한다. [API 수명 계약](https://www.sqlite.org/c3ref/backup_finish.html)에 따라 대상에서 먼저 트랜잭션을 열지 않으며, 복사 중 대상 연결에 다른 작업을 하지 않는다. 기존 연결의 설정/종료를 공유하고 일반 DB 작업의 트랜잭션 제어와 나눈 이유다.
+
+[Python backup](https://docs.python.org/3.13/library/sqlite3.html#sqlite3.Connection.backup)의 progress 콜백은 상태와 남은 페이지/전체 페이지를 전달한다. [CPython 3.13.9 구현](https://github.com/python/cpython/blob/v3.13.9/Modules/_sqlite/connection.c#L1896-L1981)은 BUSY/LOCKED에서 반복한다. 연결의 `timeout=0`만으로 이 반복을 제어했다고 가정하지 않고, 콜백이 경합을 받으면 즉시 제품 오류로 종료한다. 실제 Windows에서 다른 연결의 읽기 잠금으로 BUSY 1회 후 반환되는지 검사했다.
+
+복사 후 새 연결에서 CHECK/외래키를 검사하고 원본과 스키마 및 전체 행을 대조한다. 수치가 같아도 정수/실수의 자료형이 다르면 거부하며 NUL을 포함한 문자열과 BLOB도 그대로 비교한다. 전체 이력을 Python 목록으로 모으지 않고 행 단위로 순회한다. 다만 전체 DB를 다시 읽는 I/O 비용은 있으며, 이번 합성 검사 시간을 대규모 DB의 성능 보장으로 사용하지 않는다.
+
+복사가 끝났어도 연결 종료/검증 실패가 발생할 수 있다. 남은 파일을 지우거나 덮어 재시도하지 않고 보존하며, 재조회와 명시적 정리는 기존 인계/보존 계약을 따른다. 이 내부 함수는 DB 기록만 복사한다. 파일 참조가 가리키는 원문, 파일 보안 정보와 실제 수신/원본 확인/활성화를 완료한 것은 아니다. [저장 계약](../../design/workflow/storage.md)의 「새 DB 사본의 생성과 대조」에 호출 경계를 둔다.
+
+표준 라이브러리의 공개 API만 사용하고 외부 소스는 복제하지 않았다. 참조한 CPython 파일의 pysqlite 허가문과 SQLite의 저작권 포기 고지를 확인했다. 상세 실행/한계는 [DB 사본 검증](../../evidence/experiments/recovery/2026-12-03_22-21-31-database-backup.md)에 보존한다.
+
 ## 공식 근거와 한계
 
 - [Microsoft Known Folders](https://learn.microsoft.com/en-us/windows/win32/shell/knownfolderid)와 [SHGetKnownFolderPath](https://learn.microsoft.com/en-us/windows/win32/api/shlobj_core/nf-shlobj_core-shgetknownfolderpath): 현재 사용자의 실제 폴더 조회. 특정 계정/C 드라이브를 기본 경로로 고정하지 않음.
