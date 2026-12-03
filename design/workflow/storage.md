@@ -18,6 +18,14 @@
 
 파일과 책임을 나눠도 DB는 하나이며 구조, metadata와 첫 작업/계획은 같은 트랜잭션에서 저장한다. 파일 보호의 공유 범위, 기존 DB의 조회/쓰기와 실패/중단 계약도 유지한다. [DB 책임 분리 검증](../../evidence/experiments/recovery/2026-12-01_08-16-18-state-boundary.md)에서 기존 301개를 포함한 Windows 전체 304개와 SQL 정의 보존을 확인했다. 실제 CLI 연결 저장이나 이전/복구 전체의 완료는 아니다.
 
+### DB 형식의 첫 배포 기준
+
+`state.database.SCHEMA_VERSION`은 `metadata.schema_version`에 저장하는 OnepLoom의 DB 형식 식별자다. 제품 릴리스 `v1.0.0`과 같은 번호 체계가 아니며, SQLite가 자체 관리하는 `PRAGMA schema_version`과도 다르다. 후자는 SQLite 내부 구조 변경을 판별하므로 제품 번호를 맞추려고 수정하지 않는다. [SQLite 공식 설명](https://www.sqlite.org/pragma.html#pragma_schema_version).
+
+첫 배포의 DB 형식은 **1로 시작하는 방향**으로 정리한다. 아직 배포하지 않은 개발 중 번호 1/2/3을 지원 버전 목록이나 전환 사슬로 만들지 않는다. 이후 실제 배포 간 저장 계약이 달라질 때 형식 번호와 필요한 이전/복원 검증을 함께 정하고, 형식이 같은 제품 업데이트마다 DB 번호를 올리지 않는다. [첫 배포의 호환 경계](../module.md#첫-배포와-호환성-기준)를 따른다.
+
+현재 코드 값은 아직 3이다. 로컬 경로와 발견 설정 정리 다음의 별도 검토 단위에서 1로 바꾼다. 그때 생성기의 metadata 저장, 조회와 사본 검사, 미지원 형식 테스트 및 안내를 함께 변경한다. 예전 시험의 번호 1과 새 기준 번호 1이 같아도 같은 구조의 증명으로 삼지 않으며, 형식 식별과 실제 필요한 구조/대상 검사 및 오류 시 원본 보존을 대조한다. 기존 시험 DB를 덮거나 metadata 숫자만 수정해 재사용하지 않는다. 과거 예비 SQL과 실측 기록의 숫자는 보존한다.
+
 ## 저장할 내용의 구분
 
 [연결 저장의 재검토](../../discussions/runtime/connection-storage.md)의 보완안 E를 채택했다. 발견용 JSON을 유지하고 기존 DB에 현재 WIKI/실행 선택과 변경 기록을 함께 둔다. ADR 0021의 기계 기록 범위를 운영 연결까지 보완하며, 아래 현재 연결 절이 저장 관계와 이전 경계를 소유한다. 일반 AI 요청마다 DB 저장을 추가하지 않는다. 조회 구현과 변경 저장/최초 생성/이전 완료는 구별한다.
@@ -47,9 +55,9 @@ SQLite의 JSON 확장, ORM이나 별도 서버를 첫 필수 의존성으로 추
 | wiki_path, codex_path | 선택한 외부 WIKI와 실행 진입 경로. SQL NULL은 선택 부재이며 빈 문자열/잘못된 경로와 구별 |
 | launch_args, launch_context | 실행 옵션 문자열 배열의 JSON과 재사용 조건 비교 값. 두 열 모두 값이 있거나 둘 다 NULL |
 
-`read_settings`는 호출자가 확인한 DB에서 행 수, 대상과 형식을 대조하고 변경 번호/운영 값을 함께 반환한다. 기존 식별자를 아는 호출은 `state.database.transaction`, 시작 시 첫 조회는 아래 `inspect_database`를 사용한다. 연결 행 부재를 기본값으로 바꾸지 않는다. `parse_settings`와 `resolve_connection`은 저장 위치에 의존하지 않고 허용 필드/형식과 실제 WIKI/위치표를 확인한다. DB 조회 결과는 Codex 실행 허가, 실제 WIKI 접근 성공 또는 변경 승인 증명이 아니다. CLI는 DB 운영 값을 전달하며 기존 JSON의 잔존/충돌을 별도로 구분한다.
+`read_settings`는 호출자가 확인한 DB에서 행 수, 대상과 형식을 대조하고 변경 번호/운영 값을 함께 반환한다. 기존 식별자를 아는 호출은 `state.database.transaction`, 시작 시 첫 조회는 아래 `inspect_database`를 사용한다. 연결 행 부재를 기본값으로 바꾸지 않는다. `parse_settings`와 `resolve_connection`은 저장 위치에 의존하지 않고 허용 필드/형식과 실제 WIKI/위치표를 확인한다. DB 조회 결과는 Codex 실행 허가, 실제 WIKI 접근 성공 또는 변경 승인 증명이 아니다. CLI는 발견 JSON의 허용 필드를 먼저 확인하고 DB 운영 값만 전달한다.
 
-변경 저장은 공통 작업/계획/확인 기록에 연결한다. 연결 전용 승인 DB나 이력 엔진을 따로 만들지 않는다. 대상, 현재 revision, 유효한 계획 확인과 취소/대체 여부를 같은 쓰기 트랜잭션에서 검사한 뒤 현용 값과 적용 기록을 함께 저장해야 한다. 이 쓰기 관계는 아래 내부 적용 코드로 연결했다. 명시적으로 허용한 새 DB의 연결 기준과 계획 준비도 아래에 연결하며, 최초 준비의 호출 조건과 이전 자료 판별은 후속이다. 실제 WIKI 접근, 발견 정보의 파일 변경과 Codex 실행은 DB 커밋으로 대신하지 않는다.
+변경 저장은 공통 작업/계획/확인 기록에 연결한다. 연결 전용 승인 DB나 이력 엔진을 따로 만들지 않는다. 대상, 현재 revision, 유효한 계획 확인과 취소/대체 여부를 같은 쓰기 트랜잭션에서 검사한 뒤 현용 값과 적용 기록을 함께 저장해야 한다. 이 쓰기 관계는 아래 내부 적용 코드로 연결했다. 명시적으로 허용한 새 DB의 연결 기준과 계획 준비도 아래에 연결하며, 최초 준비의 호출 조건과 중단 자료 판별은 후속이다. 실제 WIKI 접근, 발견 정보의 파일 변경과 Codex 실행은 DB 커밋으로 대신하지 않는다.
 
 ### 기록 당시 작업 폴더의 대조
 
@@ -65,7 +73,7 @@ SQLite의 JSON 확장, ORM이나 별도 서버를 첫 필수 의존성으로 추
 
 `projects.planning.prepare_connection`은 확인한 프로젝트 루트와 외부 WIKI 입력, 같은 요청의 작업/변경/검증 ID를 받는다. 기존 DB의 현용 연결을 읽고 새 WIKI/위치표의 위치와 읽기를 확인한 뒤, 이전 revision/운영 값과 새 값 및 위치표 식별/본문 해시를 기존 계획에 담는다. 상대 입력의 기준은 프로젝트 루트이며 Codex 실행 선택은 그대로 보존한다.
 
-저장은 `prepare_plan`, 확인 범위 반환은 `read_review`를 재사용한다. 현재값과 같으면 새 계획을 만들지 않으며 기존 요청의 재전달은 원본/취소 이력을 보존한다. 기존 JSON의 운영 선택, 행 부재, 내부 WIKI 전환과 다른 작업 사본은 별도 처리 없이 통과시키지 않는다. 호출자의 트랜잭션 정상 종료 뒤에만 사용자 확인으로 넘어간다.
+저장은 `prepare_plan`, 확인 범위 반환은 `read_review`를 재사용한다. 현재값과 같으면 새 계획을 만들지 않으며 기존 요청의 재전달은 원본/취소 이력을 보존한다. 발견 JSON에 허용하지 않은 필드, 행 부재, 내부 WIKI 전환과 다른 작업 사본은 통과시키지 않는다. 호출자의 트랜잭션 정상 종료 뒤에만 사용자 확인으로 넘어간다.
 
 현재 범위는 계획 준비다. 상태 위치/소유/쓰기 허용과 미완료 요청 분류, 위치표 의미와 실행 코드/권한 조건, 실제 적용은 상위 흐름에서 연결해야 한다. [Windows 검증](../../evidence/experiments/recovery/2026-12-01_11-14-07-connection-plan.md)이 관측과 미완료를 구분한다.
 
@@ -86,13 +94,13 @@ SQLite의 JSON 확장, ORM이나 별도 서버를 첫 필수 의존성으로 추
 
 별도의 연결 DB나 파일 사본은 추가하지 않는다. 외부 WIKI는 DB 트랜잭션의 원자적 범위가 아니므로 이후 이동/편집을 영구 차단한다고 보장하지 않는다. 실행 소유, 위치표 의미와 권한 검사는 상위 흐름에서 연결하며, Codex 실행 전에 실제 접근을 다시 확인해야 한다. 현재 코드는 내부 저장 경로이며 CLI 또는 자동 복구 전체가 아니다.
 
-연결 반영 관측은 내부 DB 형식 2에서 도입했고, 현재는 실제 작업 폴더 관측을 포함한 형식 3이다. 기존 형식 1/2를 조회 중 새 SQL로 덮거나 번호만 바꾸지 않으며 지원 차이를 보고한다. 이전 개발/시험 DB와 옛 승인 자료는 보존한다. 형식 전환, 새 clone/유실/이동과 최초 준비는 아래 PR 전 조건을 계속 따른다. 공식 모듈의 릴리스 번호와 이 내부 형식 번호는 별개다.
+현재 개발 코드의 DB 형식 값은 3이다. 번호 1/2/3은 미배포 개발 과정의 관측이며 지원 릴리스 목록이 아니다. [DB 형식의 첫 배포 기준](storage.md#db-형식의-첫-배포-기준)에 따라 다음 검토 단위에서 1로 정리한다. 현재 조회는 다른 형식을 자동 변환하지 않고 원본을 보존한다. 새 clone/유실/이동과 최초 준비, 이후 실제 배포 간 변환은 각각의 검증 범위를 유지한다.
 
 [Windows 적용 검증](../../evidence/experiments/recovery/2026-12-01_12-12-08-connection-apply.md)이 관측과 한계를 소유한다. SQLite의 [원자적 커밋](https://www.sqlite.org/atomiccommit.html)과 [트랜잭션](https://www.sqlite.org/lang_transaction.html)은 동일 DB의 저장 경계 근거이며 전체 사용자 흐름의 성공 증명은 아니다.
 
 ### 새 DB에서 첫 연결 준비
 
-`projects.planning.prepare_initial_connection`은 허용된 새 상태 경로, 실제 프로젝트와 WIKI 입력 및 DB/작업/계획 식별자를 받는다. 파일 생성 전에 경로/설치본/위치표와 기존 JSON의 운영 선택 유무를 확인한다. 지원하는 대상은 외부 WIKI이며 내부 전환과 기존 JSON의 이전을 이 경로로 대신하지 않는다.
+`projects.planning.prepare_initial_connection`은 허용된 새 상태 경로, 실제 프로젝트와 WIKI 입력 및 DB/작업/계획 식별자를 받는다. 파일 생성 전에 경로/설치본/위치표와 발견 JSON의 허용 필드를 확인한다. 지원하는 대상은 외부 WIKI이며 내부 WIKI 전환을 이 경로로 대신하지 않는다.
 
 기존 `initialize_database`에 제품 내부의 준비 함수 `prepare`를 전달한다. 같은 DB 트랜잭션에서 구조와 첫 작업, revision0의 연결 기준, 변경 단위/검사 의무와 현재 계획을 저장한다. 선택한 WIKI는 계획에만 있고 현재 운영 선택은 비어 있다. 첫 준비가 승인이나 실제 연결 적용을 의미하지 않는다.
 
@@ -102,15 +110,15 @@ SQLite의 JSON 확장, ORM이나 별도 서버를 첫 필수 의존성으로 추
 
 ### 프로젝트 상태 생성 전 Git 제외 확인
 
-`projects.exclusion.protected_state_exclusion`은 확인한 Git 루트와 기존 `.harness` 폴더를 대상으로 조회한다. 루트 `.gitignore`를 Windows 읽기 공유로 보호하고 다음을 대조한다.
+`projects.exclusion.protected_state_exclusion`은 확인한 Git 루트와 기존 `.oneploom` 폴더를 대상으로 조회한다. 먼저 `projects.layout.check_state_layout`으로 로컬 대상의 종류와 공유 파일 충돌을 확인한다. 루트 `.gitignore`를 Windows 읽기 공유로 보호하고 다음을 대조한다.
 
-1. `git ls-files --cached -z -- ":(icase).harness"`에서 index(다음 커밋에 사용할 등록 상태)의 파일이 없어야 한다. 실제 파일이 삭제됐거나 ignore 규칙에 맞아도 index에 남아 있으면 거부한다. `icase`는 Windows의 같은 폴더가 `.HARNESS` 등으로 등록된 경우도 포함한다.
-2. `git check-ignore --no-index --verbose --non-matching -z --stdin`으로 실제 `.harness` 폴더와 상태 DB 경로를 조회한다. 두 결과 모두 루트 `.gitignore`의 양수 규칙이어야 한다. 종료 코드만 보고 제외됐다고 판단하지 않는다.
+1. `git ls-files --cached -z -- ":(icase).oneploom"`에서 index(다음 커밋에 사용할 등록 상태)의 파일이 없어야 한다. 실제 파일이 삭제됐거나 ignore 규칙에 맞아도 index에 남아 있으면 거부한다. `icase`는 Windows의 같은 폴더가 `.ONEPLOOM` 등으로 등록된 경우도 포함한다.
+2. `git check-ignore --no-index --verbose --non-matching -z --stdin`으로 실제 `.oneploom` 폴더와 상태 DB 경로를 조회한다. 두 결과 모두 루트 `.gitignore`의 양수 규칙이어야 한다. 종료 코드만 보고 제외됐다고 판단하지 않는다.
 3. 개인 `info/exclude`나 외부 exclude 파일만 유효한 경우, 부모 제외 취소, 결과 누락/형식 오류와 조회 실패는 생성 허용으로 바꾸지 않는다. 사용자 파일과 index는 수정하지 않는다.
 
-첫 조회는 `--no-index` 때문에 이미 추적된 파일도 패턴에 맞을 수 있으므로 1번 검사를 생략할 수 없다. 기존 폴더를 `.harness`처럼 끝 슬래시 없이 조회해 자식만 제외한 규칙을 전체 폴더 제외로 오인하지 않는다. 실제로 부모가 제외됐다면 자식의 재포함 규칙은 효력이 없으며 Git의 해석을 따른다. 설치기가 쓰는 정확한 문자열과 동일해야만 통과하는 자체 패턴 해석기는 만들지 않는다.
+첫 조회는 `--no-index` 때문에 이미 추적된 파일도 패턴에 맞을 수 있으므로 1번 검사를 생략할 수 없다. 기존 폴더를 `.oneploom`처럼 끝 슬래시 없이 조회해 자식만 제외한 규칙을 전체 폴더 제외로 오인하지 않는다. 실제로 부모가 제외됐다면 자식의 재포함 규칙은 효력이 없으며 Git의 해석을 따른다. 설치기가 쓰는 정확한 문자열과 동일해야만 통과하는 자체 패턴 해석기는 만들지 않는다.
 
-`prepare_initial_connection`은 프로젝트 내부 경로라면 `.harness` 안인지 확인한 뒤 위 보호를 초기화와 결과 재조회가 끝날 때까지 유지한다. 실제 사용 DB의 고정 위치는 기존 `.harness/state/state.db`다. 내부 준비 함수는 같은 제외 영역의 신규 후보 경로도 받을 수 있지만, 후보를 현용 DB로 자동 선택하지 않는다. 프로젝트 밖의 최초 보존 공간은 기존 소유/생성 허용 조건으로 준비하며 프로젝트의 제외 규칙이 아직 없다는 이유로 첫 기록까지 막지 않는다.
+`prepare_initial_connection`은 프로젝트 내부 경로라면 `.oneploom` 안인지 확인한 뒤 위 보호를 초기화와 결과 재조회가 끝날 때까지 유지한다. 실제 사용 DB의 고정 위치는 기존 `.oneploom/state/state.db`다. 내부 준비 함수는 같은 제외 영역의 신규 후보 경로도 받을 수 있지만, 후보를 현용 DB로 자동 선택하지 않는다. 프로젝트 밖의 최초 보존 공간은 기존 소유/생성 허용 조건으로 준비하며 프로젝트의 제외 규칙이 아직 없다는 이유로 첫 기록까지 막지 않는다.
 
 이 검사는 폴더/규칙을 만들거나 기존 파일을 untrack하지 않는다. 제외 적용 전의 외부 최초 기록, 허용된 규칙 편집과 인계는 [설치의 최초 기록](../runtime/install.md)과 별도로 남는다. 실행 소유, 다른 Git 프로세스의 index 변경과 의도적인 강제 추가를 막는 기능도 아니다. 같은 조회 코드는 `projects.git._git_environment`를 통해 다른 저장소의 `GIT_DIR`, `GIT_WORK_TREE`, `GIT_INDEX_FILE` 같은 지역 환경을 제거하며 외부 pathspec 환경 선택도 제거하며 사용자 설정 파일을 바꾸지 않는다.
 
@@ -118,15 +126,15 @@ SQLite의 JSON 확장, ORM이나 별도 서버를 첫 필수 의존성으로 추
 
 ### 시작 전 운영 연결 조회
 
-시작/재개 명령은 `projects.loading.load_connection`에서 실제 프로젝트와 설치본을 확인하고 고정된 `.harness/state/state.db`를 조회한다. 발견용 JSON은 유지하며 `wiki_path`, `codex_path`, `launch` 같은 운영 값은 DB의 현용 연결에서 받는다. `projects.store.read_settings`가 같은 조회 트랜잭션 안에서 프로젝트 ID와 작업 사본 루트를 대조한 뒤 기존 WIKI/위치표 검사로 전달한다.
+시작/재개 명령은 `projects.loading.load_connection`에서 실제 프로젝트와 설치본을 확인하고 고정된 `.oneploom/state/state.db`를 조회한다. 발견용 JSON은 유지하며 `wiki_path`, `codex_path`, `launch` 같은 운영 값은 DB의 현용 연결에서 받는다. `projects.store.read_settings`가 같은 조회 트랜잭션 안에서 프로젝트 ID와 작업 사본 루트를 대조한 뒤 기존 WIKI/위치표 검사로 전달한다.
+
+12/03 이름 변경 이후의 발견/조회/준비/제외는 같은 `projects.layout` 정의와 충돌 검사를 사용한다. 로컬 위치의 공유 파일 충돌은 `state_layout_conflict`, 파일/링크는 `unsupported_state_location`, 접근 실패는 `state_access_failed`로 반환한다. 다른 이름의 폴더를 이전 설치로 탐색하지 않는다. [첫 배포의 로컬 배치 — 「로컬 상태 이름의 변경」](../../decisions/knowledge/0016-storage.md)를 따른다. 일반 DB 트랜잭션/사본 API는 확인받은 경로를 소비하며 자체적으로 프로젝트를 검색하거나 경로를 이동하지 않는다.
 
 | 실제 상태 | 현재 조회의 반환 |
 | --- | --- |
 | 유효한 DB, JSON에 운영 값 없음 | DB의 값으로 WIKI/위치표를 확인. 실제 Codex 실행은 아직 미구현 |
-| JSON에만 운영 값 있음 | `connection_migration_required`. 원문을 유지하며 자동 이전하지 않음 |
-| DB와 JSON의 운영 값이 다름 | `connection_conflict`. 임의 우선순위/병합 없음 |
-| 양쪽 운영 값이 같음 | `connection_migration_required`. 값의 일치를 이전 완료 기록으로 대신하지 않음 |
-| DB와 기존 운영 값 모두 없음 | `connection_setup_required`. 최초 준비/기록 유실을 부재만으로 확정하지 않음 |
+| 발견 JSON에 운영 값 또는 알 수 없는 필드 있음 | `invalid_config`. DB 값의 유무/일치와 관계없이 원문 보존. 자동 변환 없음 |
+| 발견 정보는 유효하지만 DB 없음 | `connection_setup_required`. 최초 준비/기록 유실을 부재만으로 확정하지 않음 |
 | DB 본문 없이 journal/wal/shm이 남음 | `state_recovery_required`. 새 DB 생성이나 잔여 파일 삭제 없음 |
 | 빈/손상 DB, 다른 형식/작업 사본, 접근 실패 | 원인에 맞는 오류. JSON이나 기본값으로 후퇴하지 않음 |
 
@@ -674,7 +682,7 @@ DB의 `schema_version`은 기존 메타데이터 한 곳에서 관리한다. SQL
 
 코드 저장소의 `oneploom/state/sql/schema.sql`이 공통 테이블, 제약, view와 트리거의 현재 원본이다. 최초 생성기는 `connection.sql`, `plan_decisions.sql`과 함께 적용한다. [이전 설계 SQL](schema.sql)은 과거 예비 검사와 비교를 재현하기 위한 고정 입력이며 이후 제품 변경을 양쪽에 중복 반영하지 않는다. 제품도 기존 state.db에 이 생성 SQL을 실행하는 마이그레이션 경로로 사용하지 않는다. 저장 관계를 만들었다는 사실과 설치/갱신/복원의 의미 검증 및 실제 기능 구현은 구분한다.
 
-별도 DB 서버, ORM, 별도 JSON 확장 설치나 추가 AI 호출은 요구하지 않는다. 형식 2부터 도입한 연결 관측 제약은 SQLite에 포함된 JSON 함수를 사용하며 현재 형식 3의 Windows 검증 조합에서도 확인했다. 다른 SQLite 빌드의 지원을 추정하지 않는다. 보통 개발 대화마다 이 모든 테이블을 조회하거나 쓰는 구조도 아니다. 기존 [조건부 기록 시점 — 「기록이 필요한 때와 비용」](records.md)을 그대로 따른다.
+별도 DB 서버, ORM, 별도 JSON 확장 설치나 추가 AI 호출은 요구하지 않는다. 연결 관측 제약은 SQLite에 포함된 JSON 함수를 사용하며 실제 Windows 검증 조합에서도 확인했다. 다른 SQLite 빌드의 지원을 추정하지 않는다. 보통 개발 대화마다 이 모든 테이블을 조회하거나 쓰는 구조도 아니다. 기존 [조건부 기록 시점 — 「기록이 필요한 때와 비용」](records.md)을 그대로 따른다.
 
 ### SQL에 옮긴 필드
 
