@@ -176,7 +176,8 @@ cli → projects.discovery / projects.loading
 projects.loading → discovery / config / store / connection + state.database.inspect_database
 projects.discovery → projects.config + Windows 경로 검사
 projects.connection → projects.config + Windows 경로 검사
-projects.store → projects.config + Windows 경로 형식
+projects.store → projects.config + plans.models + Windows 경로/객체 식별
+projects.recovery → discovery / loading / store / connection + state.database / state.setup + plans.review
 ```
 
 config는 JSON을 읽고 운영 선택을 해석하며 Git 발견, WIKI 확인이나 DB 조회를 호출하지 않는다. store는 확인한 DB 연결에서 현재 값을 읽어 같은 형식 검사에 전달한다. 실제 WIKI 접근이 필요한 호출자가 connection을 조합한다. config에서 discovery를 함수 안에 늦게 import해 순환을 숨기거나 별도 공통 Git 모듈을 추가하는 대신 기존 발견 책임을 한곳에 모았다.
@@ -184,6 +185,10 @@ config는 JSON을 읽고 운영 선택을 해석하며 Git 발견, WIKI 확인�
 `git_root`는 discovery 내부의 `_git_root`, 실행 옵션 일부만 검사하는 함수는 config의 `_execution_settings`, 화면 선택은 CLI 내부의 `_choose_project`로 표시한다. 다른 기능이 사용할 `resolve_project`, `read_catalog`, `find_module`, `read_json`, `parse_settings`, `resolve_connection`, `read_settings`는 현재 이름을 유지한다. 접두어의 의미는 위 내부 함수 기준을 따른다.
 
 기존 프로젝트/연결 테스트는 `tests/projects/`로 함께 옮겼다. JSON/설정, 발견/목록, 실제 WIKI, DB 조회를 나누고 기존 CLI/프로세스 검사는 진입점에서 유지한다. 오류 주입 경로와 SQL 상대 경로, 하위 기반의 금지 의존 검사도 새 위치에 맞췄다. 테스트 발견 목록을 대조해 기존304개가 유지됐고 실제 Windows 전체 검사가 통과했다. 독립 Python 프로세스에서도 config와 store가 발견/실제 WIKI/CLI/DB 수명 모듈을 불러오지 않는지 확인했다.
+
+2026-12-03 최초 기록 재조회에서는 `changes._connection_change`를 `store.parse_connection_change`로 옮겼다. 단일 연결 계획의 해석을 적용과 조회가 함께 사용하므로 모듈 내부 전용 접두어를 제거했다. 함수 본문의 기존 검사는 유지한다. `loading._database_location`도 `find_state_database`로 공개해 부재, 실제 DB와 남은 복구 파일의 구별을 재사용한다. 정상 `load_connection`은 복구 모듈이나 외부 최초 공간을 역으로 불러오지 않는다.
+
+새 `recovery.load_setup_review`는 이 기능과 기존 계획 조회/실제 WIKI 확인을 조합한다. 폴더 발견기에 프로젝트 업무를 넣거나 같은 해석 코드를 복사하지 않는다. 재조회는 생성/승인/반영과 분리하며 반환 뒤 쓰기 단계에서 현재성을 다시 확인한다. [검사와 한계](../../evidence/experiments/recovery/2026-12-03_21-00-03-setup-inspection.md)를 함께 읽는다.
 
 [프로젝트 패키지 검증](../../evidence/experiments/runtime/2026-12-01_09-03-42-project-boundary.md)에 함수 본문의 대응과 실제 검사, 남은 사용자 실행 범위를 보존한다. 이 분리는 CLI가 운영 값을 DB에서 읽도록 전환하거나 전체 연결 명령을 구현한 결과가 아니다.
 
