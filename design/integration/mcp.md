@@ -480,6 +480,8 @@ Windows 식별 필드는 [Python 파일 정보](https://docs.python.org/3.13/lib
 
 [11/19 실행 근거](../../evidence/experiments/wiki-access/2026-11-20_03-42-30-wiki-reader.md)의 source에 후보를 보존했다. contract.py는 입력/결과 형식과 기본값, files.py는 등록된 Windows 경로/핸들과 원문 스트리밍, reader.py는 범위/검색/이어 요청, server.py는 공식 SDK 연결과 취소를 담당한다. 조회용 DB나 실행 상태를 추가하지 않았다. 서버가 켜질 때마다 새 서명 키를 메모리에 만들며 이를 기록하지 않는다.
 
+이 절은 당시 예비 구현의 관측이다. 현재 제품 로컬 이름은 `.oneploom/`으로 변경했으므로 후속 MCP 구현에서는 이 영역도 문서 수집에서 제외하고 다시 검증해야 한다. 과거 서버/입력의 이름은 바꾸지 않았다.
+
 경로 허용 기준은 직접 읽기와 검색이 공유한다. `.agents`, `.codex`, `.git`, `.harness`, `.obsidian`은 도구 설정/로컬 상태로 제외하고 검색 결과의 excluded_dirs에 표시한다. 일반 숨김 Markdown은 읽고 `.gitignore`를 문서 제외 규칙으로 사용하지 않는다. 연결의 내부/외부 WIKI를 모두 확인했으며 옛 시험의 부모 폴더 제약은 없다. Windows 경로 검사 뒤 실제 연 파일의 대상도 확인해 밖으로 연결된 junction의 본문을 반환하지 않는다. 이 검사가 모든 파일시스템 경합과 악의적 로컬 변경을 완전히 격리한다는 보장은 아니다.
 
 | 확인한 범위 | 결과와 해석 |

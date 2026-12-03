@@ -30,7 +30,7 @@ oneploom projects remove --project PATH [--json]
 | resume | 같은 대상 선택 후 기존 재개 절차 사용. 프로젝트 선택과 대화 선택을 구분하고 대상이 다른 세션을 조용히 재개하지 않음 |
 | `projects list` | 등록 경로만 조회. Codex, WIKI, 작업 DB를 열거나 목록을 정리/갱신하지 않음 |
 | `projects add --project PATH` | 확인한 설치/기기 준비 대상 루트를 목록에 등록. 설치나 WIKI 연결을 자동 수행하지 않음 |
-| `projects remove --project PATH` | 그 경로의 목록 항목만 제거. 프로젝트, WIKI, `.harness/`, 기기 프로그램은 삭제하지 않음 |
+| `projects remove --project PATH` | 그 경로의 목록 항목만 제거. 프로젝트, WIKI, `.oneploom/`, 기기 프로그램은 삭제하지 않음 |
 
 옵션은 해당 하위 명령 뒤에 둔다. `oneploom --project ...`를 start로 추정하지 않는다. `oneploom --help`, `oneploom --version`과 각 하위 명령의 `--help`는 대상이나 목록 저장 없이 처리한다. `oneploom projects`만 주면 관리 명령 도움을 보여준다. 알 수 없는 명령/옵션, 빈 경로, `--project` 중복과 `--project`/`--select` 동시 지정은 쓰기나 실행 전에 거부한다.
 
