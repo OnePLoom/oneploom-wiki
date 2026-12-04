@@ -88,7 +88,7 @@ Windows Python 3.13.9에 포함된 SQLite 3.50.4에서 합성 DB의 `revision=-1
 | 테이블의 행을 새 DB에 재등록 | 선택적으로 옮기기 쉬우나 참조/트리거 순서, 이력 누락과 새 ID 부여 위험이 있음 | 같은 기록을 이어 쓰는 인계 목적과 맞지 않음 |
 | SQLite Backup API로 같은 형식 사본 생성 | DB 전체의 일관된 사본을 만들 수 있음. 기존 대상을 덮을 수 있으므로 신규 대상 확보와 검증이 필요 | 기존 채택 수단을 제품 내부 함수로 구현 |
 
-[SQLite Backup API](https://www.sqlite.org/backup.html)는 대상 내용을 교체한다. 따라서 제품에서는 보호한 없는 경로만 허용한다. [API 수명 계약](https://www.sqlite.org/c3ref/backup_finish.html)에 따라 대상에서 먼저 트랜잭션을 열지 않으며, 복사 중 대상 연결에 다른 작업을 하지 않는다. 기존 연결의 설정/종료를 공유하고 일반 DB 작업의 트랜잭션 제어와 나눈 이유다.
+[SQLite Backup API](https://www.sqlite.org/backup.html)는 대상 내용을 교체한다. 따라서 제품에서는 새로 확보해 보호 중인 대상에만 복사한다. [API 수명 계약](https://www.sqlite.org/c3ref/backup_finish.html)에 따라 대상에서 먼저 트랜잭션을 열지 않으며, 복사 중 대상 연결에 다른 작업을 하지 않는다. 기존 연결의 설정/종료를 공유하고 일반 DB 작업의 트랜잭션 제어와 나눈 이유다.
 
 [Python backup](https://docs.python.org/3.13/library/sqlite3.html#sqlite3.Connection.backup)의 progress 콜백은 상태와 남은 페이지/전체 페이지를 전달한다. [CPython 3.13.9 구현](https://github.com/python/cpython/blob/v3.13.9/Modules/_sqlite/connection.c#L1896-L1981)은 BUSY/LOCKED에서 반복한다. 연결의 `timeout=0`만으로 이 반복을 제어했다고 가정하지 않고, 콜백이 경합을 받으면 즉시 제품 오류로 종료한다. 실제 Windows에서 다른 연결의 읽기 잠금으로 BUSY 1회 후 반환되는지 검사했다.
 
@@ -97,6 +97,20 @@ Windows Python 3.13.9에 포함된 SQLite 3.50.4에서 합성 DB의 `revision=-1
 복사가 끝났어도 연결 종료/검증 실패가 발생할 수 있다. 남은 파일을 지우거나 덮어 재시도하지 않고 보존하며, 재조회와 명시적 정리는 기존 인계/보존 계약을 따른다. 이 내부 함수는 DB 기록만 복사한다. 파일 참조가 가리키는 원문, 파일 보안 정보와 실제 수신/원본 확인/활성화를 완료한 것은 아니다. [저장 계약](../../design/workflow/storage.md)의 「새 DB 사본의 생성과 대조」에 호출 경계를 둔다.
 
 표준 라이브러리의 공개 API만 사용하고 외부 소스는 복제하지 않았다. 참조한 CPython 파일의 pysqlite 허가문과 SQLite의 저작권 포기 고지를 확인했다. 상세 실행/한계는 [DB 사본 검증](../../evidence/experiments/recovery/2026-12-03_22-21-31-database-backup.md)에 보존한다.
+
+## 새 대상 확보와 복사의 연결
+
+기존 인계 설계는 새 대상의 식별을 준비 기록에 넣고 그 기록까지 복사한다. 초기 사본 함수는 새 파일의 생성까지 내부에서 처리하므로 먼저 확보한 빈 파일을 전달하면 기존 파일로 거부한다. 대상의 보호를 약화하지 않고 이 생산/소비 순서를 연결할 필요가 있었다.
+
+| 연결 방법 | 이점과 비용 | 적용 |
+| --- | --- | --- |
+| 빈 기존 파일을 허용하는 옵션 추가 | 호출은 간단하지만 다른 작업의 파일이나 미확인 중단 후보와 구분할 근거가 부족함 | 사용하지 않음 |
+| 복사 함수에 원본 준비 콜백 추가 | 파일의 보호 수명을 감출 수 있으나 원본 읽기 보호와 준비 쓰기의 순서, 임의 콜백 책임이 사본 함수에 들어감 | 사용하지 않음 |
+| 새 대상의 보호 문맥을 호출자가 유지 | 준비 기록을 먼저 저장할 수 있고 복사/초기화가 같은 일회 사용 검사를 공유함. 호출자가 보호 종료까지 관리해야 함 | 현재 내부 API에 적용 |
+
+[Python contextmanager](https://docs.python.org/3.13/library/contextlib.html#contextlib.contextmanager)의 `yield`와 `finally`로 확보 범위를 관리한다. 반환한 대상은 경로와 실제 식별만 공개하고 사용 중인 스트림은 내부에 둔다. 보호가 끝나면 사용할 수 없으며, 실패한 소비를 다시 수행하거나 기존 파일 경로로 대체하지 않는다. 이 객체는 Python 호출자의 오용을 검사하는 내부 API이고 악의적인 같은 프로세스 코드를 격리하는 보안 기능은 아니다.
+
+SQLite Backup API의 대상 트랜잭션 소유는 유지한다. 실제 Windows 검사에서 준비 기록이 복사되고 사본은 `prepared` 상태로 남는지 확인하며, 일반 파일 인계와 활성화 완료로 확대하지 않는다. 생성 시각 변경을 종료 검사에서 놓치는 실패를 실제로 재현해 종료 전 식별 대조를 추가했다. [검사와 남은 범위](../../evidence/experiments/recovery/2026-12-04_23-31-44-database-reservation.md)를 함께 읽는다.
 
 ## 공식 근거와 한계
 
