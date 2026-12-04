@@ -500,7 +500,9 @@ OS 사용자 폴더 조회, 파일 쓰기와 Git 제외, AI CLI의 실제 쓰기
 
 #### 저장 형식과 연결의 검증 입력
 
-11/16 [저장 값의 형식](../design/workflow/storage.md), [연결 준비와 내구성](../design/workflow/storage.md), [이전 구성의 DB 호환 — 「DB 형식과 이전 구성의 호환」](../design/workflow/storage.md)에 대응하는 입력이다. 전체 DDL과 저장 코드를 연결한 수용 시험은 미실행이다. 11/28 [Windows 파일 DB 검사](../evidence/experiments/recovery/2026-11-28_17-57-33-state-connection.md)에서 기존 파일 열기, 식별/형식, 실제 잠금/rollback과 비정상 종료 뒤 journal 복구를 부분 확인했다. JSON 자료 전체, 설치/인계/변환과 실제 연결 변경의 성공으로 확대하지 않는다.
+11/16 [저장 값의 형식](../design/workflow/storage.md), [연결 준비와 내구성](../design/workflow/storage.md), [이전 구성의 DB 호환 — 「DB 형식과 이전 구성의 호환」](../design/workflow/storage.md)에 대응하는 입력이다. 설치/인계/변환을 모두 잇는 수용 시험은 미실행이다. 11/28 [Windows 파일 DB 검사](../evidence/experiments/recovery/2026-11-28_17-57-33-state-connection.md)에서 기존 파일 열기, 식별/형식, 실제 잠금/rollback과 비정상 종료 뒤 journal 복구를 부분 확인했다. JSON 자료 전체, 설치/인계/변환과 실제 연결 변경의 성공으로 확대하지 않는다.
+
+첫 배포 기준은 [형식 1의 Windows 검사](../evidence/experiments/recovery/2026-12-04_04-52-16-database-baseline.md)에서 생성과 사본의 저장 번호, 미지원 번호 2/3의 거부, 같은 번호의 필수 테이블/열 누락을 대조했다. 구조가 부족하면 연결 조회, 승인된 변경과 최초 계획 재조회가 거부되어야 하며 metadata의 DB 식별 열이 없으면 사본을 만들지 않아야 한다. 실패 뒤 원본과 기존 파일은 보존한다. 공통 식별 검사의 성공을 전체 업무 구조의 인증으로 계산하지 않으며, 기존 설치/인계/복원 수용 조건은 그대로 남는다.
 
 | 입력 | 확인할 결과 |
 | --- | --- |
