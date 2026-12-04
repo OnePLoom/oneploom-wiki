@@ -2,7 +2,9 @@
 
 ## 현재 위치
 
-최신 보완은 [내부 Git 제외 준비](../evidence/experiments/recovery/2026-12-04_20-08-53-state-exclusion.md)다. 기존 공유 규칙을 보존하고 없는 경우 허용된 최초 준비에서 내부 규칙을 생성한다. Windows 전체 627개로 원본 보존, 중단/실패와 DB 생성 전 순서를 확인했다. 앞선 [첫 배포 DB 형식 기준](../evidence/experiments/recovery/2026-12-04_04-52-16-database-baseline.md)은 현재 구조의 번호를 1로 맞췄다. 전체 설치/인계와 CLI 연결은 후속이다.
+최신 보완은 [DB 내용 순회와 인계 지문](../evidence/experiments/recovery/2026-12-04_21-41-52-database-content.md)이다. 사본 전체 비교와 현재 인계 행 하나만 제외한 지문을 같은 내용 기준으로 연결했다. 정렬과 의존성의 실패를 수정해 Windows653개를 확인했다. 파일 목록, 인계 상태 저장/쓰기 동결/활성화와 CLI 연결은 후속이다.
+
+앞선 [내부 Git 제외 준비](../evidence/experiments/recovery/2026-12-04_20-08-53-state-exclusion.md)는 기존 공유 규칙을 보존하고 없는 경우 허용된 최초 준비에서 내부 규칙을 생성한다. Windows 전체627개로 원본 보존, 중단/실패와 DB 생성 전 순서를 확인했다. [첫 배포 DB 형식 기준](../evidence/experiments/recovery/2026-12-04_04-52-16-database-baseline.md)은 현재 구조의 번호를1로 맞췄다.
 
 앞선 [새 DB 사본의 생성과 전체 기록 대조](../evidence/experiments/recovery/2026-12-03_22-21-31-database-backup.md)는 원본을 읽기 보호하고 아직 없는 후보에만 같은 DB를 복사해 새 연결에서 구조/CHECK/외래키와 전체 행/자료형을 대조한다. 신규 26개를 포함한 Windows 전체 582개가 통과했다. 당시 DB 형식 3과 조회/쓰기 계약을 유지한 관측이며, 사본 성공을 인계 활성화로 처리하지 않는다.
 
