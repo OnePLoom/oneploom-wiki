@@ -2,7 +2,9 @@
 
 ## 현재 위치
 
-최신 보완은 [새 DB 확보와 준비 기록의 사본 연결](../evidence/experiments/recovery/2026-12-04_23-31-44-database-reservation.md)이다. 보호 중인 새 대상의 식별을 원본에 먼저 저장한 뒤 같은 대상에 복사할 수 있다. 일회 사용과 종료 전 식별 대조를 연결해 Windows672개를 확인했다. 앞선 [DB 내용 순회와 인계 지문](../evidence/experiments/recovery/2026-12-04_21-41-52-database-content.md)의 전체 내용 기준은 유지한다. 파일 목록, 인계 상태 저장/쓰기 동결/활성화와 CLI 연결은 후속이다.
+최신 보완은 [인계 파일 참조와 정리 근거 조회](../evidence/experiments/recovery/2026-12-05_01-35-39-handoff-references.md)다. 같은 DB 지문과 등록 자료/백업/과거 파일 관측/보호/정리 이력을 묶어 반환한다. 재사용 금지 자료를 누락하지 않으며 Windows 전체688개를 확인했다. 실제 파일의 존재/내용/소유 확인과 최종 목록, 사본/보안 속성 보존, 인계 상태/쓰기 동결/활성화와 CLI는 후속이다.
+
+앞선 [새 DB 확보와 준비 기록의 사본 연결](../evidence/experiments/recovery/2026-12-04_23-31-44-database-reservation.md)과 [DB 내용 순회와 인계 지문](../evidence/experiments/recovery/2026-12-04_21-41-52-database-content.md)의 전체 내용/보호 수명 기준은 유지한다.
 
 앞선 [내부 Git 제외 준비](../evidence/experiments/recovery/2026-12-04_20-08-53-state-exclusion.md)는 기존 공유 규칙을 보존하고 없는 경우 허용된 최초 준비에서 내부 규칙을 생성한다. Windows 전체627개로 원본 보존, 중단/실패와 DB 생성 전 순서를 확인했다. [첫 배포 DB 형식 기준](../evidence/experiments/recovery/2026-12-04_04-52-16-database-baseline.md)은 현재 구조의 번호를1로 맞췄다.
 
