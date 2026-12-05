@@ -148,10 +148,69 @@
   "ai_requests": 0,
   "host": "Codex 0.174.0 npm",
   "not_verified": [
-    "elevated backend",
+    "elevated first setup or account repair",
     "TUI tools",
     "different Windows login",
     "special security metadata",
     "full handoff and CLI"
-  ]
+  ],
+  "host_workflow": {
+    "backend": "elevated",
+    "version": "codex-cli 0.174.0",
+    "scope": "existing Windows Codex setup, synthetic external wiki and protected internal state",
+    "write_and_reopen": {
+      "exit_code": 0,
+      "result": {
+        "phase": "mutate",
+        "checks": [
+          "wiki_read_modify_save_read",
+          "private_state_read_replace_read",
+          "database_read_commit_rollback_close"
+        ],
+        "errors": [],
+        "reopen": {
+          "phase": "verify",
+          "checks": [
+            "reopened_file_and_database_contents"
+          ],
+          "errors": []
+        }
+      }
+    },
+    "subsequent_readonly": {
+      "exit_code": 0,
+      "result": {
+        "reads": [
+          "active.md",
+          "policy.md"
+        ],
+        "denials": [
+          "active.md",
+          "policy.md",
+          "state.db"
+        ],
+        "errors": [],
+        "reopen": {
+          "phase": "verify",
+          "checks": [
+            "reopened_file_and_database_contents"
+          ],
+          "errors": []
+        }
+      },
+      "files_unchanged": true
+    },
+    "config_unchanged": true,
+    "setup_marker_unchanged": true,
+    "account_status_unchanged": true,
+    "source_unchanged": true,
+    "host_acl_changed": true,
+    "ai_requests": 0,
+    "product_tests_reused": {
+      "tests": 1079,
+      "inputs_checked": 119,
+      "all_inputs_unchanged": true
+    },
+    "official_source_commit": "2d42293d1d32079068f1e4ed8aa70fdbf146ec01"
+  }
 }
