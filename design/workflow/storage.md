@@ -577,6 +577,17 @@ SQL은 준비 상태로 시작, 필수 필드, 허용된 단계 순서와 확정
 
 [Windows 이름 규칙](https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file)은 대소문자 민감도를 가정하지 말라고 명시한다. 그래서 문자열을 소문자로 바꾼 결과만으로 실제 파일을 합치지 않는다. [파일 ID의 수명 제한](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/ns-fileapi-by_handle_file_information)도 유지하며, 현재 관측은 파일 ID만으로 소유/영구 동일성을 증명하지 않는다. 별도 라이브러리나 공개 소스를 복제하지 않고 기존 보호 구현을 조합한다. [검사 결과](../../evidence/experiments/recovery/2026-12-05_20-22-27-handoff-registered-files.md)에 실제/주입 검사와 남은 범위를 구분한다.
 
+### 검증한 일반 파일의 사본 생성
+
+`platforms.windows.files.copy_verified_file`은 앞서 확인한 원본 경로와 `FileObservation`, 아직 없는 후보 경로를 받는다. 최초 인계와 백업 유실 복구에서 사용할 본문 복사 함수이며, 호출자가 작업 허가와 후보의 목적/위치를 먼저 기록해야 한다.
+
+1. 보호한 원본의 실제 식별, 해시와 크기를 기대 관측과 대조한다. 다르면 후보를 만들지 않는다.
+2. 같은 보호 수명 안에서 새 후보만 만들고 버퍼 단위로 본문 전체를 저장한다. 기존 대상은 0바이트여도 덮지 않는다.
+3. `flush`와 `os.fsync` 뒤 원본과 후보의 본문을 다시 검사한다. 후보를 닫은 뒤에도 다시 열어 같은 식별/해시/크기인지 확인한다. 짧은 쓰기, 저장/닫기/재조회 오류는 완료가 아니다.
+4. 실패나 중단에서는 원본과 남은 후보를 보존한다. 후보의 존재만으로 다음 실행이 이어 쓰거나 덮도록 허용하지 않는다. 반환 후 최종 배치에서도 현재 상태를 다시 확인해야 한다.
+
+기존 `observe_file`과 `read_observed_file`은 열기/닫기 책임을 유지한다. 열린 핸들의 내용 관측만 내부 `_observe_stream`으로 공유해 읽기와 복사에서 같은 보호 기준을 사용한다. 버퍼 크기는 파일 길이 제한이 아니며, 반복 읽기로 디스크 비용이 추가된다. 이 함수는 권한/속성 복제, 기록 저장, 최종 배치 또는 전원 차단 내구성을 보장하지 않는다. 현용 SQLite와 보조 파일은 이 경로로 복사하지 않고 기존 Backup API를 사용한다. [실제 Windows 검사와 한계](../../evidence/experiments/recovery/2026-12-05_23-39-55-verified-file-copy.md)를 함께 확인한다.
+
 ### 백업 목록 내부 사본의 대조
 
 `state.handoff.observe_handoff_backups`는 같은 `HandoffReferences`의 백업 등록을 사용한다. 원본 DB 조회는 이미 닫혀 있어야 하며, 호출자가 확인한 상태 루트의 보호를 유지한 채 다음을 처리한다.
