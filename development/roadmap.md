@@ -2,7 +2,7 @@
 
 ## 현재 위치
 
-최신 보완은 [인계 파일 참조와 정리 근거 조회](../evidence/experiments/recovery/2026-12-05_01-35-39-handoff-references.md)다. 같은 DB 지문과 등록 자료/백업/과거 파일 관측/보호/정리 이력을 묶어 반환한다. 재사용 금지 자료를 누락하지 않으며 Windows 전체688개를 확인했다. 실제 파일의 존재/내용/소유 확인과 최종 목록, 사본/보안 속성 보존, 인계 상태/쓰기 동결/활성화와 CLI는 후속이다.
+최신 보완은 [명시된 인계 파일의 보호 조회](../evidence/experiments/recovery/2026-12-05_18-56-25-handoff-file-observation.md)다. 상태 루트의 일반 파일 한 개를 보호하며 전체 본문/크기와 실제 식별을 확인하고, 잘못된 경로와 읽기 전후 변경을 거부한다. Windows 전체711개를 확인했다. 앞선 [DB 참조 조회](../evidence/experiments/recovery/2026-12-05_01-35-39-handoff-references.md)와 연결할 기반이며 전체 파일 목록과 백업 내부 해석/필수 의존/허용된 부재/복사/보안 속성/활성화 및 CLI는 후속이다.
 
 앞선 [새 DB 확보와 준비 기록의 사본 연결](../evidence/experiments/recovery/2026-12-04_23-31-44-database-reservation.md)과 [DB 내용 순회와 인계 지문](../evidence/experiments/recovery/2026-12-04_21-41-52-database-content.md)의 전체 내용/보호 수명 기준은 유지한다.
 
