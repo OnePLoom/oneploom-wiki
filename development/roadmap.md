@@ -12,6 +12,11 @@
 
 ## 현재 위치
 
+외부 WIKI 연결의 사용자 명령을 준비/확인/저장/최초 인계/중단 재개까지 연결했다. [연결 명령 검증](../evidence/experiments/runtime/2026-12-06_05-56-52-connection-command.md)에서 Windows CLI의 실제 저장과 재조회, 원문/이력 보존을 확인한다. 같은 issue8에서 이어갈 일은 Codex 실행/권한 조건과 내부 WIKI의 최초 준비, 기능 전체 검증 및 PR이다. 아직 제품 실행 전체의 완료가 아니다.
+
+아래는 기반 구현 당시의 범위와 관측 이력이다. 각 시점의 ‘후속’ 표시는 현재 미완료 목록을 덮지 않는다.
+
+
 최신 내부 구현은 [백업 복구와 재개](../evidence/experiments/recovery/2026-12-06_00-31-51-backup-repair-execution.md)에 이어 [최초 인계의 기록 전환](../evidence/experiments/recovery/2026-12-06_00-50-42-handoff-records.md)을 연결한 것이다. 실제 원본/대상 DB의 준비, 수신, 원본 확인과 활성화를 구분한다. 후속으로 [공통 쓰기/운영 조회의 인계 차단](../evidence/experiments/recovery/2026-12-06_01-14-46-handoff-access.md)을 연결했다. [파일 목록의 참조와 부재](../evidence/experiments/recovery/2026-12-06_01-38-04-handoff-manifest.md)를 같은 기록의 생성/조회/수신에 연결했고 전체957개를 확인했다. 전체 파일 인계 실행과 CLI/Codex 사용 검증은 남아 있으며 내부 검사만으로 완료로 올리지 않는다.
 
 앞선 [새 DB 확보와 준비 기록의 사본 연결](../evidence/experiments/recovery/2026-12-04_23-31-44-database-reservation.md)과 [DB 내용 순회와 인계 지문](../evidence/experiments/recovery/2026-12-04_21-41-52-database-content.md)의 전체 내용/보호 수명 기준은 유지한다.
