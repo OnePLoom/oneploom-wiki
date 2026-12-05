@@ -112,6 +112,18 @@ Windows Python 3.13.9에 포함된 SQLite 3.50.4에서 합성 DB의 `revision=-1
 
 SQLite Backup API의 대상 트랜잭션 소유는 유지한다. 실제 Windows 검사에서 준비 기록이 복사되고 사본은 `prepared` 상태로 남는지 확인하며, 일반 파일 인계와 활성화 완료로 확대하지 않는다. 생성 시각 변경을 종료 검사에서 놓치는 실패를 실제로 재현해 종료 전 식별 대조를 추가했다. [검사와 남은 범위](../../evidence/experiments/recovery/2026-12-04_23-31-44-database-reservation.md)를 함께 읽는다.
 
+## 파일 참조 조회의 책임
+
+DB 사본만 맞아도 그 이력이 가리키는 원문이 빠지면 최초 인계가 끝난 것이 아니다. 정리 대상으로 선점된 자료는 새 검증/복원에서 재사용하면 안 되지만, 아직 보관 중인 파일을 인계에서 버릴 이유도 되지 않는다. 참조의 수집과 실제 파일의 채택을 구별한다.
+
+| 방식 | 이점과 비용 | 판단 |
+| --- | --- | --- |
+| 재사용 가능한 등록 자료만 조회 | 입력이 작지만 정리 예정/완료 이력의 보관 자료를 누락할 수 있음 | 인계의 보존 요구에 맞지 않음 |
+| 상태 폴더를 모두 재귀 복사 | 미등록 파일도 포함되지만 소유 불명 자료와 SQLite 보조 파일을 잘못 옮길 수 있고 관계/부재를 설명하지 못함 | 최종 범위의 근거로 사용하지 않음 |
+| 전체 등록/관리 근거를 같은 DB 지문과 조회한 뒤 실제 파일과 대조 | 책임을 나누고 원문 확인의 근거를 보존함. 후속 파일 검사와 목록 저장 전 재대조가 필요 | 현재 내부 조회에 적용 |
+
+DB 참조 조회는 별도 목록 DB나 정리 기능을 만들지 않는다. 원래 경로와 과거 관측, 정리/보호 이력은 값을 바꾸지 않고 반환한다. 동일 경로라고 먼저 합치거나 과거 해시를 현재 값으로 쓰지 않는다. [저장 계약의 「DB 참조 조회와 실제 파일 확인의 경계」](../../design/workflow/storage.md)가 반환/소비 계약을 소유한다. 실제 검사와 남은 범위는 [Windows 관측](../../evidence/experiments/recovery/2026-12-05_01-35-39-handoff-references.md)에 둔다.
+
 ## 공식 근거와 한계
 
 - [Microsoft Known Folders](https://learn.microsoft.com/en-us/windows/win32/shell/knownfolderid)와 [SHGetKnownFolderPath](https://learn.microsoft.com/en-us/windows/win32/api/shlobj_core/nf-shlobj_core-shgetknownfolderpath): 현재 사용자의 실제 폴더 조회. 특정 계정/C 드라이브를 기본 경로로 고정하지 않음.
