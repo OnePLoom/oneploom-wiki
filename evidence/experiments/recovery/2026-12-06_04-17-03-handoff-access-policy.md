@@ -20,7 +20,7 @@ Windows 11, Python 3.13.9, Git 2.52.0.windows.1에서 관련 115개와 전체 1,
 
 ## 현재 설치된 Codex의 비AI 관측
 
-공식 npm 설치의 Codex 0.174.0에서 `sandbox` 명령으로 합성 문서/SQLite의 실제 읽기와 쓰기를 구분했다. 격리한 Codex 작업 데이터와 시험 폴더만 사용했다. 새 AI 요청은 0회이며 기존 전역 config 내용의 불변을 확인했다. 아래의 권한 전달은 시험 한 실행의 설정이며 제품의 모든 버전 지원값이 아니다.
+공식 npm 설치의 Codex 0.174.0에서 `sandbox` 명령으로 합성 문서/SQLite의 실제 읽기와 쓰기를 구분했다. 아래 MXC/unelevated 관측에는 격리한 Codex 작업 데이터를 사용했다. 후속 elevated 관측은 기존에 준비된 Windows Codex 환경과 새 합성 자료를 사용했다. 새 AI 요청은 0회이며 기존 전역 config 내용의 불변을 확인했다. 아래의 권한 전달은 시험 한 실행의 설정이며 제품의 모든 버전 지원값이 아니다.
 
 | 실행 조건 | 파일 읽기 | 파일 쓰기 | DB 읽기 | DB 쓰기 | 관측 |
 | --- | --- | --- | --- | --- | --- |
@@ -31,11 +31,31 @@ Windows 11, Python 3.13.9, Git 2.52.0.windows.1에서 관련 115개와 전체 1,
 
 관측 프로그램은 오류를 JSON으로 기록하므로 자식 종료 코드 0만으로 성공을 판정하지 않았다. 첫 결합 검사는 읽기/쓰기를 한 예외 처리에 넣어 실패 위치가 모호했고, 후속 관측에서 각각 분리했다. `sandbox windows --help`는 현재 CLI의 명령 형식이 아니어서 초기 조회가 실패했으며 실제 `sandbox --help`와 공식 예시로 수정했다. 이 실패를 정상 연결 결과로 포함하지 않았다.
 
+## elevated에서 변경과 저장 결과까지 확인
+
+실제 선택된 elevated 환경의 준비 기록 형식과 두 제한 계정의 활성/암호 만료 상태를 확인한 뒤, 기존 준비를 재사용했다. 자격증명 본문은 조회하지 않았다. 준비 확인은 실행의 선행 조건이며 접근 성공의 근거는 아래 실제 작업이다.
+
+합성 프로젝트, 외부 WIKI와 `private_directory`로 만든 내부 상태 폴더를 사용했다. 한 실행에 상태 폴더와 외부 WIKI의 쓰기 범위를 명시하고 다음 작업을 수행했다. 각 오류는 따로 식별하되 검사는 하나의 변경/저장 흐름으로 묶었다.
+
+| 대상 | 변경 전 | 실행과 확인 | 결과 |
+| --- | --- | --- | --- |
+| 외부 WIKI 문서 | 반품 기간 14일, 미사용 조건 | 원문을 읽고 기간만 7일로 바꿔 저장, 나머지 내용 보존 대조 | 성공 |
+| 보호된 내부 상태 문서 | `status: pending` | 읽기 → 새 후보 생성 → 원래 경로에 교체 → `status: saved` 재조회 | 성공 |
+| SQLite DB | 첫 이벤트 `before` | 조회 → 트랜잭션에서 `saved`로 변경하고 둘째 이벤트 추가 → commit → 후속 변경은 rollback | 성공 |
+| 별도 자식 프로세스 | 위 변경이 저장된 상태 | 두 문서를 다시 열어 전체 본문 대조, DB를 새 읽기 전용 연결로 열어 행/연결 경로/무결성 확인 | 성공 |
+| 후속 읽기 전용 Codex 실행 | 앞선 실행용 ACL이 남은 상태 | 같은 자료 재조회는 성공, 두 문서와 DB 쓰기는 모두 거부, 파일 해시 불변 | 성공 |
+
+부모 검사 프로그램이 직접 파일을 열어 성공시킨 것이 아니라, Codex의 실제 Windows sandbox가 실행한 Python과 그 자식에서 확인했다. 모델 요청, TUI 도구 호출 또는 OnepLoom의 아직 없는 `connect/start` 전체 실행은 아니다.
+
+Codex는 대상 폴더/파일에 실행용 ACL 항목을 추가했다. 따라서 생성 직후 DACL이 이후에도 바이트 단위로 같다고 가정하면 안 된다. 후속 읽기 전용 실행에서는 해당 ACL이 남아 있어도 쓰기가 차단됐고, 문서와 DB 본문은 그대로였다. 전역 config와 준비 marker의 해시, 두 제한 계정의 조회 상태, 제품 소스 해시가 유지됐다. 이는 Codex의 정상 실행 기록이나 모든 OS 설정이 전혀 기록되지 않았다는 주장이 아니다.
+
+새 계정 준비, 암호 갱신이나 설치 정책 변경을 시험한 것이 아니므로 기존 준비가 없는 환경의 설치 성공으로 확대하지 않는다. 실행/오류/보존 판정은 [구조화 기록의 host_workflow](2026-12-06_04-17-03-handoff-access-policy.json)에 보존한다.
+
 ## 근거와 남은 범위
 
 [Windows SDDL](https://learn.microsoft.com/en-us/windows/win32/secauthz/security-descriptor-string-format), [NtCreateFile](https://learn.microsoft.com/en-us/windows/win32/api/winternl/nf-winternl-ntcreatefile)과 [GetSecurityInfo](https://learn.microsoft.com/en-us/windows/win32/api/aclapi/nf-aclapi-getsecurityinfo)를 참조했다. [Codex 공식 실행 설명](https://learn.chatgpt.com/docs/windows/windows-sandbox)과 `rust-v0.174.0` 소스의 실행/권한 처리를 대조했다. 태그의 당시 커밋은 `2d42293d1d32079068f1e4ed8aa70fdbf146ec01`이다. SDK/API 정의를 사용하며 외부 구현을 제품에 복제하거나 추가 패키지를 설치하지 않았다.
 
-elevated의 별도 계정 준비/갱신, 실제 TUI 도구 경로, 다른 로그인 사용자, 조직의 감사/무결성 정책과 암호화/추가 스트림은 미검증이다. MXC나 unelevated 관측으로 이를 통과 처리하지 않는다. 최종 인계 전에 기존 대상 보호와 실제 선택 호스트의 호환성을 연결해야 한다. 원본의 자동 정리나 전역 sandbox 선택 변경으로 대신하지 않는다.
+기존 준비를 사용하는 elevated의 위 저장 흐름은 통과했다. 별도 계정의 최초 준비/갱신, 실제 TUI 도구 경로, 다른 로그인 사용자, 조직의 감사/무결성 정책과 암호화/추가 스트림은 미검증이다. 최종 인계와 제품 실행 연결은 별도로 완료해야 한다. 원본의 자동 정리나 전역 sandbox 선택 변경으로 대신하지 않는다. elevated 준비/재사용 경계는 같은 버전의 [identity.rs](https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/windows-sandbox-rs/src/identity.rs)와 [setup.rs](https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/windows-sandbox-rs/src/setup.rs)를 대조했다.
 
 ## 문제와 해결 상태
 
@@ -44,5 +64,6 @@ elevated의 별도 계정 준비/갱신, 실제 TUI 도구 경로, 다른 로그
 | 새 최초 보존 폴더가 넓은 부모 권한을 상속 | o | 생성 시 정책 적용, Windows 1,079개 | 프로젝트 인계 대상의 준비 연결 |
 | 테스트 준비와 DB 정리 오류 | o | 같은 115개 재검증 후 전체 검사 | 최초 실패 기록 보존 |
 | 보호된 상태에서 unelevated 쓰기 거부 | x | 명시적 상태 쓰기 범위로 시험 성공 | 제품의 호스트 연결과 권한 변화 소비 |
-| 실제 선택된 elevated와 TUI의 호환성 | x | 공식 소스에서 별도 계정/준비 경로 확인 | 사용자 환경 범위를 확인한 실제 검증 |
+| 기존 elevated 환경에서 문서/DB 저장 가능 여부 | o | 수정/commit/rollback, 별도 프로세스 재조회와 후속 쓰기 거부 성공 | 제품 실행 연결로 일반화하지 않음 |
+| elevated 최초 준비/갱신과 TUI의 호환성 | x | 기존 준비 재사용 시험과 구분 | 실제 제품 실행 경로와 새 환경 검증 |
 | 전체 감사/무결성/특수 자료와 최종 인계 | x | 새 DACL 검사와 구분 | 검출/지원 경계와 활성화 연결 |
