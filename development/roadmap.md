@@ -10,6 +10,8 @@
 
 현재 [인계 수신 파일의 보존](../evidence/experiments/recovery/2026-12-06_01-54-19-handoff-receipt.md)을 연결했다. 수신 당시 실제 파일 관측을 같은 DB에 보존하고 원본 확인/활성화에서 다시 대조하며 Windows전체975개가 통과했다. 전체 파일 인계 실행/정리 부재와 CLI/Codex 연결은 남아 있다. 이어서 [준비된 DB 사본의 중단 재개](../evidence/experiments/recovery/2026-12-06_02-22-50-handoff-copy-resume.md)를 내부 함수로 연결했다. 원본 준비 뒤 남은 같은 빈 후보만 이어 복사하고 완료 사본은 읽어 대조한다. 실제 Windows999개/신규24개 통과. 일반 파일 전체 인계와 사용자 명령/Codex 실행은 후속이다.
 
+현재 실행 인계: [Codex 시작/재개 검증](../evidence/experiments/runtime/2026-12-06_06-19-12-codex-launch.md)의 범위에서 개발 CLI가 현재 Codex를 실행한다. 전체1,174개 뒤 영향86개를 재검사했고 인증 화면/취소를 확인했다. 인증 이후 사용, 저장 권한 재사용과 내부 WIKI 첫 준비는 남아 있다. 아래 이전 단계의 미구현 표기는 당시 상태로 읽는다.
+
 ## 현재 위치
 
 외부 WIKI 연결의 사용자 명령을 준비/확인/저장/최초 인계/중단 재개까지 연결했다. [연결 명령 검증](../evidence/experiments/runtime/2026-12-06_05-56-52-connection-command.md)에서 Windows CLI의 실제 저장과 재조회, 원문/이력 보존을 확인한다. 같은 issue8에서 이어갈 일은 Codex 실행/권한 조건과 내부 WIKI의 최초 준비, 기능 전체 검증 및 PR이다. 아직 제품 실행 전체의 완료가 아니다.
