@@ -1,5 +1,7 @@
 # 개발 순서와 완료 상태
 
+최신 완료는 [일반 파일 본문 인계와 진행 기록](../evidence/experiments/recovery/2026-12-06_02-50-24-handoff-file-progress.md)이다. 같은 인계 행의 생성/검증을 실제 파일 복사와 연결했고, 완성 사본 재사용과 부분 파일 보존을 포함한 Windows전체1032개가 통과했다. 권한/추가 스트림, 최종 인계/정리 부재와 CLI/Codex 연결은 남아 있다.
+
 현재 [인계 수신 파일의 보존](../evidence/experiments/recovery/2026-12-06_01-54-19-handoff-receipt.md)을 연결했다. 수신 당시 실제 파일 관측을 같은 DB에 보존하고 원본 확인/활성화에서 다시 대조하며 Windows전체975개가 통과했다. 전체 파일 인계 실행/정리 부재와 CLI/Codex 연결은 남아 있다. 이어서 [준비된 DB 사본의 중단 재개](../evidence/experiments/recovery/2026-12-06_02-22-50-handoff-copy-resume.md)를 내부 함수로 연결했다. 원본 준비 뒤 남은 같은 빈 후보만 이어 복사하고 완료 사본은 읽어 대조한다. 실제 Windows999개/신규24개 통과. 일반 파일 전체 인계와 사용자 명령/Codex 실행은 후속이다.
 
 ## 현재 위치
