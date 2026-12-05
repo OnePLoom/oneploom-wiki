@@ -124,6 +124,18 @@ DB 사본만 맞아도 그 이력이 가리키는 원문이 빠지면 최초 인
 
 DB 참조 조회는 별도 목록 DB나 정리 기능을 만들지 않는다. 원래 경로와 과거 관측, 정리/보호 이력은 값을 바꾸지 않고 반환한다. 동일 경로라고 먼저 합치거나 과거 해시를 현재 값으로 쓰지 않는다. [저장 계약의 「DB 참조 조회와 실제 파일 확인의 경계」](../../design/workflow/storage.md)가 반환/소비 계약을 소유한다. 실제 검사와 남은 범위는 [Windows 관측](../../evidence/experiments/recovery/2026-12-05_01-35-39-handoff-references.md)에 둔다.
 
+## 실제 파일 조회 수단
+
+등록 경로의 문자열만 맞아도 실제로는 링크나 다른 파일일 수 있다. 또한 본문을 읽는 동안 속성이나 이름의 해석이 달라지는 경우를 처리해야 한다. 기존 Windows 보호를 재사용하고 조회 이후의 복사/목록 확정과 구분한다.
+
+| 방식 | 이점과 위험 | 판단 |
+| --- | --- | --- |
+| 루트 문자열 접두어를 확인하고 일반 open/read | 간단하지만 경로 경계, 링크와 교체를 제대로 구별하지 못함 | 인계 입력 확인에 사용하지 않음 |
+| resolve한 경로를 검사한 뒤 다시 열기 | 일반 별칭 정리는 쉽지만 검사와 열기 사이 변경을 막지 못하고 원래 참조를 바꿀 수 있음 | 보호 절차의 대체로 사용하지 않음 |
+| 기존 부모/파일 핸들 보호와 전후 식별/내용 관측 | 공유 모드와 실제 열린 객체를 확인. 속성 접근은 별도여서 전후 대조와 후속 재검증이 필요 | 현재 일반 파일 관측에 적용 |
+
+파일의 존재/내용 관측과 정리 기록에 따른 부재 허용은 별도다. 해시 계산을 기존 파일 이름 변경과 공유해 두 종류의 전체 본문 읽기가 달라지지 않게 했다. 계약은 [저장 설계의 「명시된 일반 파일의 보호 조회」](../../design/workflow/storage.md), 실제 검사는 [Windows 관측](../../evidence/experiments/recovery/2026-12-05_18-56-25-handoff-file-observation.md)이 소유한다. 전체 백업 목록과 보안 속성 보존을 이번 읽기의 완료로 표시하지 않는다.
+
 ## 공식 근거와 한계
 
 - [Microsoft Known Folders](https://learn.microsoft.com/en-us/windows/win32/shell/knownfolderid)와 [SHGetKnownFolderPath](https://learn.microsoft.com/en-us/windows/win32/api/shlobj_core/nf-shlobj_core-shgetknownfolderpath): 현재 사용자의 실제 폴더 조회. 특정 계정/C 드라이브를 기본 경로로 고정하지 않음.

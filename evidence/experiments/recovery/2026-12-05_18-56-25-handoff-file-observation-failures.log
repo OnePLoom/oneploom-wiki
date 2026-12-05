@@ -1,0 +1,77 @@
+======================================================================
+ERROR: test_creation_time_change_of_file_is_rejected (tests.state.test_handoff_file.HandoffFileTests.test_creation_time_change_of_file_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<code>/tests\state\test_handoff_file.py", line 188, in test_creation_time_change_of_file_is_rejected
+    self.read()
+    ~~~~~~~~~^^
+  File "<code>/tests\state\test_handoff_file.py", line 60, in read
+    return handoff.observe_handoff_file(root or self.state, path or self.relative)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<code>/oneploom\state\handoff.py", line 58, in observe_handoff_file
+    observation = observe_file(state_root.joinpath(*relative.parts))
+  File "<code>/oneploom\platforms\windows\files.py", line 458, in observe_file
+    digest, size = _hash_content(stream)
+                   ~~~~~~~~~~~~~^^^^^^^^
+  File "<python>/Lib\unittest\mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "<python>/Lib\unittest\mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "<python>/Lib\unittest\mock.py", line 1234, in _execute_mock_call
+    result = effect(*args, **kwargs)
+  File "<code>/tests\state\test_handoff_file.py", line 185, in change
+    change_creation_time(self.path)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "<code>/tests\state\test_handoff_file.py", line 26, in change_creation_time
+    handle = api.CreateFileW(str(path), win32.FILE_WRITE_ATTRIBUTES,
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'oneploom.platforms.windows.constants' has no attribute 'FILE_WRITE_ATTRIBUTES'. Did you mean: 'FILE_READ_ATTRIBUTES'?
+
+======================================================================
+ERROR: test_creation_time_change_of_state_root_is_rejected (tests.state.test_handoff_file.HandoffFileTests.test_creation_time_change_of_state_root_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<code>/tests\state\test_handoff_file.py", line 198, in test_creation_time_change_of_state_root_is_rejected
+    self.read()
+    ~~~~~~~~~^^
+  File "<code>/tests\state\test_handoff_file.py", line 60, in read
+    return handoff.observe_handoff_file(root or self.state, path or self.relative)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<code>/oneploom\state\handoff.py", line 58, in observe_handoff_file
+    observation = observe_file(state_root.joinpath(*relative.parts))
+  File "<code>/oneploom\platforms\windows\files.py", line 458, in observe_file
+    digest, size = _hash_content(stream)
+                   ~~~~~~~~~~~~~^^^^^^^^
+  File "<python>/Lib\unittest\mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "<python>/Lib\unittest\mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "<python>/Lib\unittest\mock.py", line 1234, in _execute_mock_call
+    result = effect(*args, **kwargs)
+  File "<code>/tests\state\test_handoff_file.py", line 195, in change
+    change_creation_time(self.state)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "<code>/tests\state\test_handoff_file.py", line 26, in change_creation_time
+    handle = api.CreateFileW(str(path), win32.FILE_WRITE_ATTRIBUTES,
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'oneploom.platforms.windows.constants' has no attribute 'FILE_WRITE_ATTRIBUTES'. Did you mean: 'FILE_READ_ATTRIBUTES'?
+
+======================================================================
+ERROR: test_late_junction_is_rejected_after_read (tests.state.test_handoff_file.HandoffFileTests.test_late_junction_is_rejected_after_read)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<code>/tests\state\test_handoff_file.py", line 166, in test_late_junction_is_rejected_after_read
+    set_junction(self.folder)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "<code>/tests\test_file_rename.py", line 49, in set_junction
+    raise ctypes.WinError(ctypes.get_last_error())
+OSError: [WinError 4390] 파일이나 디렉터리가 재분석 지점이 아닙니다.
+
+----------------------------------------------------------------------
+Ran 149 tests in 8.461s
+
+FAILED (errors=3)
