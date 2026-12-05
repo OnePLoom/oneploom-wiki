@@ -1,5 +1,7 @@
 # 개발 순서와 완료 상태
 
+현재 [인계 수신 파일의 보존](../evidence/experiments/recovery/2026-12-06_01-54-19-handoff-receipt.md)을 연결했다. 수신 당시 실제 파일 관측을 같은 DB에 보존하고 원본 확인/활성화에서 다시 대조하며 Windows전체975개가 통과했다. 전체 파일 인계 실행/정리 부재와 CLI/Codex 연결은 남아 있다.
+
 ## 현재 위치
 
 최신 내부 구현은 [백업 복구와 재개](../evidence/experiments/recovery/2026-12-06_00-31-51-backup-repair-execution.md)에 이어 [최초 인계의 기록 전환](../evidence/experiments/recovery/2026-12-06_00-50-42-handoff-records.md)을 연결한 것이다. 실제 원본/대상 DB의 준비, 수신, 원본 확인과 활성화를 구분한다. 후속으로 [공통 쓰기/운영 조회의 인계 차단](../evidence/experiments/recovery/2026-12-06_01-14-46-handoff-access.md)을 연결했다. [파일 목록의 참조와 부재](../evidence/experiments/recovery/2026-12-06_01-38-04-handoff-manifest.md)를 같은 기록의 생성/조회/수신에 연결했고 전체957개를 확인했다. 전체 파일 인계 실행과 CLI/Codex 사용 검증은 남아 있으며 내부 검사만으로 완료로 올리지 않는다.
