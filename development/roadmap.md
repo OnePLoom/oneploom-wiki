@@ -2,7 +2,7 @@
 
 ## 현재 위치
 
-최신 내부 구현은 [백업 복구와 재개](../evidence/experiments/recovery/2026-12-06_00-31-51-backup-repair-execution.md)에 이어 [최초 인계의 기록 전환](../evidence/experiments/recovery/2026-12-06_00-50-42-handoff-records.md)을 연결한 것이다. 실제 원본/대상 DB의 준비, 수신, 원본 확인과 활성화를 구분한다. 전체 파일 인계 실행과 공통 쓰기 차단, CLI/Codex 사용 검증은 남아 있으며 내부 검사만으로 완료로 올리지 않는다.
+최신 내부 구현은 [백업 복구와 재개](../evidence/experiments/recovery/2026-12-06_00-31-51-backup-repair-execution.md)에 이어 [최초 인계의 기록 전환](../evidence/experiments/recovery/2026-12-06_00-50-42-handoff-records.md)을 연결한 것이다. 실제 원본/대상 DB의 준비, 수신, 원본 확인과 활성화를 구분한다. 후속으로 [공통 쓰기/운영 조회의 인계 차단](../evidence/experiments/recovery/2026-12-06_01-14-46-handoff-access.md)을 연결했다. 전체 파일 인계 실행과 CLI/Codex 사용 검증은 남아 있으며 내부 검사만으로 완료로 올리지 않는다.
 
 앞선 [새 DB 확보와 준비 기록의 사본 연결](../evidence/experiments/recovery/2026-12-04_23-31-44-database-reservation.md)과 [DB 내용 순회와 인계 지문](../evidence/experiments/recovery/2026-12-04_21-41-52-database-content.md)의 전체 내용/보호 수명 기준은 유지한다.
 
