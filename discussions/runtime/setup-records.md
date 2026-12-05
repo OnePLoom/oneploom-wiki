@@ -172,6 +172,22 @@ DB 참조 조회와 단일 파일 읽기 사이에 실제 등록 해시 대조�
 
 목록 해석은 I/O 없는 `state.manifest`, 실제 파일 보호와 대조는 기존 `state.handoff`가 맡는다. Windows의 같은 핸들에서 본문을 읽는 부분만 기존 파일 관측에 추가했다. 일반 사본 전체를 메모리에 올리는 방식으로 바꾸지 않는다. 별도 DB/라이브러리/상시 프로세스는 추가하지 않았다. 입력과 한계는 [저장 설계](../../design/workflow/storage.md)의 「백업 목록 내부 사본의 대조」, 목록 생산/소비 계약은 [백업과 정리](../../design/workflow/maintenance.md)의 「백업 파일 참조의 입력 계약」에 둔다.
 
+## 내부 상태 인계의 보호 방식
+
+본문이 같은 사본을 만들 수 있어도 전체 감사 설정을 조회/복제할 권한은 별개다. 반대로 새 파일이 부모의 넓은 권한을 물려받으면 내부 자료의 열람 범위가 달라질 수 있다. 최초 인계의 원본 보존을 유지하면서 이 두 문제를 나눠 다룬다.
+
+| 방식 | 장점 | 비용과 결정 |
+| --- | --- | --- |
+| A. 기존 사용자 파일의 보존은 유지하고 내부 상태는 새 보호 정책을 적용 | 내부 감사 정책 복제 특권을 정상 사용의 필수 조건으로 만들지 않음 | 대상 접근 범위/특수 자료/호스트 호환성을 따로 검증해야 함. 2026-12-06 채택 |
+| B. 내부 파일도 원본 보안 설명자 전체와 같음을 필수 확인 | 원래 정책의 차이를 명시적으로 거부 | 일반 계정에서 SACL 조회가 실패하면 정상 본문도 인계를 마칠 수 없음 |
+| C. 원본 객체를 이동해 보안 정보를 유지 | 같은 볼륨에서는 새 사본의 속성 복제 부담 감소 | 원본과 후보를 함께 보존하는 인계 방식이 달라지고 다른 볼륨에는 그대로 적용 불가 |
+
+새 폴더 생성에는 [NtCreateFile](https://learn.microsoft.com/en-us/windows/win32/api/winternl/nf-winternl-ntcreatefile)의 보안 설명자와 기존 부모 핸들 보호를 조합했다. [SDDL 형식](https://learn.microsoft.com/en-us/windows/win32/secauthz/security-descriptor-string-format)의 보호 DACL과 자식 상속 규칙으로 실제 실행 계정/SYSTEM/관리자만 지정한다. 임의 계정명이나 번역된 그룹명을 하드코딩하지 않는다. 기존 폴더를 개조하는 기능과 분리하며 최종 인계의 성공을 대신하지 않는다.
+
+[Codex 공식 설명](https://learn.chatgpt.com/docs/windows/windows-sandbox)은 Windows 실행 방식별 격리를 구별한다. 0.174.0의 [Windows 실행 소스](https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/windows-sandbox-rs/src/unified_exec/mod.rs), [권한 준비](https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/windows-sandbox-rs/src/spawn_prep.rs)와 [capability 처리](https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/windows-sandbox-rs/src/cap.rs)를 실제 설치본과 대조했다. 프로젝트 부모의 허용이 명시적으로 보호한 자식 폴더에 항상 적용된다고 가정하지 않는다. 호스트 권한은 공식 실행 입력으로 전달하고 버전별 실제 동작을 확인해야 한다. 공개 코드는 Apache-2.0의 참고 근거로 조회했으며 제품에 복제하지 않았다.
+
+현재 내부 폴더 생성과 합성 파일의 비AI 호스트 관측은 [실행 결과](../../evidence/experiments/recovery/2026-12-06_04-17-03-handoff-access-policy.md)에 구분한다. elevated의 별도 계정 준비, TUI의 실제 도구 호출, 다른 로그인 계정과 조직 정책은 미검증이다. 모든 Windows 사용자 허용, 전역 설정 수정이나 호스트 실행 방식 강제 변경으로 이 미확인을 우회하지 않는다.
+
 ## 파일 등록만으로 인계를 끝내지 않는 이유
 
 등록된 파일의 본문이 맞아도 같은 폴더에 미등록 파일이 있으면 전체 보존을 확인한 것이 아니다. 백업 폴더 전체를 복사하면 소유를 알 수 없는 자료를 자동 채택하고, 등록된 파일만 복사하면 나머지가 조용히 빠질 수 있다.
