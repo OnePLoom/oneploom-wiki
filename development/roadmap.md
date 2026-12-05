@@ -2,7 +2,7 @@
 
 ## 현재 위치
 
-최신 보완은 [검증한 일반 파일의 새 후보 복사](../evidence/experiments/recovery/2026-12-05_23-39-55-verified-file-copy.md)다. 원본/후보의 내용, 저장/닫기와 재조회를 확인하며 Windows 전체 827개를 통과했다. 앞선 등록 파일/백업 내부 사본/실제 폴더 대조는 유지한다. 백업 유실 복구의 출처 선택/기록/최종 배치, 현재 의존/허용된 부재, 전체 인계/보안 속성/활성화 및 CLI는 후속이다.
+최신 보완은 [백업 유실의 출처 진단](../evidence/experiments/recovery/2026-12-05_23-57-49-backup-recovery-assessment.md)이다. 등록된 같은 원문/내용의 사본과 정리 사용 차단을 대조하며 Windows 전체 852개를 통과했다. 사본 부재의 진단을 정상 인계로 쓰지 않는 보호도 확인했다. 실제 복구 기록/배치/재개, 전체 인계/보안 속성/활성화 및 CLI는 후속이다.
 
 앞선 [새 DB 확보와 준비 기록의 사본 연결](../evidence/experiments/recovery/2026-12-04_23-31-44-database-reservation.md)과 [DB 내용 순회와 인계 지문](../evidence/experiments/recovery/2026-12-04_21-41-52-database-content.md)의 전체 내용/보호 수명 기준은 유지한다.
 
