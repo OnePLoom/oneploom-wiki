@@ -1,0 +1,290 @@
+test_alias_observations_with_different_current_content_are_not_merged (tests.state.test_handoff_registered_files.RegisteredHandoffFileTests.test_alias_observations_with_different_current_content_are_not_merged) ... ok
+test_artifact_and_backup_manifest_share_file_without_merging_id_namespaces (tests.state.test_handoff_registered_files.RegisteredHandoffFileTests.test_artifact_and_backup_manifest_share_file_without_merging_id_namespaces) ... ok
+test_backup_manifest_is_observed_without_claiming_internal_file_validation (tests.state.test_handoff_registered_files.RegisteredHandoffFileTests.test_backup_manifest_is_observed_without_claiming_internal_file_validation) ... ok
+test_case_aliases_group_only_after_actual_identity_and_keep_each_observation (tests.state.test_handoff_registered_files.RegisteredHandoffFileTests.test_case_aliases_group_only_after_actual_identity_and_keep_each_observation) ... ok
+test_changed_artifact_is_not_accepted_as_registered_content (tests.state.test_handoff_registered_files.RegisteredHandoffFileTests.test_changed_artifact_is_not_accepted_as_registered_content) ... ok
+test_changed_backup_manifest_is_not_accepted (tests.state.test_handoff_registered_files.RegisteredHandoffFileTests.test_changed_backup_manifest_is_not_accepted) ... ok
+test_code_and_wiki_references_are_retained_without_opening_their_paths (tests.state.test_handoff_registered_files.RegisteredHandoffFileTests.test_code_and_wiki_references_are_retained_without_opening_their_paths) ... ok
+test_conflicting_hashes_for_same_path_fail_before_any_file_access (tests.state.test_handoff_registered_files.RegisteredHandoffFileTests.test_conflicting_hashes_for_same_path_fail_before_any_file_access) ... ok
+test_empty_and_unicode_spelling_files_preserve_names_and_zero_size (tests.state.test_handoff_registered_files.RegisteredHandoffFileTests.test_empty_and_unicode_spelling_files_preserve_names_and_zero_size) ... ok
+test_empty_registration_does_not_scan_or_create_active_or_change_unknown_files (tests.state.test_handoff_registered_files.RegisteredHandoffFileTests.test_empty_registration_does_not_scan_or_create_active_or_change_unknown_files) ... ok
+test_every_artifact_role_is_observed (tests.state.test_handoff_registered_files.RegisteredHandoffFileTests.test_every_artifact_role_is_observed) ... ERROR
+test_hard_link_is_rejected_without_modifying_either_name (tests.state.test_handoff_registered_files.RegisteredHandoffFileTests.test_hard_link_is_rejected_without_modifying_either_name) ... ok
+test_invalid_backup_path_uses_same_boundary_as_artifact (tests.state.test_handoff_registered_files.RegisteredHandoffFileTests.test_invalid_backup_path_uses_same_boundary_as_artifact) ... ok
+test_invalid_registered_paths_fail_before_observation (tests.state.test_handoff_registered_files.RegisteredHandoffFileTests.test_invalid_registered_paths_fail_before_observation) ... ok
+test_invalid_request_does_not_open_files (tests.state.test_handoff_registered_files.RegisteredHandoffFileTests.test_invalid_request_does_not_open_files) ... ok
+test_late_error_and_interrupt_release_root_without_mutating_records (tests.state.test_handoff_registered_files.RegisteredHandoffFileTests.test_late_error_and_interrupt_release_root_without_mutating_records) ... ok
+test_later_database_registration_does_not_silently_refresh_original_snapshot (tests.state.test_handoff_registered_files.RegisteredHandoffFileTests.test_later_database_registration_does_not_silently_refresh_original_snapshot) ... ok
+test_missing_last_file_fails_without_partial_result_and_can_be_rechecked (tests.state.test_handoff_registered_files.RegisteredHandoffFileTests.test_missing_last_file_fails_without_partial_result_and_can_be_rechecked) ... ok
+test_missing_or_file_root_is_not_an_empty_success (tests.state.test_handoff_registered_files.RegisteredHandoffFileTests.test_missing_or_file_root_is_not_an_empty_success) ... ok
+test_new_content_at_removed_path_is_not_adopted_by_old_reference (tests.state.test_handoff_registered_files.RegisteredHandoffFileTests.test_new_content_at_removed_path_is_not_adopted_by_old_reference) ... ok
+test_output_is_immutable_and_order_does_not_depend_on_registration_order (tests.state.test_handoff_registered_files.RegisteredHandoffFileTests.test_output_is_immutable_and_order_does_not_depend_on_registration_order) ... ok
+test_registration_and_full_bytes_are_bound_to_unchanged_database (tests.state.test_handoff_registered_files.RegisteredHandoffFileTests.test_registration_and_full_bytes_are_bound_to_unchanged_database) ... ERROR
+test_removal_record_does_not_authorize_missing_file_in_this_observer (tests.state.test_handoff_registered_files.RegisteredHandoffFileTests.test_removal_record_does_not_authorize_missing_file_in_this_observer) ... ok
+test_retired_artifact_and_released_hold_do_not_hide_existing_file (tests.state.test_handoff_registered_files.RegisteredHandoffFileTests.test_retired_artifact_and_released_hold_do_not_hide_existing_file) ... ERROR
+test_root_identity_change_after_last_file_is_rejected (tests.state.test_handoff_registered_files.RegisteredHandoffFileTests.test_root_identity_change_after_last_file_is_rejected) ... ok
+test_root_identity_change_between_files_is_rejected (tests.state.test_handoff_registered_files.RegisteredHandoffFileTests.test_root_identity_change_between_files_is_rejected) ... ok
+test_same_bytes_in_distinct_files_are_not_deduplicated (tests.state.test_handoff_registered_files.RegisteredHandoffFileTests.test_same_bytes_in_distinct_files_are_not_deduplicated) ... ok
+test_same_path_registrations_are_read_once_and_keep_all_ids (tests.state.test_handoff_registered_files.RegisteredHandoffFileTests.test_same_path_registrations_are_read_once_and_keep_all_ids) ... ok
+test_separator_spellings_share_read_but_database_paths_are_preserved (tests.state.test_handoff_registered_files.RegisteredHandoffFileTests.test_separator_spellings_share_read_but_database_paths_are_preserved) ... ok
+test_close_error_is_not_returned_as_success (tests.state.test_handoff_file.HandoffFileTests.test_close_error_is_not_returned_as_success) ... ok
+test_creation_time_change_of_file_is_rejected (tests.state.test_handoff_file.HandoffFileTests.test_creation_time_change_of_file_is_rejected) ... ok
+test_creation_time_change_of_state_root_is_rejected (tests.state.test_handoff_file.HandoffFileTests.test_creation_time_change_of_state_root_is_rejected) ... ok
+test_entire_bytes_empty_and_multiple_buffers_without_decoding (tests.state.test_handoff_file.HandoffFileTests.test_entire_bytes_empty_and_multiple_buffers_without_decoding) ... ok
+test_existing_writer_is_busy_without_retry_or_new_files (tests.state.test_handoff_file.HandoffFileTests.test_existing_writer_is_busy_without_retry_or_new_files) ... ok
+test_file_read_failure_and_interrupt_preserve_original_and_release_handles (tests.state.test_handoff_file.HandoffFileTests.test_file_read_failure_and_interrupt_preserve_original_and_release_handles) ... ok
+test_hard_link_is_rejected_without_affecting_either_name (tests.state.test_handoff_file.HandoffFileTests.test_hard_link_is_rejected_without_affecting_either_name) ... ok
+test_invalid_missing_or_file_root_and_directory_target_are_rejected (tests.state.test_handoff_file.HandoffFileTests.test_invalid_missing_or_file_root_and_directory_target_are_rejected) ... ok
+test_invalid_relative_paths_fail_before_file_access (tests.state.test_handoff_file.HandoffFileTests.test_invalid_relative_paths_fail_before_file_access) ... ok
+test_junction_root_and_parent_are_rejected (tests.state.test_handoff_file.HandoffFileTests.test_junction_root_and_parent_are_rejected) ... ok
+test_late_hard_link_is_rejected_after_read (tests.state.test_handoff_file.HandoffFileTests.test_late_hard_link_is_rejected_after_read) ... ok
+test_late_junction_attempt_never_returns_success (tests.state.test_handoff_file.HandoffFileTests.test_late_junction_attempt_never_returns_success) ... ok
+test_later_file_edit_does_not_mutate_old_observation (tests.state.test_handoff_file.HandoffFileTests.test_later_file_edit_does_not_mutate_old_observation) ... ok
+test_live_database_and_sidecars_are_not_general_files (tests.state.test_handoff_file.HandoffFileTests.test_live_database_and_sidecars_are_not_general_files) ... ok
+test_missing_file_and_parent_are_errors_not_authorized_absence (tests.state.test_handoff_file.HandoffFileTests.test_missing_file_and_parent_are_errors_not_authorized_absence) ... ok
+test_named_backup_file_can_be_observed_without_claiming_sqlite_validation (tests.state.test_handoff_file.HandoffFileTests.test_named_backup_file_can_be_observed_without_claiming_sqlite_validation) ... ok
+test_neighbor_live_database_is_not_opened_or_changed (tests.state.test_handoff_file.HandoffFileTests.test_neighbor_live_database_is_not_opened_or_changed) ... ok
+test_other_process_cannot_write_while_observing (tests.state.test_handoff_file.HandoffFileTests.test_other_process_cannot_write_while_observing) ... ok
+test_process_exit_during_read_preserves_file_and_allows_new_observation (tests.state.test_handoff_file.HandoffFileTests.test_process_exit_during_read_preserves_file_and_allows_new_observation) ... ok
+test_same_bytes_in_different_root_keep_distinct_physical_identity (tests.state.test_handoff_file.HandoffFileTests.test_same_bytes_in_different_root_keep_distinct_physical_identity) ... ok
+test_separator_and_case_are_preserved_in_request (tests.state.test_handoff_file.HandoffFileTests.test_separator_and_case_are_preserved_in_request) ... ok
+test_write_time_change_is_rejected_even_when_bytes_are_same (tests.state.test_handoff_file.HandoffFileTests.test_write_time_change_is_rejected_even_when_bytes_are_same) ... ok
+test_wrong_observed_byte_count_is_not_a_success (tests.state.test_handoff_file.HandoffFileTests.test_wrong_observed_byte_count_is_not_a_success) ... ok
+test_all_artifact_roles_and_root_labels_survive_without_path_access (tests.state.test_handoff_references.HandoffReferenceTests.test_all_artifact_roles_and_root_labels_survive_without_path_access) ... ok
+test_backup_manifest_transition_and_released_hold_are_preserved (tests.state.test_handoff_references.HandoffReferenceTests.test_backup_manifest_transition_and_released_hold_are_preserved) ... ok
+test_changed_registration_has_new_digest_and_does_not_mutate_previous_result (tests.state.test_handoff_references.HandoffReferenceTests.test_changed_registration_has_new_digest_and_does_not_mutate_previous_result) ... ok
+test_cleanup_claim_does_not_hide_artifact_or_invent_removal (tests.state.test_handoff_references.HandoffReferenceTests.test_cleanup_claim_does_not_hide_artifact_or_invent_removal) ... ok
+test_cleanup_observation_chain_is_not_sorted_by_time_or_reduced_to_latest (tests.state.test_handoff_references.HandoffReferenceTests.test_cleanup_observation_chain_is_not_sorted_by_time_or_reduced_to_latest) ... ok
+test_default_reader_and_open_transaction_are_required (tests.state.test_handoff_references.HandoffReferenceTests.test_default_reader_and_open_transaction_are_required) ... ok
+test_duplicate_path_references_and_last_row_are_not_deduplicated (tests.state.test_handoff_references.HandoffReferenceTests.test_duplicate_path_references_and_last_row_are_not_deduplicated) ... ok
+test_empty_references_are_bound_to_same_database_without_creating_files (tests.state.test_handoff_references.HandoffReferenceTests.test_empty_references_are_bound_to_same_database_without_creating_files) ... ok
+test_multiple_file_and_active_observations_keep_original_hashes (tests.state.test_handoff_references.HandoffReferenceTests.test_multiple_file_and_active_observations_keep_original_hashes) ... ok
+test_query_failure_or_interrupt_returns_no_partial_result_and_closes_cursor (tests.state.test_handoff_references.HandoffReferenceTests.test_query_failure_or_interrupt_returns_no_partial_result_and_closes_cursor) ... ok
+test_referenced_file_edit_does_not_claim_database_digest_validates_file_bytes (tests.state.test_handoff_references.HandoffReferenceTests.test_referenced_file_edit_does_not_claim_database_digest_validates_file_bytes) ... ok
+test_retired_backup_remains_a_reference_not_an_authorized_absence (tests.state.test_handoff_references.HandoffReferenceTests.test_retired_backup_remains_a_reference_not_an_authorized_absence) ... ok
+test_returned_rows_remain_readable_and_readonly_after_connection_closes (tests.state.test_handoff_references.HandoffReferenceTests.test_returned_rows_remain_readable_and_readonly_after_connection_closes) ... ok
+test_snapshot_does_not_mix_another_connection_uncommitted_registration (tests.state.test_handoff_references.HandoffReferenceTests.test_snapshot_does_not_mix_another_connection_uncommitted_registration) ... ok
+test_temp_table_cannot_hide_registered_rows (tests.state.test_handoff_references.HandoffReferenceTests.test_temp_table_cannot_hide_registered_rows) ... ok
+test_unprepared_attempt_and_invalid_id_are_rejected (tests.state.test_handoff_references.HandoffReferenceTests.test_unprepared_attempt_and_invalid_id_are_rejected) ... ok
+test_actual_path_mismatch_rejects_and_releases (tests.test_files.FileTests.test_actual_path_mismatch_rejects_and_releases) ... ok
+test_bytes_identity_noninheritance_and_close (tests.test_files.FileTests.test_bytes_identity_noninheritance_and_close) ... ok
+test_close_failure_is_not_success_and_other_handles_are_closed (tests.test_files.FileTests.test_close_failure_is_not_success_and_other_handles_are_closed) ... ok
+test_default_stream_cannot_write (tests.test_files.FileTests.test_default_stream_cannot_write) ... ok
+test_descriptor_does_not_grant_write_access_either (tests.test_files.FileTests.test_descriptor_does_not_grant_write_access_either) ... ok
+test_directory_and_hard_links_are_not_normal_files (tests.test_files.FileTests.test_directory_and_hard_links_are_not_normal_files) ... ok
+test_exceptions_and_keyboard_interrupt_release_all_handles (tests.test_files.FileTests.test_exceptions_and_keyboard_interrupt_release_all_handles) ... ok
+test_existing_reader_prevents_exclusive_access_then_retry_works (tests.test_files.FileTests.test_existing_reader_prevents_exclusive_access_then_retry_works) ... ok
+test_existing_writable_mapping_also_blocks_shared_read_guard (tests.test_files.FileTests.test_existing_writable_mapping_also_blocks_shared_read_guard) ... ok
+test_existing_writable_mapping_prevents_exclusive_access (tests.test_files.FileTests.test_existing_writable_mapping_prevents_exclusive_access) ... ok
+test_failed_descriptor_or_stream_conversion_releases_owner_once (tests.test_files.FileTests.test_failed_descriptor_or_stream_conversion_releases_owner_once) ... ok
+test_held_file_blocks_read_write_delete_and_replace (tests.test_files.FileTests.test_held_file_blocks_read_write_delete_and_replace) ... ok
+test_information_failure_or_incomplete_path_does_not_continue (tests.test_files.FileTests.test_information_failure_or_incomplete_path_does_not_continue) ... ok
+test_junction_parent_is_rejected_and_released (tests.test_files.FileTests.test_junction_parent_is_rejected_and_released) ... ok
+test_missing_file_or_parent_is_never_created (tests.test_files.FileTests.test_missing_file_or_parent_is_never_created) ... ok
+test_new_hard_link_is_possible_but_alias_cannot_write_while_held (tests.test_files.FileTests.test_new_hard_link_is_possible_but_alias_cannot_write_while_held) ... ok
+test_open_errors_release_previously_held_parents (tests.test_files.FileTests.test_open_errors_release_previously_held_parents) ... ok
+test_other_process_is_blocked_until_context_exits (tests.test_files.FileTests.test_other_process_is_blocked_until_context_exits) ... ok
+test_parent_rename_is_blocked_but_unrelated_file_can_change (tests.test_files.FileTests.test_parent_rename_is_blocked_but_unrelated_file_can_change) ... ok
+test_process_exit_releases_handle_without_modifying_file (tests.test_files.FileTests.test_process_exit_releases_handle_without_modifying_file) ... ok
+test_readonly_file_can_be_read_without_changing_attributes (tests.test_files.FileTests.test_readonly_file_can_be_read_without_changing_attributes) ... ok
+test_relative_parent_traversal_network_device_and_stream_are_rejected (tests.test_files.FileTests.test_relative_parent_traversal_network_device_and_stream_are_rejected) ... ok
+test_shared_read_allows_readers_but_blocks_write_and_replace (tests.test_files.FileTests.test_shared_read_allows_readers_but_blocks_write_and_replace) ... ok
+test_shared_read_flag_must_be_boolean (tests.test_files.FileTests.test_shared_read_flag_must_be_boolean) ... ok
+test_actual_process_exit_before_and_after_rename (tests.test_file_rename.RenameTests.test_actual_process_exit_before_and_after_rename) ... ok
+test_both_parent_paths_are_protected_during_rename (tests.test_file_rename.RenameTests.test_both_parent_paths_are_protected_during_rename) ... ok
+test_changed_body_rejects_old_state (tests.test_file_rename.RenameTests.test_changed_body_rejects_old_state) ... ok
+test_close_failure_after_rename_keeps_actual_file (tests.test_file_rename.RenameTests.test_close_failure_after_rename_keeps_actual_file) ... ok
+test_destination_directory_is_preserved (tests.test_file_rename.RenameTests.test_destination_directory_is_preserved) ... ok
+test_destination_file_is_never_overwritten_even_with_same_bytes (tests.test_file_rename.RenameTests.test_destination_file_is_never_overwritten_even_with_same_bytes) ... ok
+test_destination_junction_parent_is_rejected (tests.test_file_rename.RenameTests.test_destination_junction_parent_is_rejected) ... ok
+test_empty_parent_is_protected_without_child_file_handle (tests.test_file_rename.RenameTests.test_empty_parent_is_protected_without_child_file_handle) ... ok
+test_existing_alias_as_destination_is_not_overwritten (tests.test_file_rename.RenameTests.test_existing_alias_as_destination_is_not_overwritten) ... ok
+test_interruption_before_and_after_native_rename_preserves_actual_result (tests.test_file_rename.RenameTests.test_interruption_before_and_after_native_rename_preserves_actual_result) ... ok
+test_invalid_destination_paths_do_not_change_source (tests.test_file_rename.RenameTests.test_invalid_destination_paths_do_not_change_source) ... ok
+test_invalid_rename_flag_and_missing_state_have_no_effect (tests.test_file_rename.RenameTests.test_invalid_rename_flag_and_missing_state_have_no_effect) ... ok
+test_late_destination_alias_keeps_same_file_identity_and_data (tests.test_file_rename.RenameTests.test_late_destination_alias_keeps_same_file_identity_and_data) ... ok
+test_late_destination_creation_by_other_process_is_preserved (tests.test_file_rename.RenameTests.test_late_destination_creation_by_other_process_is_preserved) ... ok
+test_late_destination_junction_does_not_redirect_rename (tests.test_file_rename.RenameTests.test_late_destination_junction_does_not_redirect_rename) ... ok
+test_late_hard_link_retains_original_bytes_after_rename_and_new_file (tests.test_file_rename.RenameTests.test_late_hard_link_retains_original_bytes_after_rename_and_new_file) ... ok
+test_missing_destination_parent_is_not_created (tests.test_file_rename.RenameTests.test_missing_destination_parent_is_not_created) ... ok
+test_normal_read_handle_cannot_rename (tests.test_file_rename.RenameTests.test_normal_read_handle_cannot_rename) ... ok
+test_postcheck_failure_keeps_moved_file_without_automatic_rollback (tests.test_file_rename.RenameTests.test_postcheck_failure_keeps_moved_file_without_automatic_rollback) ... ok
+test_rename_access_does_not_grant_data_write (tests.test_file_rename.RenameTests.test_rename_access_does_not_grant_data_write) ... ok
+test_rename_api_failure_preserves_files_and_releases_parents (tests.test_file_rename.RenameTests.test_rename_api_failure_preserves_files_and_releases_parents) ... ok
+test_rename_preserves_attributes_stream_and_security (tests.test_file_rename.RenameTests.test_rename_preserves_attributes_stream_and_security) ... ok
+test_rename_preserves_file_and_open_stream (tests.test_file_rename.RenameTests.test_rename_preserves_file_and_open_stream) ... ok
+test_replaced_file_with_same_body_rejects_old_identity (tests.test_file_rename.RenameTests.test_replaced_file_with_same_body_rejects_old_identity) ... ok
+test_same_volume_other_folder_rename_and_return (tests.test_file_rename.RenameTests.test_same_volume_other_folder_rename_and_return) ... ok
+test_source_and_destination_must_differ (tests.test_file_rename.RenameTests.test_source_and_destination_must_differ) ... ok
+test_state_hashes_whole_file_and_preserves_position (tests.test_file_rename.RenameTests.test_state_hashes_whole_file_and_preserves_position) ... ok
+test_changed_identity_is_rejected_before_consumption (tests.platforms.windows.test_database_creation.DatabaseCreationTests.test_changed_identity_is_rejected_before_consumption) ... ok
+test_creation_time_change_after_use_is_detected_before_success (tests.platforms.windows.test_database_creation.DatabaseCreationTests.test_creation_time_change_after_use_is_detected_before_success) ... ok
+test_dirty_reservation_is_rejected_and_cannot_be_retried (tests.platforms.windows.test_database_creation.DatabaseCreationTests.test_dirty_reservation_is_rejected_and_cannot_be_retried) ... ok
+test_existing_empty_text_database_and_directory_are_preserved (tests.platforms.windows.test_database_creation.DatabaseCreationTests.test_existing_empty_text_database_and_directory_are_preserved) ... ok
+test_existing_hardlink_is_not_opened (tests.platforms.windows.test_database_creation.DatabaseCreationTests.test_existing_hardlink_is_not_opened) ... ok
+test_initialization_rollback_leaves_no_ready_record (tests.platforms.windows.test_database_creation.DatabaseCreationTests.test_initialization_rollback_leaves_no_ready_record) ... ok
+test_interrupt_preserves_file_and_releases_guard (tests.platforms.windows.test_database_creation.DatabaseCreationTests.test_interrupt_preserves_file_and_releases_guard) ... ok
+test_late_hardlink_is_detected_and_both_names_preserved (tests.platforms.windows.test_database_creation.DatabaseCreationTests.test_late_hardlink_is_detected_and_both_names_preserved) ... ok
+test_late_hardlink_is_rejected_before_consumption (tests.platforms.windows.test_database_creation.DatabaseCreationTests.test_late_hardlink_is_rejected_before_consumption) ... ok
+test_late_parent_junction_does_not_create_database_outside (tests.platforms.windows.test_database_creation.DatabaseCreationTests.test_late_parent_junction_does_not_create_database_outside) ... ok
+test_missing_parent_and_invalid_location_do_not_create_files (tests.platforms.windows.test_database_creation.DatabaseCreationTests.test_missing_parent_and_invalid_location_do_not_create_files) ... ok
+test_new_file_is_not_a_ready_database (tests.platforms.windows.test_database_creation.DatabaseCreationTests.test_new_file_is_not_a_ready_database) ... ok
+test_ordinary_candidate_still_blocks_other_io (tests.platforms.windows.test_database_creation.DatabaseCreationTests.test_ordinary_candidate_still_blocks_other_io) ... ok
+test_process_exit_before_setup_before_commit_and_after_commit (tests.platforms.windows.test_database_creation.DatabaseCreationTests.test_process_exit_before_setup_before_commit_and_after_commit) ... ok
+test_reservation_expires_even_when_protection_close_reports_failure (tests.platforms.windows.test_database_creation.DatabaseCreationTests.test_reservation_expires_even_when_protection_close_reports_failure) ... ok
+test_reservation_identity_is_available_before_initialization (tests.platforms.windows.test_database_creation.DatabaseCreationTests.test_reservation_identity_is_available_before_initialization) ... ok
+test_second_creator_cannot_reopen_reserved_file (tests.platforms.windows.test_database_creation.DatabaseCreationTests.test_second_creator_cannot_reopen_reserved_file) ... ok
+test_separate_process_cannot_rename_delete_or_replace (tests.platforms.windows.test_database_creation.DatabaseCreationTests.test_separate_process_cannot_rename_delete_or_replace) ... ok
+test_sqlite_initialization_and_existing_transaction_share_guard (tests.platforms.windows.test_database_creation.DatabaseCreationTests.test_sqlite_initialization_and_existing_transaction_share_guard) ... ok
+test_sqlite_writer_lock_rejects_other_process (tests.platforms.windows.test_database_creation.DatabaseCreationTests.test_sqlite_writer_lock_rejects_other_process) ... ok
+test_unused_reservation_expires_on_normal_or_interrupted_exit (tests.platforms.windows.test_database_creation.DatabaseCreationTests.test_unused_reservation_expires_on_normal_or_interrupted_exit) ... ok
+test_abrupt_process_exit_during_copy_preserves_source_and_remaining_files (tests.state.test_backup.DatabaseBackupTests.test_abrupt_process_exit_during_copy_preserves_source_and_remaining_files) ... ok
+test_backup_owns_target_transaction_and_keeps_shared_connection_settings (tests.state.test_backup.DatabaseBackupTests.test_backup_owns_target_transaction_and_keeps_shared_connection_settings) ... ok
+test_changed_schema_and_rows_are_detected_even_with_valid_integrity (tests.state.test_backup.DatabaseBackupTests.test_changed_schema_and_rows_are_detected_even_with_valid_integrity) ... ok
+test_check_violation_not_seen_by_readonly_source_is_rejected_in_new_copy (tests.state.test_backup.DatabaseBackupTests.test_check_violation_not_seen_by_readonly_source_is_rejected_in_new_copy) ... ok
+test_completed_target_is_not_overwritten_on_retry (tests.state.test_backup.DatabaseBackupTests.test_completed_target_is_not_overwritten_on_retry) ... ok
+test_current_version_without_database_identity_does_not_create_target (tests.state.test_backup.DatabaseBackupTests.test_current_version_without_database_identity_does_not_create_target) ... ok
+test_directory_target_is_not_replaced (tests.state.test_backup.DatabaseBackupTests.test_directory_target_is_not_replaced) ... ok
+test_empty_or_broken_source_is_not_repaired (tests.state.test_backup.DatabaseBackupTests.test_empty_or_broken_source_is_not_repaired) ... ok
+test_existing_target_even_when_empty_is_not_reused (tests.state.test_backup.DatabaseBackupTests.test_existing_target_even_when_empty_is_not_reused) ... ok
+test_failure_after_copy_does_not_mean_the_copy_can_be_overwritten (tests.state.test_backup.DatabaseBackupTests.test_failure_after_copy_does_not_mean_the_copy_can_be_overwritten) ... ok
+test_foreign_key_damage_is_not_certified_as_a_valid_copy (tests.state.test_backup.DatabaseBackupTests.test_foreign_key_damage_is_not_certified_as_a_valid_copy) ... ok
+test_full_records_and_cancelled_decision_survive_reopen (tests.state.test_backup.DatabaseBackupTests.test_full_records_and_cancelled_decision_survive_reopen) ... ok
+test_hard_link_source_and_target_preserve_all_files (tests.state.test_backup.DatabaseBackupTests.test_hard_link_source_and_target_preserve_all_files) ... ok
+test_mid_backup_error_and_interrupt_preserve_source_and_reject_retry (tests.state.test_backup.DatabaseBackupTests.test_mid_backup_error_and_interrupt_preserve_source_and_reject_retry) ... ok
+test_missing_source_or_destination_parent_is_not_created (tests.state.test_backup.DatabaseBackupTests.test_missing_source_or_destination_parent_is_not_created) ... ok
+test_new_process_can_inspect_complete_copy_without_original_connection (tests.state.test_backup.DatabaseBackupTests.test_new_process_can_inspect_complete_copy_without_original_connection) ... ok
+test_other_database_identity_is_rejected_before_target_creation (tests.state.test_backup.DatabaseBackupTests.test_other_database_identity_is_rejected_before_target_creation) ... ok
+test_path_types_and_relative_target_are_rejected (tests.state.test_backup.DatabaseBackupTests.test_path_types_and_relative_target_are_rejected) ... ok
+test_prepared_handoff_and_artifact_references_are_copied_without_activation (tests.state.test_backup.DatabaseBackupTests.test_prepared_handoff_and_artifact_references_are_copied_without_activation) ... ok
+test_quoted_names_and_composite_primary_key_are_preserved (tests.state.test_backup.DatabaseBackupTests.test_quoted_names_and_composite_primary_key_are_preserved) ... ok
+test_same_source_and_target_is_not_overwritten (tests.state.test_backup.DatabaseBackupTests.test_same_source_and_target_is_not_overwritten) ... ok
+test_source_and_target_names_remain_protected_during_copy (tests.state.test_backup.DatabaseBackupTests.test_source_and_target_names_remain_protected_during_copy) ... ok
+test_source_or_target_close_error_is_not_reported_as_success (tests.state.test_backup.DatabaseBackupTests.test_source_or_target_close_error_is_not_reported_as_success) ... ok
+test_source_write_lock_stops_before_target_creation (tests.state.test_backup.DatabaseBackupTests.test_source_write_lock_stops_before_target_creation) ... ok
+test_target_sqlite_reader_reports_busy_without_hidden_retry (tests.state.test_backup.DatabaseBackupTests.test_target_sqlite_reader_reports_busy_without_hidden_retry) ... ok
+test_unsupported_format_does_not_create_target (tests.state.test_backup.DatabaseBackupTests.test_unsupported_format_does_not_create_target) ... ok
+test_wal_source_is_not_converted (tests.state.test_backup.DatabaseBackupTests.test_wal_source_is_not_converted) ... ok
+test_bad_source_preserves_and_consumes_the_reserved_target (tests.state.test_reserved_backup.ReservedBackupTests.test_bad_source_preserves_and_consumes_the_reserved_target) ... ok
+test_closed_target_replaced_at_same_path_is_preserved (tests.state.test_reserved_backup.ReservedBackupTests.test_closed_target_replaced_at_same_path_is_preserved) ... ok
+test_closed_unused_target_is_not_reopened_even_if_still_empty (tests.state.test_reserved_backup.ReservedBackupTests.test_closed_unused_target_is_not_reopened_even_if_still_empty) ... ok
+test_copy_failure_or_interrupt_preserves_preparation_and_disallows_retry (tests.state.test_reserved_backup.ReservedBackupTests.test_copy_failure_or_interrupt_preserves_preparation_and_disallows_retry) ... ok
+test_copy_mismatch_preserves_both_files_and_keeps_target_inactive (tests.state.test_reserved_backup.ReservedBackupTests.test_copy_mismatch_preserves_both_files_and_keeps_target_inactive) ... ok
+test_dirty_live_target_is_not_overwritten (tests.state.test_reserved_backup.ReservedBackupTests.test_dirty_live_target_is_not_overwritten) ... ok
+test_open_source_preparation_transaction_is_not_copied_or_retried (tests.state.test_reserved_backup.ReservedBackupTests.test_open_source_preparation_transaction_is_not_copied_or_retried) ... ok
+test_original_standalone_copy_does_not_adopt_reserved_empty_file (tests.state.test_reserved_backup.ReservedBackupTests.test_original_standalone_copy_does_not_adopt_reserved_empty_file) ... ok
+test_plain_existing_empty_path_cannot_stand_in_for_reservation (tests.state.test_reserved_backup.ReservedBackupTests.test_plain_existing_empty_path_cannot_stand_in_for_reservation) ... ok
+test_process_exit_after_reservation_preparation_and_copy_preserves_evidence (tests.state.test_reserved_backup.ReservedBackupTests.test_process_exit_after_reservation_preparation_and_copy_preserves_evidence) ... ok
+test_same_live_target_cannot_be_copied_twice (tests.state.test_reserved_backup.ReservedBackupTests.test_same_live_target_cannot_be_copied_twice) ... ok
+test_target_identity_is_recorded_before_copy_and_preserved_after_reopen (tests.state.test_reserved_backup.ReservedBackupTests.test_target_identity_is_recorded_before_copy_and_preserved_after_reopen) ... ok
+
+======================================================================
+ERROR: test_every_artifact_role_is_observed (tests.state.test_handoff_registered_files.RegisteredHandoffFileTests.test_every_artifact_role_is_observed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<code>\oneploom\state\database.py", line 151, in _open_transaction
+    yield connection
+  File "<code>\oneploom\state\database.py", line 83, in transaction
+    yield connection
+  File "<code>\tests\state\test_handoff_registered_files.py", line 54, in artifact
+    db.execute("INSERT INTO artifacts VALUES(?,'plan-a',?,?,?,?,?)",
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               (identifier, attempt, role, root, path, digest))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.IntegrityError: 원문 사본에는 적용 또는 복원 시도가 필요합니다
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<code>\tests\state\test_handoff_registered_files.py", line 188, in test_every_artifact_role_is_observed
+    self.artifact(role, path, self.write(path), role=role)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<code>\tests\state\test_handoff_registered_files.py", line 53, in artifact
+    with self.tx(write=True) as db:
+         ~~~~~~~^^^^^^^^^^^^
+  File "<python>\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "<code>\oneploom\state\database.py", line 81, in transaction
+    with _open_transaction(path, write=write) as connection:
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "<python>\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "<code>\oneploom\state\database.py", line 171, in _open_transaction
+    raise Problem("state_constraint_failed", "저장 기록의 참조 또는 제약조건이 맞지 않아 이번 묶음을 저장하지 못했습니다.") from error
+oneploom.errors.Problem: 저장 기록의 참조 또는 제약조건이 맞지 않아 이번 묶음을 저장하지 못했습니다.
+
+======================================================================
+ERROR: test_registration_and_full_bytes_are_bound_to_unchanged_database (tests.state.test_handoff_registered_files.RegisteredHandoffFileTests.test_registration_and_full_bytes_are_bound_to_unchanged_database)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<code>\oneploom\state\database.py", line 151, in _open_transaction
+    yield connection
+  File "<code>\oneploom\state\database.py", line 83, in transaction
+    yield connection
+  File "<code>\tests\state\test_handoff_registered_files.py", line 54, in artifact
+    db.execute("INSERT INTO artifacts VALUES(?,'plan-a',?,?,?,?,?)",
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               (identifier, attempt, role, root, path, digest))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.IntegrityError: 검사 자료에는 검증 시도가 필요합니다
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<code>\tests\state\test_handoff_registered_files.py", line 88, in test_registration_and_full_bytes_are_bound_to_unchanged_database
+    self.artifact("log", "runs/log.txt", digest, role="log")
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<code>\tests\state\test_handoff_registered_files.py", line 53, in artifact
+    with self.tx(write=True) as db:
+         ~~~~~~~^^^^^^^^^^^^
+  File "<python>\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "<code>\oneploom\state\database.py", line 81, in transaction
+    with _open_transaction(path, write=write) as connection:
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "<python>\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "<code>\oneploom\state\database.py", line 171, in _open_transaction
+    raise Problem("state_constraint_failed", "저장 기록의 참조 또는 제약조건이 맞지 않아 이번 묶음을 저장하지 못했습니다.") from error
+oneploom.errors.Problem: 저장 기록의 참조 또는 제약조건이 맞지 않아 이번 묶음을 저장하지 못했습니다.
+
+======================================================================
+ERROR: test_retired_artifact_and_released_hold_do_not_hide_existing_file (tests.state.test_handoff_registered_files.RegisteredHandoffFileTests.test_retired_artifact_and_released_hold_do_not_hide_existing_file)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<code>\oneploom\state\database.py", line 151, in _open_transaction
+    yield connection
+  File "<code>\oneploom\state\database.py", line 83, in transaction
+    yield connection
+  File "<code>\tests\state\test_handoff_registered_files.py", line 237, in test_retired_artifact_and_released_hold_do_not_hide_existing_file
+    db.execute("INSERT INTO resource_holds VALUES('hold-a','task-a','one',NULL,'fixture','now','later','finished')")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.IntegrityError: 보호할 의존을 먼저 등록해야 합니다
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<code>\tests\state\test_handoff_registered_files.py", line 236, in test_retired_artifact_and_released_hold_do_not_hide_existing_file
+    with self.tx(write=True) as db:
+         ~~~~~~~^^^^^^^^^^^^
+  File "<python>\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "<code>\oneploom\state\database.py", line 81, in transaction
+    with _open_transaction(path, write=write) as connection:
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "<python>\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "<code>\oneploom\state\database.py", line 171, in _open_transaction
+    raise Problem("state_constraint_failed", "저장 기록의 참조 또는 제약조건이 맞지 않아 이번 묶음을 저장하지 못했습니다.") from error
+oneploom.errors.Problem: 저장 기록의 참조 또는 제약조건이 맞지 않아 이번 묶음을 저장하지 못했습니다.
+
+----------------------------------------------------------------------
+Ran 179 tests in 10.950s
+
+FAILED (errors=3)
