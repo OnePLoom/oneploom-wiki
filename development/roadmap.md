@@ -2,7 +2,7 @@
 
 ## 현재 위치
 
-최신 보완은 [등록 파일의 DB 참조와 실제 본문 대조](../evidence/experiments/recovery/2026-12-05_20-22-27-handoff-registered-files.md)다. state 자료와 백업 목록 파일의 실제 해시를 등록 내용에 대조하고, 같은 파일의 여러 참조와 경로 관측을 보존한다. Windows 전체742개를 확인했다. [단일 파일 관측](../evidence/experiments/recovery/2026-12-05_18-56-25-handoff-file-observation.md)과 [DB 참조 조회](../evidence/experiments/recovery/2026-12-05_01-35-39-handoff-references.md)를 연결한 범위이며 전체 목록/백업 내부 해석/필수 의존/허용된 부재/복사/보안 속성/활성화 및 CLI는 후속이다.
+최신 보완은 [백업 목록 내부 사본 대조](../evidence/experiments/recovery/2026-12-05_20-55-52-backup-manifest.md)다. 등록된 목록과 실제 DB/원문 사본의 크기/해시, 명시된 범위와 오류 처리를 연결했고 Windows782개를 확인했다. 앞선 [등록 파일 대조](../evidence/experiments/recovery/2026-12-05_20-22-27-handoff-registered-files.md)를 유지한다. 현재 의존/허용된 부재, active/미등록 자료/목적지 충돌과 전체 복사/보안 속성/활성화 및 CLI는 후속이다.
 
 앞선 [새 DB 확보와 준비 기록의 사본 연결](../evidence/experiments/recovery/2026-12-04_23-31-44-database-reservation.md)과 [DB 내용 순회와 인계 지문](../evidence/experiments/recovery/2026-12-04_21-41-52-database-content.md)의 전체 내용/보호 수명 기준은 유지한다.
 
