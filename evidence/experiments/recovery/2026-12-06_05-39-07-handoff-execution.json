@@ -1,0 +1,46 @@
+{
+  "work_date": "2026-12-06",
+  "scope": "internal initial handoff execution",
+  "windows": {
+    "tests": 1095,
+    "returncode": 0,
+    "elapsed_seconds": 180.259,
+    "input_count": 122,
+    "inputs_unchanged": true
+  },
+  "targeted": {
+    "tests": 32,
+    "returncode": 0
+  },
+  "process_exit_points": [
+    "after receipt commit",
+    "after source release commit",
+    "after activation commit"
+  ],
+  "preserved": [
+    "source files",
+    "unowned targets",
+    "partial database",
+    "later active state changes"
+  ],
+  "rejected": [
+    "unregistered contents",
+    "alternate data stream",
+    "readonly metadata",
+    "expanded child access",
+    "metadata unavailable"
+  ],
+  "not_verified": [
+    "product CLI/TUI end to end",
+    "fresh host account setup",
+    "other login accounts",
+    "enterprise policy transformation"
+  ],
+  "schema_version": 1,
+  "ai_requests": 0,
+  "earlier_failures": [
+    "fixture column absent",
+    "automatic inheritance marker difference",
+    "fixture maintenance plan mismatch"
+  ]
+}

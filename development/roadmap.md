@@ -1,6 +1,8 @@
 # 개발 순서와 완료 상태
 
-[새 내부 상태의 접근 정책](../evidence/experiments/recovery/2026-12-06_04-17-03-handoff-access-policy.md)을 최초 보존 폴더 생성에 연결했다. Windows 전체1,079개가 통과했다. 보호 폴더에 대한 Codex 비AI 접근은 실행 방식별 차이를 확인했으며, 현재 elevated와 최종 인계/CLI 연결은 미완료다.
+최신 구현: [최초 기록의 실제 인계와 중단 재개](../evidence/experiments/recovery/2026-12-06_05-39-07-handoff-execution.md). 준비한 원본과 새 대상의 보호/전체 복사/수신/활성화를 조합하고 중단을 재개한다. Windows 전체 1,095개 통과. 이후 변경 보존을 확인했으며 사용자 명령/Codex 전체 연결은 후속이다.
+
+[새 내부 상태의 접근 정책](../evidence/experiments/recovery/2026-12-06_04-17-03-handoff-access-policy.md)을 최초 보존 폴더 생성에 연결했다. Windows 전체1,079개가 통과했다. 보호 폴더에 대한 Codex 비AI 접근은 실행 방식별 차이를 확인했으며, 기존 elevated 환경에서 문서/DB 수정과 저장 후 재조회, 후속 쓰기 거부도 통과했다. 최종 인계, 제품 CLI 연결과 TUI 경로는 미완료다.
 
 [Codex 설치 발견](../evidence/experiments/runtime/2026-12-06_03-16-30-codex-discovery.md)을 독립 내부 기능으로 구현했다. Windows 전체1063개와 현재 npm 설치의 도움말/버전3조회가 성공했다. 전체 시작/재개, 권한 연결과 독립 설치의 실제 실행은 남아 있다. 최초 상태 인계는 2026-12-06에 기존 사용자 파일 보존과 새 내부 상태 보호를 구분한 A안을 채택했다. 아래 부분 구현과 전체 인계 완료를 구분한다.
 

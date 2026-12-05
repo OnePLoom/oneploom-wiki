@@ -186,7 +186,11 @@ DB 참조 조회와 단일 파일 읽기 사이에 실제 등록 해시 대조�
 
 [Codex 공식 설명](https://learn.chatgpt.com/docs/windows/windows-sandbox)은 Windows 실행 방식별 격리를 구별한다. 0.174.0의 [Windows 실행 소스](https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/windows-sandbox-rs/src/unified_exec/mod.rs), [권한 준비](https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/windows-sandbox-rs/src/spawn_prep.rs)와 [capability 처리](https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/windows-sandbox-rs/src/cap.rs)를 실제 설치본과 대조했다. 프로젝트 부모의 허용이 명시적으로 보호한 자식 폴더에 항상 적용된다고 가정하지 않는다. 호스트 권한은 공식 실행 입력으로 전달하고 버전별 실제 동작을 확인해야 한다. 공개 코드는 Apache-2.0의 참고 근거로 조회했으며 제품에 복제하지 않았다.
 
-현재 내부 폴더 생성과 합성 파일의 비AI 호스트 관측은 [실행 결과](../../evidence/experiments/recovery/2026-12-06_04-17-03-handoff-access-policy.md)에 구분한다. elevated의 별도 계정 준비, TUI의 실제 도구 호출, 다른 로그인 계정과 조직 정책은 미검증이다. 모든 Windows 사용자 허용, 전역 설정 수정이나 호스트 실행 방식 강제 변경으로 이 미확인을 우회하지 않는다.
+현재 내부 폴더 생성과 합성 파일의 비AI 호스트 관측은 [실행 결과](../../evidence/experiments/recovery/2026-12-06_04-17-03-handoff-access-policy.md)에 구분한다. 기존 준비를 재사용한 elevated에서 문서 수정/파일 교체/DB 저장 후 별도 프로세스 재조회와 읽기 전용 실행의 쓰기 거부를 확인했다. 호스트가 실행용 ACL을 추가하므로 생성 시 정책과 호스트 사용 후 정책을 구별해야 한다. elevated의 최초 계정 준비/갱신, TUI의 실제 도구 호출, 다른 로그인 계정과 조직 정책은 미검증이다. 모든 Windows 사용자 허용, 전역 설정 수정이나 호스트 실행 방식 강제 변경으로 이 미확인을 우회하지 않는다.
+
+## 실제 인계 실행의 조합
+
+단계마다 따로 성공을 보고하는 대신 하나의 `handoff_state` 호출이 실제 운영 가능한 대상까지 진행한다. 호출 중 종료되면 기존 준비/수신/확인 기록과 실제 파일을 대조해 남은 단계만 진행한다. 이미 활성화한 상태는 과거 본문으로 재검사하거나 덮지 않는다. 특수 자료를 생략하지 않는 검사와 실제 Windows 프로세스 종료 결과는 [전체 흐름 검증](../../evidence/experiments/recovery/2026-12-06_05-39-07-handoff-execution.md)에 둔다. 최초 생성과 준비 저장 사이에 남은 미소유 자료는 자동 재사용하지 않는 기존 보존 경계를 유지한다. 사용자 명령의 대상 선택과 승인/제외는 상위 책임으로 남긴다.
 
 ## 파일 등록만으로 인계를 끝내지 않는 이유
 
