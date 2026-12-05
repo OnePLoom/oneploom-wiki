@@ -12,7 +12,7 @@
 
 현재 `state/database.py`는 DB 식별, 실행 조건과 트랜잭션 수명을 맡는다. `state/initialization.py`는 이를 이용해 제품 SQL과 첫 작업/계획을 함께 생성한다. Windows의 새 파일 확보는 `platforms/windows/files.py`에 두며 DB 기반은 계획 저장이나 초기화 모듈을 역으로 불러오지 않는다. 현용 프로젝트 연결 조회는 `projects/store.py`가 받은 트랜잭션에서 수행하며 `projects/config.py`의 값 검사를 재사용한다. 이 조회 모듈은 실제 WIKI 확인이나 DB 초기화를 호출하지 않는다. 분리 전 `storage.py`와 `connection_store.py`의 기록은 당시 구현 위치다.
 
-최초 생성기는 고정한 제품 패키지의 `state/sql/`에서 SQL 세 파일을 읽는다. [Python 표준 패키지 리소스 API](https://docs.python.org/3.13/library/importlib.resources.html)를 사용하며 현재 작업 폴더나 사용자 입력을 SQL 탐색 기준으로 삼지 않는다. 세 파일을 모두 읽고 해독한 뒤 새 DB를 확보하므로 누락/접근/UTF-8 오류가 빈 DB를 남기지 않는다. 패키지에 SQL이 실제 포함되는지는 후속 빌드/설치 검사에서 별도로 확인한다.
+최초 생성기는 고정한 제품 패키지의 `state/sql/`에서 SQL 네 파일을 읽는다. [Python 표준 패키지 리소스 API](https://docs.python.org/3.13/library/importlib.resources.html)를 사용하며 현재 작업 폴더나 사용자 입력을 SQL 탐색 기준으로 삼지 않는다. 네 파일을 모두 읽고 해독한 뒤 새 DB를 확보하므로 누락/접근/UTF-8 오류가 빈 DB를 남기지 않는다. 패키지에 SQL이 실제 포함되는지는 후속 빌드/설치 검사에서 별도로 확인한다.
 
 다른 기능의 기존 DB 접근은 `state.database.transaction`, 최초 생성은 `state.initialization.initialize_database`를 사용한다. `_state_path`, `_check_identity`, `_check_runtime`, `_check_request`, `_open_transaction`은 state 내부 조합용이며 일반 저장에서 앞선 확인을 건너뛰는 대체 진입점으로 사용하지 않는다. [내부 함수의 호출 경계](../../discussions/development/package-layout.md#호출%20경계와%20내부%20함수%20이름)를 따른다.
 
@@ -814,7 +814,7 @@ DB의 `schema_version`은 기존 메타데이터 한 곳에서 관리한다. SQL
 
 ## DDL과 저장 코드의 경계
 
-코드 저장소의 `oneploom/state/sql/schema.sql`이 공통 테이블, 제약, view와 트리거의 현재 원본이다. 최초 생성기는 `connection.sql`, `plan_decisions.sql`과 함께 적용한다. [이전 설계 SQL](schema.sql)은 과거 예비 검사와 비교를 재현하기 위한 고정 입력이며 이후 제품 변경을 양쪽에 중복 반영하지 않는다. 제품도 기존 state.db에 이 생성 SQL을 실행하는 마이그레이션 경로로 사용하지 않는다. 저장 관계를 만들었다는 사실과 설치/갱신/복원의 의미 검증 및 실제 기능 구현은 구분한다.
+코드 저장소의 `oneploom/state/sql/schema.sql`이 공통 테이블, 제약, view와 트리거의 현재 원본이다. 최초 생성기는 `connection.sql`, `plan_decisions.sql`, `repair.sql`과 함께 적용한다. [이전 설계 SQL](schema.sql)은 과거 예비 검사와 비교를 재현하기 위한 고정 입력이며 이후 제품 변경을 양쪽에 중복 반영하지 않는다. 제품도 기존 state.db에 이 생성 SQL을 실행하는 마이그레이션 경로로 사용하지 않는다. 저장 관계를 만들었다는 사실과 설치/갱신/복원의 의미 검증 및 실제 기능 구현은 구분한다.
 
 별도 DB 서버, ORM, 별도 JSON 확장 설치나 추가 AI 호출은 요구하지 않는다. 연결 관측 제약은 SQLite에 포함된 JSON 함수를 사용하며 실제 Windows 검증 조합에서도 확인했다. 다른 SQLite 빌드의 지원을 추정하지 않는다. 보통 개발 대화마다 이 모든 테이블을 조회하거나 쓰는 구조도 아니다. 기존 [조건부 기록 시점 — 「기록이 필요한 때와 비용」](records.md)을 그대로 따른다.
 
