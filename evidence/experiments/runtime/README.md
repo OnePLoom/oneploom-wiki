@@ -2,6 +2,8 @@
 
 개별 관측의 범위와 공개 한계를 각 문서에서 확인한다.
 
+- [내부 WIKI의 첫 로컬 준비](2026-12-06_07-13-00-internal-wiki-setup.md)
+
 - [외부 WIKI 연결 명령과 중단 재개](2026-12-06_05-56-52-connection-command.md)
 
 - [설치 발견과 npm 실제 조회](2026-12-06_03-16-30-codex-discovery.md)

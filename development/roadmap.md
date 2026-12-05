@@ -1,20 +1,18 @@
 # 개발 순서와 완료 상태
 
-최신 구현: [최초 기록의 실제 인계와 중단 재개](../evidence/experiments/recovery/2026-12-06_05-39-07-handoff-execution.md). 준비한 원본과 새 대상의 보호/전체 복사/수신/활성화를 조합하고 중단을 재개한다. Windows 전체 1,095개 통과. 이후 변경 보존을 확인했으며 사용자 명령/Codex 전체 연결은 후속이다.
-
-[새 내부 상태의 접근 정책](../evidence/experiments/recovery/2026-12-06_04-17-03-handoff-access-policy.md)을 최초 보존 폴더 생성에 연결했다. Windows 전체1,079개가 통과했다. 보호 폴더에 대한 Codex 비AI 접근은 실행 방식별 차이를 확인했으며, 기존 elevated 환경에서 문서/DB 수정과 저장 후 재조회, 후속 쓰기 거부도 통과했다. 최종 인계, 제품 CLI 연결과 TUI 경로는 미완료다.
-
-[Codex 설치 발견](../evidence/experiments/runtime/2026-12-06_03-16-30-codex-discovery.md)을 독립 내부 기능으로 구현했다. Windows 전체1063개와 현재 npm 설치의 도움말/버전3조회가 성공했다. 전체 시작/재개, 권한 연결과 독립 설치의 실제 실행은 남아 있다. 최초 상태 인계는 2026-12-06에 기존 사용자 파일 보존과 새 내부 상태 보호를 구분한 A안을 채택했다. 아래 부분 구현과 전체 인계 완료를 구분한다.
-
-앞선 완료는 [일반 파일 본문 인계와 진행 기록](../evidence/experiments/recovery/2026-12-06_02-50-24-handoff-file-progress.md)이다. 같은 인계 행의 생성/검증을 실제 파일 복사와 연결했고, 완성 사본 재사용과 부분 파일 보존을 포함한 Windows전체1032개가 통과했다. 권한/추가 스트림, 최종 인계/정리 부재와 CLI/Codex 연결은 남아 있다.
-
-현재 [인계 수신 파일의 보존](../evidence/experiments/recovery/2026-12-06_01-54-19-handoff-receipt.md)을 연결했다. 수신 당시 실제 파일 관측을 같은 DB에 보존하고 원본 확인/활성화에서 다시 대조하며 Windows전체975개가 통과했다. 전체 파일 인계 실행/정리 부재와 CLI/Codex 연결은 남아 있다. 이어서 [준비된 DB 사본의 중단 재개](../evidence/experiments/recovery/2026-12-06_02-22-50-handoff-copy-resume.md)를 내부 함수로 연결했다. 원본 준비 뒤 남은 같은 빈 후보만 이어 복사하고 완료 사본은 읽어 대조한다. 실제 Windows999개/신규24개 통과. 일반 파일 전체 인계와 사용자 명령/Codex 실행은 후속이다.
-
-현재 실행 인계: [Codex 시작/재개 검증](../evidence/experiments/runtime/2026-12-06_06-19-12-codex-launch.md)의 범위에서 개발 CLI가 현재 Codex를 실행한다. 전체1,174개 뒤 영향86개를 재검사했고 인증 화면/취소를 확인했다. 인증 이후 사용, 저장 권한 재사용과 내부 WIKI 첫 준비는 남아 있다. 아래 이전 단계의 미구현 표기는 당시 상태로 읽는다.
-
 ## 현재 위치
 
-외부 WIKI 연결의 사용자 명령을 준비/확인/저장/최초 인계/중단 재개까지 연결했다. [연결 명령 검증](../evidence/experiments/runtime/2026-12-06_05-56-52-connection-command.md)에서 Windows CLI의 실제 저장과 재조회, 원문/이력 보존을 확인한다. 같은 issue8에서 이어갈 일은 Codex 실행/권한 조건과 내부 WIKI의 최초 준비, 기능 전체 검증 및 PR이다. 아직 제품 실행 전체의 완료가 아니다.
+같은 [프로젝트별 WIKI 연결과 Codex 시작 이슈](https://github.com/OnePLoom/oneploom/issues/8)에서 다음 범위를 구현했다.
+
+| 기능 | 현재 근거 | 남은 경계 |
+| --- | --- | --- |
+| 내부/외부 WIKI 연결 | [외부 연결](../evidence/experiments/runtime/2026-12-06_05-56-52-connection-command.md), [내부 첫 준비](../evidence/experiments/runtime/2026-12-06_07-13-00-internal-wiki-setup.md) | 내부/외부 방식 전환과 전체 설치기는 별도 기능 |
+| 최초 기록 인계와 재개 | [전체 인계](../evidence/experiments/recovery/2026-12-06_05-39-07-handoff-execution.md) | 사용자 파일의 모든 보안 속성 보존이나 전체 설치 완료를 뜻하지 않음 |
+| Codex 발견/시작/재개 인계 | [실행 검증](../evidence/experiments/runtime/2026-12-06_06-19-12-codex-launch.md) | 인증 이후 실제 사용, 공식 독립 실행 파일의 실제 기동과 저장 권한 재사용 |
+
+최신 Windows 전체 검사는 1,195개가 통과했다. 내부 WIKI의 공유 위치를 개인 경로로 복제하지 않고 같은 DB의 최초 준비/인계를 재사용한다. 연결 저장과 실행 준비를 실제 WIKI 편집 성공으로 표시하지 않는다. 다음은 남은 호스트 검증, 기능 전체 요구사항 대조와 PR이다.
+
+## 기반 구현 이력
 
 아래는 기반 구현 당시의 범위와 관측 이력이다. 각 시점의 ‘후속’ 표시는 현재 미완료 목록을 덮지 않는다.
 
