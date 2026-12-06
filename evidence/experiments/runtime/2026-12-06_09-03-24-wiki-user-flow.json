@@ -1,0 +1,93 @@
+{
+  "work_date": "2026-12-06",
+  "status": "passed",
+  "scope": "Windows external WIKI read/edit/reread after product start and same-session resume",
+  "source_commit": "5fd2e5a590d5e2f0176d7e55a2cf0132fb893078",
+  "product_files_per_fixture": 63,
+  "setup": "Product connect prepare/apply with separate synthetic WIKI for each installation",
+  "host_options": [
+    "--sandbox",
+    "workspace-write"
+  ],
+  "model": "gpt-6.2-sol",
+  "reasoning": "low",
+  "user_requests": 4,
+  "new_sessions": 2,
+  "resume_requests": 2,
+  "extra_ai_requests": 0,
+  "installation_observations": {
+    "npm": {
+      "entry_version_query": "0.174.0",
+      "session_metadata_cli_version": "0.171.0",
+      "version_interpretation": "Separate observations retained; not treated as equal."
+    },
+    "native": {
+      "user_status_cli_version": "0.174.0",
+      "session_metadata_cli_version": "0.174.0",
+      "artifact_sha256": "943ad74573ce3d54e8d052600ce1a43e2aeeba8b9622743915ec4505c94409c4"
+    }
+  },
+  "cases": [
+    {
+      "installation": "npm",
+      "operation": "start",
+      "status": "passed",
+      "same_session_on_resume": false,
+      "reads_before_and_after_write": true,
+      "only_requested_state_line_changed": true,
+      "preserved_line_endings": "CRLF",
+      "additional_approval_user_report": false
+    },
+    {
+      "installation": "npm",
+      "operation": "resume",
+      "status": "passed",
+      "same_session_on_resume": true,
+      "reads_before_and_after_write": true,
+      "only_requested_state_line_changed": true,
+      "preserved_line_endings": "CRLF",
+      "additional_approval_user_report": false
+    },
+    {
+      "installation": "native",
+      "operation": "start",
+      "status": "passed",
+      "same_session_on_resume": false,
+      "reads_before_and_after_write": true,
+      "only_requested_state_line_changed": true,
+      "preserved_line_endings": "CRLF",
+      "additional_approval_user_report": false
+    },
+    {
+      "installation": "native",
+      "operation": "resume",
+      "status": "passed",
+      "same_session_on_resume": true,
+      "reads_before_and_after_write": true,
+      "only_requested_state_line_changed": true,
+      "preserved_line_endings": "CRLF",
+      "additional_approval_user_report": false
+    }
+  ],
+  "preservation": {
+    "product_files_unchanged": true,
+    "project_settings_unchanged": true,
+    "connection_db_unchanged": true,
+    "wiki_map_unchanged": true,
+    "other_fixture_unchanged": true
+  },
+  "input_failure": {
+    "count": 2,
+    "stage": "before Codex launch",
+    "reason": "Newline pasted inside quoted executable path",
+    "correction": "PowerShell variables and argument array; validation unchanged",
+    "ai_requests": 0
+  },
+  "limits": [
+    "Development source copies, not the release installer or packaged command",
+    "Small synthetic external WIKI under one Windows account",
+    "No claim of all future versions, managed policies or universal approval-free access",
+    "No throughput or token-cost benchmark",
+    "Internal WIKI setup verified separately by existing automated tests"
+  ]
+}
