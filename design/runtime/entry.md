@@ -809,6 +809,7 @@ OnepLoom 자체 옵션과 `--` 뒤 Codex 인자는 다른 범위다. 예를 들�
 ```text
 cli.py connect [--project PATH] [--input FILE|-] [--preview|--prepare] [--json]
 cli.py connect --apply --input FILE|- [--project PATH] [--json]
+cli.py connect --cancel [--project PATH] [--json]
 ```
 
 현재 개발 작업본은 `python -m oneploom.cli connect`에서 외부 WIKI 연결의 준비/적용을 제공한다. 위 설치본의 직접 진입과 기기 명령 등록은 후속이다. 최초 등록 전에는 팀 README의 실제 cli.py 경로로 실행하고, 등록 뒤에는 `oneploom connect`가 같은 처리로 인계한다. JSON 초기 입력은 관리 명세 중 project_root, wiki_root, register_command를 사용한다. features는 설치 기능 선택이므로 connect가 받지 않는다. module_path는 실행 중인 설치본과 대상에서 계산하고 사용자가 내부 경로를 다시 입력하게 하지 않는다.
@@ -832,6 +833,16 @@ cli.py connect --apply --input FILE|- [--project PATH] [--json]
 새 계획을 만들기 전 승인된 미완료 연결을 재대조한다. 새 경로 요청에 옛 승인을 적용하지 않는다. 최초 취소 뒤 다른 경로는 같은 DB의 새 계획으로 준비하며 이전 기록을 보존한다. 인계 도중 빈 DB만 남아도 원본의 대상 식별이 일치할 때만 이어가고, 다른 빈 파일이나 손상은 보존한다. 정상 운영은 외부 최초 보존 공간을 매번 찾지 않는다.
 
 현재 반환의 ready는 `stage: connection`에 표시된 **연결 등록과 재조회** 범위다. Codex의 실제 파일 접근, 위치표 의미 검증과 단위 전체의 완료 결과를 만들지 않는다. 내부 WIKI 첫 준비와 Codex 실행 인계는 아래 별도 계약으로 연결했고, 내부-외부 전환과 기기 명령 등록은 후속이며 `register_command: true`는 미지원으로 안내한다. [연결 명령의 Windows 검증](../../evidence/experiments/runtime/2026-12-06_05-56-52-connection-command.md)에 실제 관측과 한계를 둔다.
+
+#### 저장된 미확인 연결의 취소
+
+확인 화면에서 중단한 뒤 예전 `plan_ref` 출력을 잃었거나 원래 WIKI가 없어졌다면 `connect --cancel`로 저장된 계획을 다시 확인한다. 조회는 현재 작업 사본의 현용 DB 또는 유일한 최초 기록만 읽고, 현재 WIKI나 위치표를 새로 확인해야 취소할 수 있게 만들지 않는다. 다른 프로젝트/손상/다중 기록은 보존하고 중단한다.
+
+대화형에서는 기존/계획 WIKI 또는 내부 첫 준비의 내용을 보여주고 `y/yes`를 받은 뒤 같은 범위와 직전 결정을 다시 대조해 취소한다. Enter/n/EOF는 계획을 그대로 둔다. `--cancel`의 성공은 종료 0이며 기존 `--apply`의 `decision: cancelled`는 기존 종료 4를 유지한다. 취소 후 새 `connect` 요청으로 다른 WIKI를 준비하며 기록이나 사용자 문서를 삭제하지 않는다.
+
+`--cancel --json` 또는 비대화형 호출은 승인 없이 `plan_ref`와 `needs_input`을 반환한다. 실제 사용자 선택은 기존 `--apply --input`의 `decision: cancelled`와 `evidence`로 전달한다. `--cancel`에 새 WIKI나 초기화 값을 섞지 않으며 미리보기/준비/적용 모드와 동시 지정하지 않는다. 미완료 계획이 없으면 쓰기 없이 그 사실만 반환한다.
+
+이미 승인됐거나 인계 중인 작업은 취소 조회로 적용/복구하지 않는다. 승인된 동일 작업의 재개는 `start`의 기존 흐름을 따른다. 화면 확인 도중 다른 실행이 결정/적용했다면 예전 취소로 덮지 않는다. [현재 검사와 한계](../../evidence/experiments/runtime/2026-12-06-pending-connection.md)에 검증 범위를 남긴다.
 
 ### 명령 결과의 형식
 

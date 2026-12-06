@@ -348,20 +348,28 @@ OS 사용자 폴더 조회, 파일 쓰기와 Git 제외, AI CLI의 실제 쓰기
 
 [후속 보안 비교](../evidence/experiments/recovery/2026-11-30_05-02-19-file-security.md)의 보존 검사는 7개 중 2개 실패다. 별도 실패 차단 7개 PASS에는 그 두 입력의 본문 복사 전 거부가 포함된다. 두 결과를 합쳐 보존 성공으로 보고하지 않는다. 실제 연결 명령과 감사 정책 보존은 미검증으로 유지한다.
 
-[연결 저장 책임의 재검토](../discussions/runtime/connection-storage.md)의 보완안 E를 채택했다. [DB 내부 저장 9개](../evidence/experiments/recovery/2026-11-30_05-52-19-connection-storage.md)와 [현용 연결 조회의 Windows 검사](../evidence/experiments/recovery/2026-11-30_06-30-44-connection-values.md)는 부분 구현의 근거다. 파일 교체 실패를 후보 변경만으로 PASS로 옮기지 않으며 아래 미완료 조건을 이번 기능 PR 전에 닫는다.
+[연결 저장 책임의 재검토](../discussions/runtime/connection-storage.md)의 보완안 E를 채택했다. [DB 내부 저장 9개](../evidence/experiments/recovery/2026-11-30_05-52-19-connection-storage.md)와 [현용 연결 조회의 Windows 검사](../evidence/experiments/recovery/2026-11-30_06-30-44-connection-values.md)는 부분 구현의 근거다. 파일 교체 실패를 후보 변경만으로 PASS로 옮기지 않는다. 아래 현재 판정에서 연결 PR의 완료 범위와 일반 파일을 수정하는 v1 설치/갱신의 미완료 조건을 구별한다.
 
 ### DB 연결 전환의 PR 전 확인
 
-- [ ] 최초 생성과 설치 중단 입력: 원본/승인/소유를 확인하고, 실패/취소/중단 뒤 같은 설치 계획으로 재개.
-- [ ] 최소 발견 JSON과 DB: 발견 JSON의 운영 필드/알 수 없는 필드는 오류로 보존하고 DB만 운영 값으로 소비. 미배포 후보의 자동 변환이나 삭제 없음.
-- [ ] 새 clone, JSON/DB 유실과 경로 이동: 설치 반복이나 옛 승인 복사 없이 필요한 연결/복구로 안내하고 실제 재사용 확인.
-- [ ] 기기 명령과 프로젝트 버전 차이: 발견 단계는 DB 없이 유지하고 프로젝트 실행본이 지원 형식을 확인.
-- [ ] DB 잠금/손상/빈 파일/미지원 형식과 journal 복구: 자동 초기화/쓰기 우회 없이 소유/권한을 확인하고 지원 복구 경로 검증.
-- [ ] 승인/취소/대체/옛 revision과 동시 실행: 현재값과 적용 기록을 함께 저장하고 저장 전후 종료/재전달에서 중복 적용 방지.
-- [ ] 이전 구성 사용/백업/정리: 이후 사용자 연결 변경과 이력, 현용 값 및 미완료 이전 근거 보존.
-- [ ] 실제 connect/check/start/resume: 현재 설치된 Codex와 실제 Windows 사용 흐름에서 연결 저장, 설정 상속, 실패와 재개 확인.
+2026-12-06 재검토. 초기 체크리스트에는 연결 기능과 전체 설치/갱신 조건이 섞여 있었다. 현재 연결 PR의 범위는 아래와 같으며, 전체 제품의 남은 조건은 [v1 준비 점검](../development/release-readiness.md#v1-전에-남은-필수-작업)에서 계속 추적한다. 미실행 기능을 완료로 바꾸거나 다음 버전으로 연기한 것이 아니다.
 
-위 목록은 조회 단위의 통과만으로 체크하지 않는다. 현재 조회에서는 다른 작업 사본 거부, 행/테이블 부재, 형식/값 오류와 원본 보존을 확인했으며 최초 생성/이전/변경 저장/실제 시작은 남아 있다.
+| 확인 대상 | 현재 연결 PR의 근거 | v1에서 남은 범위 |
+| --- | --- | --- |
+| 최초 준비와 중단 | [같은 DB/등록 파일의 인계와 재개](../evidence/experiments/recovery/2026-12-06_05-39-07-handoff-execution.md) | 전체 설치기와 공식 배포물 V1-01/03 |
+| 최소 JSON과 운영 DB | [첫 형식 기준](../evidence/experiments/recovery/2026-12-04_04-52-16-database-baseline.md). JSON 운영 필드 거부, DB만 소비 | 미배포 후보 변환은 대상 아님. 배포 후 실제 형식 변경 때 이전 검증 |
+| 작업 사본과 경로 | [소유 대조](../evidence/experiments/recovery/2026-12-02_19-08-14-project-binding.md), [내부 첫 준비](../evidence/experiments/runtime/2026-12-06_07-13-00-internal-wiki-setup.md) | 이동/유실 후 관리 흐름 V1-04/05 |
+| 기기 명령/프로젝트 버전 | 프로젝트 실행부의 지원 형식 검사와 원본 보존 | 외부 명령 등록/갱신과 최종 배포 조합 V1-01/03 |
+| DB 오류와 복구 | 빈/손상/미지원/WAL 거부, 소유가 확인된 인계 재개. [E-034](../evidence/issues.md)와 [Windows 보완](../evidence/experiments/recovery/2026-12-06-windows-ci.md) | 임의 손상 DB의 진단/복원 명령 V1-05. 거부를 복구 성공으로 표시하지 않음 |
+| 승인/취소/재전달 | [현재 결정과 연결의 동시 저장](../evidence/experiments/recovery/2026-12-01_12-12-08-connection-apply.md), [미확인 계획의 취소](../evidence/experiments/runtime/2026-12-06-pending-connection.md) | 다른 기능에서도 같은 확인/반영 계약을 소비해야 함 |
+| 백업/정리/이전 구성 | [유실 사본 복구와 인계](../evidence/experiments/recovery/2026-12-06_00-31-51-backup-repair-execution.md) | 일반 설치/갱신 전체 복원 V1-02, 백업/정리 명령 V1-05 |
+| 실제 연결/시작/재개 | [두 공식 설치의 실제 WIKI 수정/재개](../evidence/experiments/runtime/2026-12-06_09-03-24-wiki-user-flow.md), [현재 설정 상속](../evidence/experiments/runtime/2026-12-06_08-03-10-codex-settings.md) | 최종 배포물/내부 WIKI/지원 조합 V1-03 |
+
+미확인 계획 취소는 이전 출력/대상 위치표를 잃은 상태, 실제 확인 뒤 새 연결, Enter/EOF/JSON의 쓰기 없음, 승인/인계 중 보호, 확인 중 결정 변경과 다른 프로젝트 거부를 검사한다. 취소할 계획이 없으면 기록/DB를 만들지 않는다. 취소 성공이 이미 반영한 연결의 롤백을 뜻하지 않는다.
+
+#### 단계별 검증 이력
+
+아래 문단의 ‘남아 있다’와 ‘미완료’는 각각 기록 당시의 상태다. 현재 판정은 위 표와 [기록별 대조](../evidence/cases/wiki-connect-review.md)를 따른다. 당시 실패와 검사 범위를 현재 통과 결과로 덮지 않는다.
 
 [확인 이력의 후속 검증](../evidence/experiments/recovery/2026-11-30_07-20-44-plan-decisions.md)은 승인/취소 저장의 중복, 취소 후 옛 요청, 동시 접근과 저장 전후 종료를 다룬다. 현재 연결 값의 변경과 이력을 함께 반영하는 전체 흐름은 아직 아니므로 위 체크는 유지한다. 공통 생성기 연결에서는 확인된 계획의 본문/단위 고정, 실제 범위 해시와 사용자 확인, 최초 인계 후 같은 결정의 소비까지 검증한다.
 
