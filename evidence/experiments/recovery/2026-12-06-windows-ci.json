@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-06",
+  "code_commit": "4c3eba55522ae2d2082f7eb6135f783ac8bff93c",
+  "ci_environment": {
+    "os": "Windows Server 2025",
+    "python": "3.13.17",
+    "git": "2.56.1.windows.1"
+  },
+  "before": [
+    {
+      "commit": "136c2b3b4d3edece3b8e539f8b5fc29f4c0bb26b",
+      "tests": 1194,
+      "failures": 8,
+      "errors": 30,
+      "seconds": 542.315,
+      "run": "https://github.com/OnePLoom/oneploom/actions/runs/47626917714"
+    },
+    {
+      "commit": "e0bb50539bf204ec9344c1b4cd19501ca2f71719",
+      "tests": 1196,
+      "failures": 10,
+      "errors": 30,
+      "seconds": 411.423,
+      "run": "https://github.com/OnePLoom/oneploom/actions/runs/47629015573"
+    }
+  ],
+  "after": {
+    "local": {
+      "os": "Windows 11",
+      "python": "3.13.9",
+      "tests": 1205,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 308.584,
+      "input_files": 137,
+      "inputs_unchanged": true
+    },
+    "ci": {
+      "tests": 1205,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 504.576,
+      "run": "https://github.com/OnePLoom/oneploom/actions/runs/47631778371",
+      "conclusion": "success"
+    }
+  },
+  "coverage": [
+    "default owner query failure and unsupported owner stop before creation",
+    "inherited child allows only existing policy principals and exact DACL",
+    "recorded rename preserves volume/file ID and content while saving actual creation-time observation",
+    "real process exit after rename and before record resumes without recopy",
+    "changed candidate, same-content replacement and post-placement timestamp change remain rejected",
+    "handoff reference and receipt include file_id consistently"
+  ],
+  "limits": [
+    "Windows test environments listed here only",
+    "file IDs are not permanently unique after deletion",
+    "general user-file metadata preservation remains separate",
+    "timings are not a controlled performance comparison",
+    "no new AI request in this correction"
+  ]
+}
