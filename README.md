@@ -14,6 +14,7 @@ OnepLoom의 개발 지식을 관리하는 독립 저장소다. 요구사항과 �
 | --- | --- |
 | 제품 목적과 첫 제공 범위 | [요구사항](REQUIREMENTS.md) |
 | 전체 책임과 현재 구조 | [아키텍처](design/architecture.md), [설계 안내](design/README.md) |
+| 출시 전 필수 작업과 후속 개선 | [출시 준비](development/release-readiness.md), [후속 개선](development/backlog.md) |
 | 코드/WIKI의 소유와 개발 순서 | [개발 공간](development/workspace.md), [진행 순서](development/roadmap.md) |
 | 상세 설치/실행/상태/복원 계약 | [주제별 설계](design/README.md) |
 | 왜 선택했고 무엇을 기각했는가 | [토의](discussions/README.md), [결정 목록](decisions/README.md) |

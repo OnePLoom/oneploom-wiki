@@ -1,0 +1,52 @@
+{
+  "workday": "2026-12-06",
+  "code_commit": "ba3f4a4d2c68e553130ef770e10b64e76ca5f24e",
+  "platform": "Windows 11",
+  "python": "3.13.9",
+  "git": "2.52.0.windows.1",
+  "command": [
+    "py",
+    "-3",
+    "-B",
+    "-X",
+    "utf8",
+    "-W",
+    "error::DeprecationWarning",
+    "tools/run_tests.py"
+  ],
+  "regression_before": {
+    "tests": 1,
+    "failures": 1,
+    "reason": "new cancellation entry missing"
+  },
+  "targeted_first": {
+    "tests": 90,
+    "failures": 1,
+    "reason": "empty handoff DB retains read error exit 1; test incorrectly expected 3"
+  },
+  "full": {
+    "tests": 1219,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "unittest_seconds": 339.498,
+    "exit": 0,
+    "input_files": 136,
+    "inputs_unchanged": true
+  },
+  "new_tests": 14,
+  "new_ai_requests": 0,
+  "limits": [
+    "Source checkout test, not a packaged install",
+    "Simulated terminal input and actual subprocess/Windows files, not new manual TUI interaction",
+    "Full release support matrix and user-file metadata preservation remain open"
+  ],
+  "github_ci": {
+    "run_id": 47636175213,
+    "url": "https://github.com/OnePLoom/oneploom/actions/runs/47636175213",
+    "head": "ba3f4a4d2c68e553130ef770e10b64e76ca5f24e",
+    "status": "success",
+    "tests": 1219,
+    "test_seconds": 569.994
+  }
+}
