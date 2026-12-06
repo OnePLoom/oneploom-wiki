@@ -55,7 +55,8 @@ SQLite의 JSON 확장, ORM이나 별도 서버를 첫 필수 의존성으로 추
 | project_identity | 최초 연결 준비 당시 실제 폴더의 관측. Windows 볼륨/128비트 파일 ID/생성 시각을 묶은 SHA-256. 영구 프로젝트 ID나 승인 값이 아님 |
 | revision | 같은 조회에서 얻은 현재 변경 번호. 저장 계획의 기준과 대조하며 문자열/소수/음수를 정상 번호로 보정하지 않음 |
 | wiki_path, codex_path | 선택한 외부 WIKI와 실행 진입 경로. SQL NULL은 선택 부재이며 빈 문자열/잘못된 경로와 구별 |
-| launch_args, launch_context | 실행 옵션 문자열 배열의 JSON과 재사용 조건 비교 값. 두 열 모두 값이 있거나 둘 다 NULL |
+
+권한/승인/모델/프로필 값은 Codex가 소유한다. 12/06 첫 배포 형식 정리에서 실행 옵션과 권한 비교 열을 제거했으며 스키마 버전 1을 유지한다. 미배포 초안을 이주하는 코드는 제공하지 않는다.
 
 `read_settings`는 호출자가 확인한 DB에서 행 수, 대상과 형식을 대조하고 변경 번호/운영 값을 함께 반환한다. 기존 식별자를 아는 호출은 `state.database.transaction`, 시작 시 첫 조회는 아래 `inspect_database`를 사용한다. 연결 행 부재를 기본값으로 바꾸지 않는다. `parse_settings`와 `resolve_connection`은 저장 위치에 의존하지 않고 허용 필드/형식과 실제 WIKI/위치표를 확인한다. DB 조회 결과는 Codex 실행 허가, 실제 WIKI 접근 성공 또는 변경 승인 증명이 아니다. CLI는 발견 JSON의 허용 필드를 먼저 확인하고 DB 운영 값만 전달한다.
 
@@ -132,7 +133,7 @@ SQLite의 JSON 확장, ORM이나 별도 서버를 첫 필수 의존성으로 추
 
 ### 시작 전 운영 연결 조회
 
-시작/재개 명령은 `projects.loading.load_connection`에서 실제 프로젝트와 설치본을 확인하고 고정된 `.oneploom/state/state.db`를 조회한다. 발견용 JSON은 유지하며 `wiki_path`, `codex_path`, `launch` 같은 운영 값은 DB의 현용 연결에서 받는다. `projects.store.read_settings`가 같은 조회 트랜잭션 안에서 프로젝트 ID와 작업 사본 루트를 대조한 뒤 기존 WIKI/위치표 검사로 전달한다.
+시작/재개 명령은 `projects.loading.load_connection`에서 실제 프로젝트와 설치본을 확인하고 고정된 `.oneploom/state/state.db`를 조회한다. 발견용 JSON은 유지하며 `wiki_path`, `codex_path` 운영 값은 DB의 현용 연결에서 받는다. `projects.store.read_settings`가 같은 조회 트랜잭션 안에서 프로젝트 ID와 작업 사본 루트를 대조한 뒤 기존 WIKI/위치표 검사로 전달한다.
 
 12/03 이름 변경 이후의 발견/조회/준비/제외는 같은 `projects.layout` 정의와 충돌 검사를 사용한다. 로컬 위치의 공유 파일 충돌은 `state_layout_conflict`, 파일/링크는 `unsupported_state_location`, 접근 실패는 `state_access_failed`로 반환한다. 다른 이름의 폴더를 이전 설치로 탐색하지 않는다. [첫 배포의 로컬 배치 — 「로컬 상태 이름의 변경」](../../decisions/knowledge/0016-storage.md)를 따른다. 일반 DB 트랜잭션/사본 API는 확인받은 경로를 소비하며 자체적으로 프로젝트를 검색하거나 경로를 이동하지 않는다.
 

@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | 내부/외부 WIKI 연결 | [외부 연결](../evidence/experiments/runtime/2026-12-06_05-56-52-connection-command.md), [내부 첫 준비](../evidence/experiments/runtime/2026-12-06_07-13-00-internal-wiki-setup.md) | 내부/외부 방식 전환과 전체 설치기는 별도 기능 |
 | 최초 기록 인계와 재개 | [전체 인계](../evidence/experiments/recovery/2026-12-06_05-39-07-handoff-execution.md) | 사용자 파일의 모든 보안 속성 보존이나 전체 설치 완료를 뜻하지 않음 |
-| Codex 발견/시작/재개 인계 | [실행 검증](../evidence/experiments/runtime/2026-12-06_06-19-12-codex-launch.md) | 인증 이후 실제 사용, 공식 독립 실행 파일의 실제 기동과 저장 권한 재사용 |
+| Codex 발견/시작/재개 인계 | [실행 검증](../evidence/experiments/runtime/2026-12-06_06-19-12-codex-launch.md) | [두 설치의 현재 설정 상속 확인](../evidence/experiments/runtime/2026-12-06_08-03-10-codex-settings.md) 후 인증 이후 실제 사용 확인 |
 
 최신 Windows 전체 검사는 1,195개가 통과했다. 내부 WIKI의 공유 위치를 개인 경로로 복제하지 않고 같은 DB의 최초 준비/인계를 재사용한다. 연결 저장과 실행 준비를 실제 WIKI 편집 성공으로 표시하지 않는다. 다음은 남은 호스트 검증, 기능 전체 요구사항 대조와 PR이다.
 

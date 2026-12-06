@@ -11,6 +11,7 @@
 | [개발 요구 검토](knowledge/requirements.md) | `discussions/knowledge/requirements.md` |
 | [AI 도구와 WIKI 운용 검토](integration/ai-tools.md) | `discussions/integration/ai-tools.md` |
 | [명령 등록 도구와 프로젝트 공유 범위](runtime/distribution.md) | `discussions/runtime/distribution.md` |
+| [실행 설정과 권한의 책임](runtime/permission-reuse.md) | `discussions/runtime/permission-reuse.md` |
 | [최초 보존 기록의 프로젝트별 발견](runtime/setup-records.md) | `discussions/runtime/setup-records.md` |
 | [프로젝트 연결 정보의 저장 책임 재검토](runtime/connection-storage.md) | `discussions/runtime/connection-storage.md` |
 | [WIKI 생성과 보강](knowledge/reconstruction.md) | `discussions/knowledge/reconstruction.md` |
