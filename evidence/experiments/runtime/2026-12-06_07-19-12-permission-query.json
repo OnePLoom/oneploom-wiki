@@ -1,0 +1,173 @@
+{
+  "artifact": {
+    "url": "https://github.com/openai/codex/releases/download/rust-v0.174.0/codex-x86_64-pc-windows-msvc.exe.tar.gz",
+    "sha256": "be31880752bd4c4936beb41cd803794f664a608e4f6e0a20a696e5c75dbb7ebc",
+    "members": [
+      {
+        "name": "codex-x86_64-pc-windows-msvc.exe",
+        "size": 377832240,
+        "regular": true
+      }
+    ],
+    "license": "https://github.com/openai/codex/blob/rust-v0.174.0/LICENSE"
+  },
+  "native": {
+    "cases": [
+      {
+        "case": "version",
+        "code": 0,
+        "seconds": 0.505
+      },
+      {
+        "case": "help",
+        "code": 0,
+        "seconds": 0.022
+      },
+      {
+        "case": "resume",
+        "code": 0,
+        "seconds": 0.022
+      }
+    ],
+    "entry_sha256": "943ad74573ce3d54e8d052600ce1a43e2aeeba8b9622743915ec4505c94409c4",
+    "fixture_config_unchanged": true,
+    "ai_requests": 0,
+    "system_installation": false
+  },
+  "metadata": {
+    "runs": [
+      {
+        "case": "same_project",
+        "outcome": "confirmed",
+        "same_id": true,
+        "seconds": 0.842
+      },
+      {
+        "case": "other_project",
+        "outcome": "session_project_mismatch",
+        "code": 3,
+        "seconds": 0.598
+      },
+      {
+        "case": "profile_preserved",
+        "outcome": "codex_query_failed",
+        "code": 3,
+        "seconds": 0.033
+      }
+    ],
+    "source_config_and_rollouts_unchanged": true,
+    "ai_requests": 0
+  },
+  "console": {
+    "label": "native-console",
+    "returncode": 0,
+    "seconds": 7.131,
+    "events": [
+      {
+        "after_seconds": 7.03,
+        "input_hex": "03"
+      }
+    ],
+    "reader_finished": true,
+    "output_bytes": 15537,
+    "ai_requests": 0,
+    "fixture_config_unchanged": false,
+    "host_added_fixture_setting": "tui.screen_reader_detection_done = true"
+  },
+  "schemas": {
+    "version_observed": "0.174.0",
+    "scope": "generated schema from actual installed npm CLI; not all Codex versions",
+    "findings": [
+      {
+        "schema": "ConfigReadParams",
+        "sha256": "257c54a423b47c1d209ff1076765a1564d82322fd5161670fd489a2874de1bac",
+        "properties": [
+          "cwd",
+          "includeLayers"
+        ]
+      },
+      {
+        "schema": "ConfigReadResponse",
+        "sha256": "00cca7e1a9fb756a893ca0cb274e66bdb6d0d9d5e3402e33d75f1423a99c0dbb",
+        "properties": [
+          "config",
+          "layers",
+          "origins"
+        ],
+        "config_additional_properties": true,
+        "nullable_fields": [
+          "sandbox_mode",
+          "approval_policy",
+          "sandbox_workspace_write"
+        ]
+      },
+      {
+        "schema": "ConfigRequirementsReadResponse",
+        "sha256": "3365b42fde53fb4d06d7d5e41d513c3aa86933b40b696a4425dafba800144178",
+        "properties": [
+          "requirements",
+          "supportsIndependentSpeedModes"
+        ],
+        "requirements_fields": [
+          "additionalDeveloperInstructions",
+          "allowAppshots",
+          "allowBrowserAndComputerUse",
+          "allowLoginShell",
+          "allowManagedHooksOnly",
+          "allowRemoteControl",
+          "allowedApprovalPolicies",
+          "allowedLoginMethods",
+          "allowedPermissionProfiles",
+          "allowedSandboxModes",
+          "allowedWebSearchModes",
+          "allowedWindowsSandboxImplementations",
+          "autoReview",
+          "browserUse",
+          "chatgptBaseUrl",
+          "checkForUpdateOnStartup",
+          "cliAuthCredentialsStore",
+          "computerUse",
+          "defaultPermissions",
+          "enforceResidency",
+          "featureRequirements",
+          "feedback",
+          "inAppBrowser",
+          "logDir",
+          "modelCatalogJson",
+          "modelProvider",
+          "modelProviders",
+          "models",
+          "otel",
+          "sqliteHome"
+        ]
+      },
+      {
+        "schema": "PermissionProfileListResponse",
+        "sha256": "4a290b5b9d47c2fc671033e22754671161bc563027ba387e861bd935398f0def",
+        "properties": [
+          "data",
+          "nextCursor"
+        ],
+        "profile_fields": [
+          "allowed",
+          "description",
+          "id"
+        ]
+      },
+      {
+        "schema": "WindowsSandboxReadinessResponse",
+        "sha256": "077f60a3d6d1fc226c45059472b29caf675fdc3fdebb29569eaab94bd05ceb00",
+        "properties": [
+          "status"
+        ]
+      }
+    ]
+  },
+  "scope": {
+    "model_requests": 0,
+    "authenticated_wiki_edit": false,
+    "global_config_modified_by_module": false,
+    "system_install_or_path_changes": false,
+    "installer_test": false
+  }
+}

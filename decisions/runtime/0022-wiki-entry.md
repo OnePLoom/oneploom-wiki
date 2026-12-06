@@ -2,7 +2,7 @@
 
 - 날짜: 2026-11-18
 - 설계 상태: `accepted` — 전용 시작 명령/직접 접근 우선. 11/22 실제 비교 후 MCP 첫 제공은 후속 검토로 전환. Codex의 npm/공식 Windows 설치를 첫 지원 범위로 채택
-- 구현과 검증: 제품 미구현. [Windows 인자/실제 설치본 도움말 비교](../../evidence/experiments/runtime/2026-11-18_13-54-14-launch-arguments.md)와 시험용 시작 파일의 자동 검사 완료. [실제 터미널 첫 시작](../../evidence/experiments/runtime/2026-11-18_14-23-43-terminal-start.md)은 권한 오류로 종료됐고, 명시적 권한 선택 뒤 [로그인 후 WIKI 읽기와 수정 표본](../../evidence/experiments/runtime/2026-11-18_14-49-24-terminal-io.md)을 확인했다. 상태 한 줄 외의 바이트 보존과 같은 세션 재개 뒤 프로젝트/WIKI 권한, 대화/파일 보존을 확인했다. 최초 선택 저장/재사용과 전체 사용자 옵션/중단은 미검증. [선택 MCP 부분 시험](../../evidence/experiments/wiki-access/2026-11-18_15-21-34-mcp-read.md)은 SDK 통신과 A의 실제 Codex 읽기/검색까지 확인. [후속 MCP 시험](../../evidence/experiments/wiki-access/2026-11-18_15-50-14-mcp-projects.md)에서 B 사용, A 재개와 하위 경로 보정 후 실제 읽기 확인. 이후 [실제 세 방식 비교](../../evidence/experiments/wiki-access/2026-11-22_20-01-18-mcp-cursor-run.md)를 완료. 단건/조회량 차이와 품질 미충족을 보존하며 제품 설치, 최초 선택 재사용과 MCP 쓰기/전체 지원은 미검증
+- 이전 관측: 11/18의 제품 구현 전 시험이다. [Windows 인자/실제 설치본 도움말 비교](../../evidence/experiments/runtime/2026-11-18_13-54-14-launch-arguments.md)와 시험용 시작 파일의 자동 검사 완료. [실제 터미널 첫 시작](../../evidence/experiments/runtime/2026-11-18_14-23-43-terminal-start.md)은 권한 오류로 종료됐고, 명시적 권한 선택 뒤 [로그인 후 WIKI 읽기와 수정 표본](../../evidence/experiments/runtime/2026-11-18_14-49-24-terminal-io.md)을 확인했다. 상태 한 줄 외의 바이트 보존과 같은 세션 재개 뒤 프로젝트/WIKI 권한, 대화/파일 보존을 확인했다. 최초 선택 저장/재사용과 전체 사용자 옵션/중단은 미검증. [선택 MCP 부분 시험](../../evidence/experiments/wiki-access/2026-11-18_15-21-34-mcp-read.md)은 SDK 통신과 A의 실제 Codex 읽기/검색까지 확인. [후속 MCP 시험](../../evidence/experiments/wiki-access/2026-11-18_15-50-14-mcp-projects.md)에서 B 사용, A 재개와 하위 경로 보정 후 실제 읽기 확인. 이후 [실제 세 방식 비교](../../evidence/experiments/wiki-access/2026-11-22_20-01-18-mcp-cursor-run.md)를 완료. 단건/조회량 차이와 품질 미충족을 보존하며 제품 설치, 최초 선택 재사용과 MCP 쓰기/전체 지원은 미검증
 - 범위: [ADR 0010](0010-distribution.md)의 설치 후 기본 진입 보완. Git/Python 배포, 프로젝트 내 설치와 기존 사용자 자산 보존은 유지
 
 ## 문제와 변경 이유
@@ -34,7 +34,13 @@
 
 선정 이유는 [공식 제공 형태와 기존 인자 문제를 대조한 조사](../../evidence/experiments/runtime/2026-11-22_22-58-36-entry-contract.md)를 바탕으로, 정상 설치를 다른 방식으로 바꾸라는 요구를 줄이면서 호출 경로를 설명할 수 있기 때문이다. npm부터 지원하는 안보다 두 경로의 발견, 갱신과 종료 검증이 늘어나는 비용을 수용했다. 임의 셸 wrapper까지 형식 구별 없이 실행하는 안은 첫 지원에 포함하지 않았다. [진입 설계의 비교와 선택 규칙 — 「Codex 설치 형태와 실행 파일 선택」](../../design/runtime/entry.md)이 상세를 소유한다.
 
-설정 처리와 사용자 흐름은 두 방식이 공유하고, 실제 Codex 진입점의 확인/호출만 설치 형태에 맞춘다. 특정 버전이나 개발자 경로를 고정하지 않는다. npm의 기존 시험은 부분 근거이며 Windows 독립 설치의 실제 실행은 아직 확인하지 않았다. [설치별 수용 입력 — 「진입 설정과 반환의 검증 입력」](../../verification/acceptance.md)을 제품 구현 뒤 각각 통과해야 지원 완료로 표시할 수 있다.
+설정 처리와 사용자 흐름은 두 방식이 공유하고, 실제 Codex 진입점의 확인/호출만 설치 형태에 맞춘다. 특정 버전이나 개발자 경로를 고정하지 않는다. npm의 기존 시험은 부분 근거이며 Windows 독립 설치의 발견/메타데이터/인증 화면과 취소는 [12/06 관측](../../evidence/experiments/runtime/2026-12-06_07-19-12-permission-query.md)으로 보완했다. 인증 이후 사용은 별도 검증이 남아 있다. [설치별 수용 입력 — 「진입 설정과 반환의 검증 입력」](../../verification/acceptance.md)을 제품 구현 뒤 각각 통과해야 지원 완료로 표시할 수 있다.
+
+## 12월 6일 실행 설정의 소유
+
+권한과 승인, 모델과 실행 프로필은 현재 Codex가 소유하고 사용자가 Codex의 방식으로 변경한다. OnepLoom은 프로젝트/WIKI 연결과 자기 변경의 보존/복구를 맡고, 실행 시 필요한 경로와 이번 입력만 전달한다. 과거 권한 옵션과 비교 해시를 저장/재적용하는 후보는 종료한다.
+
+이 결정은 경로의 한 번 등록과 재사용, 같은 OnepLoom 변경 계획의 중복 확인 방지를 유지한다. 호스트 승인까지 제품 DB로 통합하거나 설정 변경을 되돌리지 않는다. 상세 대안/트레이드오프는 [실행 설정 책임 비교](../../discussions/runtime/permission-reuse.md)에, 실행/검증 계약은 [진입](../../design/runtime/entry.md)과 [수용 입력](../../verification/acceptance.md)에 둔다. 이전 관측의 ‘최초 선택 재사용 미검증’은 당시 후보의 상태이며 현재 구현 의무로 계속 두지 않는다.
 
 ## 대안과 비용
 

@@ -1,0 +1,141 @@
+{
+  "work_date": "2026-12-06",
+  "scope": "현재 Codex 설정 상속과 OnepLoom 연결/저장 책임 분리",
+  "targeted_tests": {
+    "count": 270,
+    "seconds": 138.592,
+    "status": "passed",
+    "first_run": "12 fixture constructor errors; same 270 cases rerun"
+  },
+  "host_cases": [
+    {
+      "label": "npm-default-workspace",
+      "installation": "npm",
+      "version": "codex-cli 0.174.0",
+      "returncode": 0,
+      "seconds": 5.123,
+      "configured_mode": "workspace-write",
+      "explicit_options": [],
+      "permission_rejected": false,
+      "authentication_screen": true,
+      "config_preserved": true,
+      "selected_config_preserved": true,
+      "ai_requests": 0
+    },
+    {
+      "label": "npm-changed-readonly",
+      "installation": "npm",
+      "version": "codex-cli 0.174.0",
+      "returncode": 1,
+      "seconds": 1.006,
+      "configured_mode": "read-only",
+      "explicit_options": [],
+      "permission_rejected": true,
+      "authentication_screen": false,
+      "config_preserved": true,
+      "selected_config_preserved": true,
+      "ai_requests": 0
+    },
+    {
+      "label": "npm-explicit-workspace",
+      "installation": "npm",
+      "version": "codex-cli 0.174.0",
+      "returncode": 0,
+      "seconds": 5.123,
+      "configured_mode": "read-only",
+      "explicit_options": [
+        "--sandbox",
+        "workspace-write"
+      ],
+      "permission_rejected": false,
+      "authentication_screen": true,
+      "config_preserved": true,
+      "selected_config_preserved": true,
+      "ai_requests": 0
+    },
+    {
+      "label": "npm-default-again",
+      "installation": "npm",
+      "version": "codex-cli 0.174.0",
+      "returncode": 1,
+      "seconds": 1.006,
+      "configured_mode": "read-only",
+      "explicit_options": [],
+      "permission_rejected": true,
+      "authentication_screen": false,
+      "config_preserved": true,
+      "selected_config_preserved": true,
+      "ai_requests": 0
+    },
+    {
+      "label": "native-default-workspace",
+      "installation": "native",
+      "version": "codex-cli 0.174.0",
+      "returncode": 0,
+      "seconds": 5.123,
+      "configured_mode": "workspace-write",
+      "explicit_options": [],
+      "permission_rejected": false,
+      "authentication_screen": true,
+      "config_preserved": true,
+      "selected_config_preserved": true,
+      "ai_requests": 0
+    },
+    {
+      "label": "native-changed-readonly",
+      "installation": "native",
+      "version": "codex-cli 0.174.0",
+      "returncode": 1,
+      "seconds": 0.907,
+      "configured_mode": "read-only",
+      "explicit_options": [],
+      "permission_rejected": true,
+      "authentication_screen": false,
+      "config_preserved": true,
+      "selected_config_preserved": true,
+      "ai_requests": 0
+    },
+    {
+      "label": "native-explicit-workspace",
+      "installation": "native",
+      "version": "codex-cli 0.174.0",
+      "returncode": 0,
+      "seconds": 5.123,
+      "configured_mode": "read-only",
+      "explicit_options": [
+        "--sandbox",
+        "workspace-write"
+      ],
+      "permission_rejected": false,
+      "authentication_screen": true,
+      "config_preserved": true,
+      "selected_config_preserved": true,
+      "ai_requests": 0
+    },
+    {
+      "label": "native-default-again",
+      "installation": "native",
+      "version": "codex-cli 0.174.0",
+      "returncode": 1,
+      "seconds": 0.905,
+      "configured_mode": "read-only",
+      "explicit_options": [],
+      "permission_rejected": true,
+      "authentication_screen": false,
+      "config_preserved": true,
+      "selected_config_preserved": true,
+      "ai_requests": 0
+    }
+  ],
+  "product_state_and_documents_unchanged": true,
+  "ai_requests": 0,
+  "authenticated_wiki_editing": "not_run",
+  "full_suite": {
+    "count": 1194,
+    "suite_seconds": 275.152,
+    "elapsed_seconds": 275.79,
+    "returncode": 0,
+    "input_count": 136,
+    "inputs_unchanged": true
+  }
+}
