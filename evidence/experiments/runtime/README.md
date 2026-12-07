@@ -2,6 +2,8 @@
 
 개별 관측의 범위와 공개 한계를 각 문서에서 확인한다.
 
+- [대화 조회의 실험 API 의존 제거](2026-12-07-stable-metadata.md)
+
 - [중단한 연결 계획의 재조회와 취소](2026-12-06-pending-connection.md)
 
 - [독립 Codex 실행과 권한 조회 한계](2026-12-06_07-19-12-permission-query.md)

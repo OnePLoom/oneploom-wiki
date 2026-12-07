@@ -1116,7 +1116,7 @@ DB 참조 수집의 부분 구현과 Windows 검사는 [인계 참조 조회](..
 
 기록에는 OnepLoom 산출물과 적용 자산의 동일성, 갱신 전후 실제 호스트/실행 의존성 버전, 사용한 공개 계약, 입력과 결과, 보존 확인과 남은 한계를 남긴다. 모델 답변의 문구 일치나 시험 실행 시간만으로 기능/성능 동등성을 판정하지 않는다. 자동/모의 검사는 모델 호출 없이 진행하고 실제 AI 사용 검증은 합의한 범위와 비용으로 따로 수행한다.
 
-현재 두 공식 설치의 [실제 외부 WIKI 편집/재개](../evidence/experiments/runtime/2026-12-06_09-03-24-wiki-user-flow.md)는 현재 사용의 근거이며, 동일 배포본을 유지한 업데이트 전후 시험의 완료 근거는 아니다. `experimentalApi`와 npm 실행용 파일 형식 의존의 해소, 실제 배포 자산을 포함한 위 검증은 [출시 준비 V1-03](../development/release-readiness.md)에 미완료로 유지한다.
+현재 두 공식 설치의 [실제 외부 WIKI 편집/재개](../evidence/experiments/runtime/2026-12-06_09-03-24-wiki-user-flow.md)는 현재 사용의 근거이며, 동일 배포본을 유지한 업데이트 전후 시험의 완료 근거는 아니다. `experimentalApi`의 불필요한 허용은 제거하고 [현재 두 공식 설치의 안정 조회](../evidence/experiments/runtime/2026-12-07-stable-metadata.md)를 확인했다. npm 실행용 파일 형식 의존의 해소와 실제 배포 자산을 포함한 위 검증은 [출시 준비 V1-03](../development/release-readiness.md)에 미완료로 유지한다.
 
 ### Codex 설정 상속의 검증 입력
 
