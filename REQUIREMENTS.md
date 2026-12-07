@@ -27,6 +27,10 @@ OnepLoom의 핵심은 조건부 하네스다. 작업의 성격과 위험에 따�
 
 첫 제품 지원은 Windows의 로컬 프로젝트/WIKI, Git, Python과 Codex다. Codex는 공식 npm 설치와 공식 Windows 설치를 지원 대상으로 하며 특정 관측 버전을 제품 고정값으로 삼지 않는다. 정확한 Python/OS/설치 조합은 구현 후보에서 확인해 공개한다.
 
+**배포 후 업데이트 호환성은 첫 배포의 필수 조건이다.** OnepLoom 배포본과 프로젝트 적용본을 그대로 둔 채, 사용하는 공개 인터페이스가 유지되는 Codex의 일반 패치와 호환 가능한 기능 추가 이후에도 기존 연결과 필수 기능을 계속 사용할 수 있어야 한다. 이를 위해 OnepLoom의 재배포, 사용자 재설치나 WIKI 경로 재등록을 요구하지 않는다. 같은 원칙을 지원 범위 안의 Python, Git과 설치 방식별 실행 의존성에도 적용한다.
+
+버전 번호의 증가만으로 실행을 거부하거나 호환 성공을 선언하지 않는다. 외부 도구의 공개 인터페이스 제거, 의미 변경이나 실제 호환 결함은 영향 범위를 구분해 대응하며, 미확인 미래 버전 전체의 무결함을 약속하지 않는다. 구체적인 의존 경계와 동일 배포본의 갱신 전후 검사는 [업데이트 호환성 — 「배포본을 유지한 업데이트 호환성」](design/workflow/verification.md)이 소유한다.
+
 Git Release + Python 관리 도구로 제공하고, 사용자별 시작 명령은 공식 배포 자료의 wheel과 격리 환경으로 준비한다. 프로젝트에는 편집 가능한 하네스 적용본을 두며, 기기 실행 환경이나 wheel을 프로젝트 Git에 기본 포함하지 않는다. 공식 버전 발행은 배포 원본에서 관리한다.
 
 ## 사용자 자료와 권한
@@ -47,6 +51,8 @@ Git Release + Python 관리 도구로 제공하고, 사용자별 시작 명령�
 
 필수 기능과 설치/갱신/복구 및 실행 안내가 실제 배포 환경에서 검증된 상태를 첫 정식 배포 기준으로 삼는다. [검증 계획](verification/README.md)의 미완료 항목을 남기고 기능 일부가 동작했다는 이유로 전체 배포 완료를 선언하지 않는다.
 
+외부 도구만 갱신한 뒤 같은 OnepLoom 배포본으로 필수 사용 흐름이 유지되는 검증도 이 기준에 포함한다. 현재 버전에서 한 번 실행한 결과와 업데이트 전후의 호환성 검증을 구별한다.
+
 ## 상세 요구와 검증 연결
 
 | 요구 묶음 | 상세 계약 | 판단과 검증 |
@@ -54,6 +60,7 @@ Git Release + Python 관리 도구로 제공하고, 사용자별 시작 명령�
 | 조건부 실행과 검증 | [검증 계약](design/workflow/verification.md) | [검증 ADR](decisions/README.md), [수용 입력](verification/acceptance.md) |
 | 연결/선택/명령 | [실행](design/runtime/entry.md), [프로젝트 목록](design/runtime/project-selection.md), [인계](design/runtime/project-entry.md) | [설치 도구 토의](discussions/runtime/distribution.md) |
 | 설치/갱신/기기 관리 | [설치](design/runtime/install.md), [갱신](design/runtime/update.md), [관리](design/runtime/management.md) | [역사적 대안](discussions/history/install.md) |
+| 외부 도구 업데이트 호환성 | [호환성 원칙](design/workflow/verification.md) | [동일 배포본의 갱신 전후 검증](verification/acceptance.md), [배포 필수 조건](development/release-readiness.md) |
 | 설치 진행 표시 | [설치 — 「설치와 이식의 진행 표시」](design/runtime/install.md) | [수용 입력 — 「설치 진행 표시의 검증 입력」](verification/acceptance.md) |
 | 복원/문서/위치표 | [WIKI](design/knowledge/wiki.md), [문서](design/knowledge/documents.md), [위치표](design/knowledge/map.md) | [품질과 실행 토의](discussions/knowledge/reconstruction.md) |
 | 상태/재개/정리 | [복구](design/workflow/recovery.md), [기록](design/workflow/records.md), [저장](design/workflow/storage.md), [유지 관리](design/workflow/maintenance.md) | [SQL 초안](design/workflow/schema.sql), [수용 입력](verification/acceptance.md) |
