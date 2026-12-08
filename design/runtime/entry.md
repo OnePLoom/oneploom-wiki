@@ -509,7 +509,7 @@ Git의 [작업 폴더와 루트 조회](https://git-scm.com/docs/git-rev-parse)�
 
 ### 짧은 명령의 등록과 프로젝트 선택
 
-11/23 사용자가 **격리된 Python 환경과 표준 명령 등록**을 채택했다([ADR 0023](../../decisions/runtime/0023-command-registration.md)). 목표는 사용자가 `oneploom` 또는 `oneploom start`를 입력하면 현재 위치 또는 [명시적으로 선택한 프로젝트 — 「여러 프로젝트의 선택과 실행」](entry.md#%EC%97%AC%EB%9F%AC%20%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%EC%9D%98%20%EC%84%A0%ED%83%9D%EA%B3%BC%20%EC%8B%A4%ED%96%89)의 설치본과 등록 WIKI를 사용하는 것이다. [무인자 시작 — 「시작과 재개의 명령 흐름」](entry.md#%EC%8B%9C%EC%9E%91%EA%B3%BC%20%EC%9E%AC%EA%B0%9C%EC%9D%98%20%EB%AA%85%EB%A0%B9%20%ED%9D%90%EB%A6%84)과 함께 적용하되 하네스 기능은 프로젝트 안에 유지한다. 아래는 채택한 설계이며 실제 기기 등록, PATH 변경과 실행 파일 생성은 아직 하지 않았다.
+11/23 사용자가 **격리된 Python 환경과 표준 명령 등록**을 채택했다([ADR 0023](../../decisions/runtime/0023-command-registration.md)). 목표는 사용자가 `oneploom` 또는 `oneploom start`를 입력하면 현재 위치 또는 [명시적으로 선택한 프로젝트 — 「여러 프로젝트의 선택과 실행」](entry.md#%EC%97%AC%EB%9F%AC%20%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%EC%9D%98%20%EC%84%A0%ED%83%9D%EA%B3%BC%20%EC%8B%A4%ED%96%89)의 설치본과 등록 WIKI를 사용하는 것이다. [무인자 시작 — 「시작과 재개의 명령 흐름」](entry.md#%EC%8B%9C%EC%9E%91%EA%B3%BC%20%EC%9E%AC%EA%B0%9C%EC%9D%98%20%EB%AA%85%EB%A0%B9%20%ED%9D%90%EB%A6%84)과 함께 적용하되 하네스 기능은 프로젝트 안에 유지한다. 12/08 [실행 파일 생성·복사와 두 프로젝트 인계](../../evidence/experiments/runtime/2026-12-08-command-entry.md)를 검증했고, 실제 기기 등록과 PATH 변경은 아직 구현 전이다.
 
 PowerShell은 프로젝트에 파일이 있다는 이유만으로 그 파일 이름을 명령으로 찾지 않는다. [명령 탐색 규칙](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_command_precedence)에 따라 명시 경로 또는 PATH에 등록된 실행 위치 등이 필요하다. PATH는 셸이 명령을 찾는 폴더 목록이며 Codex의 전역 설정과는 다른 사용자 환경이다.
 
@@ -523,7 +523,7 @@ PowerShell은 프로젝트에 파일이 있다는 이유만으로 그 파일 이
 
 #### 등록 파일 형식의 비교
 
-11/22 대안을 비교한 뒤 11/23 사용자가 **Python 패키지의 표준 명령 등록으로 `oneploom.exe`를 만드는 안**을 채택했다. 아래 대안은 선택 근거로 보존한다. 실제 패키지 생성/설치와 Windows 실행은 미완료이며, 설계 채택을 현재 사용자 기기의 변경 허가로 확대하지 않는다.
+11/22 대안을 비교한 뒤 11/23 사용자가 **Python 패키지의 표준 명령 등록으로 `oneploom.exe`를 만드는 안**을 채택했다. 아래 대안은 선택 근거로 보존한다. 12/08 격리한 Windows 환경에서 wheel 생성/설치와 복사한 명령 실행을 확인했으며, 공식 설치기의 사용자 PATH 등록까지 완료한 것은 아니다.
 
 | 방식 | 이점 | 비용과 판단 |
 | --- | --- | --- |
@@ -549,7 +549,7 @@ PowerShell은 프로젝트에 파일이 있다는 이유만으로 그 파일 이
 
 채택안의 비용은 전용 환경의 디스크 용량, 최초 준비 시간과 Python 교체/삭제 후 재구성이다. Python 문서는 가상환경을 이동 가능한 배포본으로 취급하지 않으므로, 준비한 폴더를 단순 이동/이름 변경해 갱신을 끝내지 않는다. 실제 적용할 위치에서 다시 준비하고 명령 연결을 확인한다. 등록 갱신/실패는 기존 설치 보존과 [복구 경계 — 「복구의 대상과 경계」](../workflow/recovery.md)에 연결하며, 연결 프로그램을 복구하는 중 프로젝트 하네스를 자동 갱신하지 않는다. 아래는 11/23에 구체화한 반영/복구 순서와 등록 정보 명세다. 프로젝트 인계 형식과 실제 기기 효과의 구현/검증은 남아 있다.
 
-라이선스는 [pip의 원문](https://github.com/pypa/pip/blob/main/LICENSE.txt)과 [distlib의 원문](https://github.com/pypa/distlib/blob/master/LICENSE.txt)을 확인했다. 현재는 원리를 조사했으며 코드를 복사하거나 배포 파일을 생성하지 않았다. 실제 선택한 설치 도구와 생성/동봉 파일의 출처, 버전, 고지 대상은 [기존 기준 — 「라이선스와 저작권」](../module.md)으로 다시 확인한다. 이번 조회를 최종 배포물의 권리 검증 완료로 표시하지 않는다.
+라이선스는 [pip의 원문](https://github.com/pypa/pip/blob/main/LICENSE.txt)과 [distlib의 원문](https://github.com/pypa/distlib/blob/master/LICENSE.txt)을 확인했다. 12/08 사용한 빌드/설치 도구와 생성 파일의 범위는 [실제 패키지 관측](../../evidence/experiments/runtime/2026-12-08-command-entry.md)의 「표준과 라이선스」에 기록했다. 외부 소스나 생성 exe를 제품 저장소에 복사하지 않는다. 최종 배포물의 출처/고지는 [라이선스와 저작권](../module.md)을 따라 다시 확인한다.
 
 #### 등록과 갱신의 중단 복구
 
