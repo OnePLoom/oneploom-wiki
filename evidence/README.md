@@ -1,6 +1,6 @@
 # 문제 기록과 측정 근거
 
-최신 구현: [최초 기록의 실제 인계와 중단 재개](experiments/recovery/2026-12-06_05-39-07-handoff-execution.md). 준비한 원본과 새 대상의 보호/전체 복사/수신/활성화를 조합하고 중단을 재개한다. Windows 전체 1,095개 통과. 이후 변경 보존을 확인했으며 사용자 명령/Codex 전체 연결은 후속이다.
+현재 구현 상태는 [개발 순서](../development/roadmap.md)가 소유한다. 사용자 명령 설치/관리의 최근 관측은 [명령 관리](experiments/runtime/2026-12-08-command-management.md), [첫 연결](experiments/runtime/2026-12-08-first-connection.md), [설치된 명령의 실제 사용](experiments/runtime/2026-12-08-installed-command-flow.md)에서 확인한다. 아래 기록은 각각의 관측 시점과 검증 범위를 보존한다.
 
 > 검토와 관측 기록. 검토 당시의 후보와 관측을 보존한다. 현재 채택 범위는 결정 목록에서 확인하며, 미실행 계획이나 예비 시험을 제품 검증 완료로 해석하지 않는다.
 
