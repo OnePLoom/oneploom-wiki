@@ -1128,7 +1128,7 @@ DB 참조 수집의 부분 구현과 Windows 검사는 [인계 참조 조회](..
 
 기록에는 OnepLoom 산출물과 적용 자산의 동일성, 갱신 전후 실제 호스트/실행 의존성 버전, 사용한 공개 계약, 입력과 결과, 보존 확인과 남은 한계를 남긴다. 모델 답변의 문구 일치나 시험 실행 시간만으로 기능/성능 동등성을 판정하지 않는다. 자동/모의 검사는 모델 호출 없이 진행하고 실제 AI 사용 검증은 합의한 범위와 비용으로 따로 수행한다.
 
-현재 두 공식 설치의 [실제 외부 WIKI 편집/재개](../evidence/experiments/runtime/2026-12-06_09-03-24-wiki-user-flow.md)는 현재 사용의 근거이며, 동일 배포본을 유지한 업데이트 전후 시험의 완료 근거는 아니다. `experimentalApi`의 불필요한 허용은 제거하고 [현재 두 공식 설치의 안정 조회](../evidence/experiments/runtime/2026-12-07-stable-metadata.md)를 확인했다. npm 실행용 파일 형식 의존의 해소와 실제 배포 자산을 포함한 위 검증은 [출시 준비 V1-03](../development/release-readiness.md)에 미완료로 유지한다.
+현재 두 공식 설치의 [실제 외부 WIKI 편집/재개](../evidence/experiments/runtime/2026-12-06_09-03-24-wiki-user-flow.md)는 현재 사용의 근거이며, 동일 배포본을 유지한 업데이트 전후 시험의 완료 근거는 아니다. `experimentalApi`의 불필요한 허용은 제거하고 [현재 두 공식 설치의 안정 조회](../evidence/experiments/runtime/2026-12-07-stable-metadata.md)를 확인했다. [공개 npm 진입과 Codex 옵션 위임](../evidence/experiments/runtime/2026-12-08-codex-entry.md)으로 cmd 본문/일반 옵션 목록 의존을 제거하고 현재 두 설치의 실제 오류 전달을 확인했다. 실제 배포 자산을 포함한 업데이트 전후 검증은 [출시 준비 V1-03](../development/release-readiness.md)에 미완료로 유지한다.
 
 ### Codex 설정 상속의 검증 입력
 
@@ -1747,6 +1747,8 @@ MCP/SDK/실행 호스트의 지원 버전과 실제 호출 경로를 명시한�
 ### Codex 시작과 재개 인계의 구현 검증
 
 [2026-12-06 실행 기록](../evidence/experiments/runtime/2026-12-06_06-19-12-codex-launch.md)은 새 시작에서 대화 조회 없음, 명시 재개의 프로젝트 대조, 정확한 이름과 모든 목록 페이지, 프로필 조회 거부, 옵션 충돌과 입력 보존을 확인한다. 실제 Windows 콘솔의 인증 화면과 Ctrl+C 종료도 확인했으나 인증 이후 대화/편집은 미확인이다. 이후 내부 WIKI 첫 준비와 공식 독립 실행 관측을 추가했다. 현재 설정 상속, 인증 이후 실제 사용과 전체 설치의 완료 조건은 각각 확인한다.
+
+2026-12-08에는 [공개 등록/긴 옵션 인계](../evidence/experiments/runtime/2026-12-08-codex-entry.md)의 Windows 관련136검사, 현재 두 설치의 도움/오류12사례와 안정 조회2사례, 실제 Node의 합성 등록 실행을 확인했다. 일반 옵션 오류는 해당 Codex 직접 실행과 대조하고, 대상 변경/분리된 값/다른 명령은 OnepLoom 경계로 검사했다. cmd 본문의 추가 명령 미실행과 bin 변경 감지/재발견도 포함한다. 실제 업데이트 전후 검증이나 새 AI 편집의 근거로 사용하지 않는다.
 
 ### 내부 WIKI 준비의 구현 검증
 
