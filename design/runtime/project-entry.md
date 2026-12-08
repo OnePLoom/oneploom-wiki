@@ -6,7 +6,7 @@
 
 2026-11-25 [첫 구현 검사](../../evidence/experiments/runtime/2026-11-25_16-13-58-project-discovery.md)는 Git 루트, 기본/사용자 지정 위치와 설정의 읽기 전용 대조를 확인했다. 2026-12-08 [사용자 명령의 프로젝트 인계](../../evidence/experiments/runtime/2026-12-08-command-entry.md)에서는 표준 wheel로 생성한 명령을 별도 bin에 복사해 실행하고, 두 프로젝트의 WIKI 연결 준비/적용과 실제 DB 재조회를 확인했다. 사용자 지정 위치는 기존 로컬 연결에 등록된 경우를 검증했다.
 
-공식 설치기, 사용자 PATH 등록, 관리 중단 복구/제거, 사용자 지정 위치의 새 clone 첫 준비는 남아 있다. 새 사용자 명령을 거친 실제 Codex TUI와 콘솔 중단도 별도 검증 대상이다. 기존 개발 CLI의 [두 공식 Codex 사용](../../evidence/experiments/runtime/2026-12-06_09-03-24-wiki-user-flow.md)을 새 전체 경로의 완료로 대신하지 않는다. 발견과 파일 대조는 배포자의 신뢰를 인증하는 기능이 아니다.
+사용자 PATH 등록과 관리 중단 복구/제거는 [명령 관리 관측](../../evidence/experiments/runtime/2026-12-08-command-management.md)의 개발 후보로 연결했다. 전체 프로젝트 설치기와 사용자 지정 위치의 새 clone 첫 준비는 남아 있다. 새 사용자 명령을 거친 실제 Codex TUI와 콘솔 중단도 별도 검증 대상이다. 기존 개발 CLI의 [두 공식 Codex 사용](../../evidence/experiments/runtime/2026-12-06_09-03-24-wiki-user-flow.md)을 새 전체 경로의 완료로 대신하지 않는다. 발견과 파일 대조는 배포자의 신뢰를 인증하는 기능이 아니다.
 
 ## 실행 파일과 설치 기준
 

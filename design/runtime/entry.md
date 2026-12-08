@@ -816,7 +816,7 @@ OnepLoom 자체 옵션과 `--` 뒤 Codex 인자는 다른 범위다. 예를 들�
 
 창 닫기도 계속 진행하라는 승인이 아니다. 다만 강제 종료 시 취소 기록이나 정리 코드가 끝까지 실행된다고 보장하지 않는다. 이미 확정된 변경은 보존하고 다음 시작에서 기존 중단/재개 계약에 따라 실제 상태를 확인한다. Codex에 인계된 뒤의 키와 화면 동작은 Codex가 처리한다. [Windows 콘솔 종료 처리](https://learn.microsoft.com/en-us/windows/console/handlerroutine)는 종료 이벤트와 처리 시간의 한계가 있음을 명시한다.
 
-입력 표시와 기본값의 구분은 [Click의 공개 입력 API](https://click.palletsprojects.com/en/stable/prompts/)를 참고한 것이며 새 의존성 도입을 뜻하지 않는다. 일반 연결 적용은 Yes, 삭제/덮어쓰기는 No를 기본값으로 사용한다. 기록 유실을 새 작업 사본으로 오인하지 않도록 최초 준비 여부의 확인은 기존 No를 유지한다. 저장된 미확인 계획을 취소하는 `connect --cancel`도 No를 유지하며 Enter는 계획 취소 요청을 중단한다. 기본값은 호출부에서 명시하고 화면과 실제 선택, 저장할 확인 증거를 같은 판단으로 만든다.
+입력 표시와 기본값의 구분은 [Click의 공개 입력 API](https://click.palletsprojects.com/en/stable/prompts/)를 참고한 것이며 새 의존성 도입을 뜻하지 않는다. 일반 연결 적용과 명시적으로 실행한 첫 명령 설치(`command install`)는 Yes, 삭제/덮어쓰기와 명령 복구/제거는 No를 기본값으로 사용한다. 기록 유실을 새 작업 사본으로 오인하지 않도록 최초 준비 여부의 확인은 기존 No를 유지한다. 저장된 미확인 계획을 취소하는 `connect --cancel`도 No를 유지하며 Enter는 계획 취소 요청을 중단한다. 기본값은 호출부에서 명시하고 화면과 실제 선택, 저장할 확인 증거를 같은 판단으로 만든다.
 
 구현 참고로 [Python argparse](https://docs.python.org/3/library/argparse.html#subcommands)는 하위 명령, 인자 선택과 도움 생성을 제공한다. [GitHub CLI의 종료 코드](https://cli.github.com/manual/gh_help_exit-codes)는 성공, 취소와 인증 필요를 구별하는 공개 사례다. 두 자료는 입력/결과를 분명하게 나누는 근거이며 해당 코드 번호, Python 최신 버전 또는 특정 라이브러리 구성을 그대로 채택하는 뜻은 아니다. Windows 실행 준비와 실제 지원 판단은 [지원 조건의 확인 순서](install.md), 미실행 시험은 [사용 단계별 명령 검증](../../verification/acceptance.md)에 연결한다.
 
