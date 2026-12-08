@@ -2,6 +2,8 @@
 
 ## 현재 위치
 
+2026-12-08 이슈11은 [사용자 설치와 팀 공유의 경계](../design/runtime/install.md#사용자-설치와-팀-공유의-경계)를 반영하는 수정 단계다. 기존 배치의 PR 제출/CI 성공 이후 추가된 완료 조건이며, 배포 목록과 진입/설정 의존을 수정·검증하기 전에는 병합 준비 완료가 아니다.
+
 [프로젝트별 WIKI 연결과 Codex 시작 이슈](https://github.com/OnePLoom/oneploom/issues/8)는 코드 PR9와 WIKI PR6의 병합을 확인해 완료했다. 현재는 [사용자별 명령 설치와 관리 이슈11](https://github.com/OnePLoom/oneploom/issues/11)을 진행한다. 앞선 단위의 완료 범위는 다음과 같다.
 
 | 기능 | 현재 근거 | 남은 경계 |
@@ -12,7 +14,7 @@
 
 이슈8 최종 제출본은 Windows 전체 1,235개를 통과했고 양쪽 main의 병합 후 CI도 성공했다([코드](https://github.com/OnePLoom/oneploom/actions/runs/48029538953), [WIKI](https://github.com/OnePLoom/oneploom-wiki/actions/runs/48029559226)). 취소 보완과 CI 실패/수정 이력은 [연결 취소](../evidence/experiments/runtime/2026-12-06-pending-connection.md), [Windows CI 보완](../evidence/experiments/recovery/2026-12-06-windows-ci.md)에 보존한다. 내부 WIKI의 공유 위치를 개인 경로로 복제하지 않고 같은 DB의 최초 준비/인계를 재사용한다. 외부 WIKI는 두 공식 설치에서 실제 네 요청의 읽기/수정/재개까지 확인했다.
 
-이슈11의 첫 단위는 명령 wheel과 프로젝트 실행 ZIP, 프로젝트 코드로의 인계를 구현했다. [Windows 관측](../evidence/experiments/runtime/2026-12-08-command-entry.md)에서 설치된 exe의 복사 실행과 두 프로젝트 연결 저장, 로컬 전체 1,254개 검사를 확인했다. 사용자별 등록/PATH/손상 복구/제거와 실제 프로세스 종료 뒤 재개도 구현했고 [관리 관측](../evidence/experiments/runtime/2026-12-08-command-management.md)에 현재 결과를 구분한다. 공식 설치 전체는 미완료다.
+이슈11의 사용자별 명령 설치·재사용·복구·제거와 중단 대응을 구현했다. 12/09에는 공통 프로그램을 사용자 설치 영역으로 옮기고 프로젝트 실행본/공유 project.json 의존을 제거했다. 내부/외부 WIKI의 첫 연결과 반복 사용은 개인 DB 하나로 처리한다. [현재 Windows 관측](../evidence/experiments/runtime/2026-12-09-user-runtime.md)에서 전체 1,245개 검사와 실제 패키지 설치를 확인했다. [초기 구현](../evidence/experiments/runtime/2026-12-08-command-entry.md)과 [관리 구현](../evidence/experiments/runtime/2026-12-08-command-management.md)의 수치는 당시 배치의 이력이며 현재 구조의 검증과 구분한다.
 
 ## 첫 배포와 후속 개선의 구분
 

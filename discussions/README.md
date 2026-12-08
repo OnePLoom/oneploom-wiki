@@ -24,3 +24,5 @@
 | [조건부 하네스 재사용, 역공학, Codex와 로컬 AI 전환 계획 초안](history/initial-portability.md) | `discussions/history/initial-portability.md` |
 
 [초기 검토의 읽는 순서](history/README.md)에서 과거안과 현재 결정을 구별한다.
+
+| [사용자 공통 런타임 전환 전 배치 이력](runtime/project-entry-before-user-runtime.md) | `discussions/runtime/project-entry-before-user-runtime.md` |
