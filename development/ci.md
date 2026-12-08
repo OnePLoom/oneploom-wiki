@@ -6,10 +6,10 @@
 
 | 검사 | 확인할 범위 | 현재 단계 |
 | --- | --- | --- |
-| 코드의 Windows tests | 기존 명령/프로젝트 발견 테스트 전체와 실패 전달 | GitHub 검사 성공과 main 필수 등록 완료. PR 병합 전 |
-| WIKI 내부 링크 | 저장소 내부 문서 파일과 섹션의 연결 | 첫 실패를 수정한 뒤 GitHub 검사 성공과 main 필수 등록 완료. PR 병합 전 |
+| 코드의 Windows tests | 현재 제품의 Windows 테스트 전체와 실패 전달 | main 필수 검사로 운영. 최신 제출의 결과는 해당 PR에서 확인 |
+| WIKI 내부 링크 | 검사기 자체와 저장소 내부 문서 파일/섹션의 연결 | main 필수 검사로 운영. 최신 제출의 결과는 해당 PR에서 확인 |
 
-작업의 범위와 전체 완료 조건은 [공통 이슈 4](https://github.com/OnePLoom/oneploom/issues/4)에 연결한다. 한쪽 로컬 검사가 끝났다는 이유로 두 저장소의 CI 구성이 완료됐다고 판단하지 않는다.
+최초 구성과 완료 근거는 [공통 이슈 4](https://github.com/OnePLoom/oneploom/issues/4)와 아래 병합 기록에 연결한다. 현재 실행 조건과 코드 검사 명령은 CONTRIBUTING을 따른다.
 
 ## 실행 코드와 권한의 분리
 
@@ -44,11 +44,31 @@ PR은 병합 대상과 합쳐질 변경을 검사하고, main push는 실제 반
 
 ### 시간 상한과 수동 실행
 
-`timeout-minutes: 15`는 job이 시작된 뒤 준비와 검사에 쓸 초기 최대 시간이다. 작업 대기열 시간이나 제품 사용자의 실행 시간을 제한하지 않는다. [GitHub의 기본 job 상한은 360분](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idtimeout-minutes)이어서, 짧은 검사에서 프로세스가 멈춘 경우를 오래 방치하지 않도록 별도 상한을 둔다.
+job 상한은 시작 뒤 준비와 검사에 쓸 최대 시간이다. 작업 대기열 시간이나 제품 사용자의 실행 시간을 제한하지 않는다. [GitHub의 기본 job 상한은 360분](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idtimeout-minutes)이어서, 멈춘 프로세스를 오래 방치하지 않도록 별도 상한을 둔다.
 
-15분을 최적값으로 입증한 것은 아니다. 로컬 테스트의 초 단위 결과에는 GitHub의 checkout/Python 준비 비용이 없으므로 단순 배수로 계산하지 않는다. 첫 원격 실행부터 준비와 검사 시간을 따로 확인한다. 정상 실행에 여유가 부족하면 원인을 검토해 상한을 조정하고, 멈춤/교착이면 시간을 늘려 숨기지 않는다. 상한 때문에 취소된 결과는 검증 통과가 아니다.
+처음에는 두 검사 모두 15분으로 시작했다. 2026-12-08 명령 설치 검사가 늘어난 뒤 [코드의 정상 실행](https://github.com/OnePLoom/oneploom/actions/runs/48071137198)이 14분 1초 걸려, 코드 job만 25분으로 조정했다. [WIKI 정상 실행](https://github.com/OnePLoom/oneploom-wiki/actions/runs/48071224997)은 27초여서 15분을 유지한다. 실행 조건/검사 대상/성공 판정은 바꾸지 않았다. 코드의 현재 설정은 [CONTRIBUTING의 Windows CI](https://github.com/OnePLoom/oneploom/blob/main/CONTRIBUTING.md#windows-ci)에 연결한다.
+
+25분도 실측 최적값이나 목표 실행 시간이 아니다. 한 번의 성공으로 정상 최악 시간을 확정하지 않고 이후 여러 실행의 준비/검사 시간을 대조한다. 멈춤/교착이면 상한 증가로 숨기지 않는다. 상한 조정은 속도 개선과 별도이며 시간 초과는 검증 통과가 아니다.
 
 빈 `workflow_dispatch:`는 미구현 항목이 아니라 별도 입력 없는 수동 시작 이벤트다. 현재는 PR과 main 변경이 검사의 출발점이며 별도 수동 실행 목적이 없어 제거했다. 일시적 준비 실패는 [기존 실행의 재시도](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs)로 처리한다. 재시도는 원래 커밋을 검사하므로 수정한 코드의 검증은 새 커밋에서 확인한다.
+
+## 다음 CI 개선의 순서
+
+명령 설치 PR에서는 위 상한만 보완한다. 변경 분류와 실제 시간 단축은 별도 개발 단위로 진행하며, 다음 조건을 설계/검증한 뒤 구현한다. [다른 확장 작업과의 순서](../discussions/development/improvement-sequence.md#진행-순서와-소유-문서)와 제품 v1의 필수 작업을 구분한다.
+
+| 단계 | 수행할 작업 | 보존할 기준 |
+| --- | --- | --- |
+| 비용 측정 | 위 코드 실행의 checkout 8초/Python 준비 1초/검사 명령 13분 48초를 출발점으로 테스트별 준비/정리 시간을 측정 | 1,291개 테스트가 보고한 818.936초와 job 전체 시간을 구분. 인접 로그 시각을 개별 테스트의 정확한 시간으로 단정하지 않음 |
+| 변경 분류 | 문서 전용과 실행에 영향을 주는 변경을 구별하고, 모르는 변경은 전체 검사 | 필수 workflow는 항상 실행. 최종 판정 job에서 필요한 하위 검사 실패/취소/예상 밖 생략을 감추지 않음 |
+| 중복 준비 개선 | 불변 시험자료의 생성 재사용부터 비교 | PATH/레지스트리/중단 상태 같은 가변 환경은 독립 유지. 실제 Windows 설치/복구 검사를 mock으로 치환하지 않음 |
+| 필요한 병렬화 | 효과가 남으면 독립 프로세스/job 분할을 비교 | 발견한 전체 테스트와 실행 집합의 누락/중복을 대조. 프로세스 전역 상태를 바꾸는 시험을 단순 스레드로 묶지 않음 |
+| 이벤트별 역할 | PR은 변경 검토, main은 최종 통합 상태 검사. 실제 배포는 해당 기능에서 별도 권한으로 구성 | 같은 검사를 YAML 두 벌에 복제하지 않음. 현재 필수 검사 이름/규칙을 바꾸면 실제 결과 확인과 보호 설정 전환을 함께 수행 |
+
+[unittest의 `durations`](https://docs.python.org/3.13/library/unittest.html#unittest.TextTestRunner)로 실제 테스트 시간을 측정할 수 있다. [CPython workflow](https://github.com/python/cpython/blob/main/.github/workflows/build.yml)와 [변경 분류 구현](https://github.com/python/cpython/blob/main/Tools/build/compute-changes.py)은 역할 분리의 참고 사례이며 전체 구성을 복제하지 않는다. [라이선스](https://github.com/python/cpython/blob/main/LICENSE)를 확인했으며 이번에는 구조 비교만 했다.
+
+[필수 검사 안내](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks)의 workflow 생략 후 Pending 문제와 의존 job 실패 뒤 생략을 모두 검증 입력에 넣는다. PR의 시험용 병합 결과와 main의 실제 반영 상태는 역할이 달라, 시간 단축을 위해 main 검사를 먼저 제거하지 않는다.
+
+현재 두 public 저장소의 표준 GitHub-hosted runner 사용은 [공식 과금 기준](https://docs.github.com/en/actions/concepts/billing-and-usage)상 무료다. [동시 실행/시간/저장 한도](https://docs.github.com/en/actions/reference/limits)는 별도이며 무제한 자원을 뜻하지 않는다. 지금은 [공개 저장소의 self-hosted 보안 부담](https://docs.github.com/en/actions/reference/security/secure-use#hardening-for-self-hosted-runners)을 늘리는 전환보다 hosted 검사의 비용 원인을 줄인다. WIKI는 의존성 설치 3초, 검사기 테스트 5초, 링크 검사 1초였으므로 복잡한 캐시/분할은 우선하지 않는다.
 
 ## Actions 버전과 비밀값
 
