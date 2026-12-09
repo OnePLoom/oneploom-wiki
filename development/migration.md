@@ -6,7 +6,7 @@
 
 ## 대조 범위와 표의 의미
 
-2026-12-09 구현 대응: 아래 조건부 진입과 다섯 skill, Windows 복구 이벤트의 연결을 [최초 하네스 준비 후보](../evidence/experiments/runtime/2026-12-09-harness-initialization.md)에 반영했다. 파일 준비/보존/설치 exe의 관측과 실제 모델의 조건부 분기/복구 성공은 별개이며 전체 대응표를 완료 처리하지 않는다. 프로젝트별 검사 명령을 고정된 Gradle 명령으로 복제하지 않고 실제 빌드/검사 지침을 사용한다.
+2026-12-09 구현 대응: 아래 조건부 진입과 다섯 skill, Windows 복구 이벤트의 연결을 [최초 하네스 준비 후보](../evidence/experiments/runtime/2026-12-09-harness-initialization.md)에 반영했다. 파일 준비/보존/설치 exe와 실제 모델의 조건부 분기/복구 관측을 구분했다. 네 요청과 수동 compact에서 문서 연결, 필요한 구현/검사와 재개를 확인했으며, 이 범위로 전체 대응표나 자동 압축을 완료 처리하지 않는다. 프로젝트별 검사 명령을 고정된 Gradle 명령으로 복제하지 않고 실제 빌드/검사 지침을 사용한다.
 
 현행 기준은 기존 시험 프로젝트의 커밋 `f6e33dd56baa2a651a70d7d0b2cc3ebde6575153`이다. 해당 HEAD와 작업 트리의 추적 변경 없음을 확인한 뒤 AGENTS, `.codex` 추적 파일 25개, 직접 연결된 문서 규칙과 템플릿, Git 제외, CI를 읽었다. 모든 제품 문서의 본문을 감사하거나 현재 Windows 동작을 재시험한 것은 아니다. 과거 실행 결과는 [구조 감사](../discussions/architecture/baseline-audit.md)와 [근거](../evidence/README.md)에 남겨 둔다.
 
