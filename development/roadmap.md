@@ -16,7 +16,7 @@
 
 이슈11의 사용자별 명령 설치·재사용·복구·제거와 중단 대응을 구현했다. 12/09에는 공통 프로그램을 사용자 설치 영역으로 옮기고 프로젝트 실행본/공유 project.json 의존을 제거했다. 내부/외부 WIKI의 첫 연결과 반복 사용은 개인 DB 하나로 처리한다. [현재 Windows 관측](../evidence/experiments/runtime/2026-12-09-user-runtime.md)에서 전체 1,245개 검사와 실제 패키지 설치를 확인했다. [초기 구현](../evidence/experiments/runtime/2026-12-08-command-entry.md)과 [관리 구현](../evidence/experiments/runtime/2026-12-08-command-management.md)의 수치는 당시 배치의 이력이며 현재 구조의 검증과 구분한다.
 
-이슈13의 첫 구현은 [역할별 문서 위치 조회](../evidence/experiments/knowledge/2026-12-09-document-routing.md)다. 기존 개인 연결을 사용해 위치표의 공통/기능 문서를 찾고 누락을 보고한다. 최초 WIKI 입력과 전체 하네스 배치, 기존 파일 보존, hook의 실제 이벤트와 복구 연결은 진행 중이다.
+이슈13에서 [역할별 문서 위치 조회](../evidence/experiments/knowledge/2026-12-09-document-routing.md)에 이어 [최초 하네스 준비와 중단 복구](../evidence/experiments/runtime/2026-12-09-harness-initialization.md)를 구현하고 검증 중이다. 첫 WIKI 입력, 프로젝트 자산의 보존/재사용, 미적용 계획 취소와 실제 설치 exe의 두 WIKI 구성을 확인했다. 파일 준비와 실제 Codex의 skill/문서 연결/복구 이벤트 성공은 구분하며 후자는 아직 남았다.
 
 ## 첫 배포와 후속 개선의 구분
 
