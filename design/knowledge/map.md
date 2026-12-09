@@ -37,6 +37,8 @@ oneploom docs --role requirements --role contract --scope checkout --json
 
 위치 조회 뒤의 외부 편집, Codex의 읽기 권한과 실제 본문 읽기 성공은 별도다. 역할 위치 조회를 WIKI 전체 복원이나 하네스 설치 완료로 표시하지 않는다. 검사와 실제 관측은 [문서 위치 조회 검증](../../evidence/experiments/knowledge/2026-12-09-document-routing.md)에 둔다.
 
+조회 종료 전에는 읽은 위치표의 본문/파일 식별뿐 아니라 등록한 상대 경로가 여전히 같은 실제 파일을 가리키는지도 대조한다. WIKI 안의 junction(폴더 연결)이 다른 표로 바뀌거나 사라진 경우도 `map_changed`다. 변경 이후 모든 편집을 잠그는 기능은 아니다. 연결 준비 전 오류나 잘못된 역할 입력에서도 정상 결과의 `roots`를 출력하려 하지 않고 원래 안내와 종료 코드3/2를 유지한다.
+
 ## 최초 연결을 담당하는 AI와 도구
 
 프로젝트의 `oneploom-docs` skill은 실제 원문으로 최초 위치표를 준비하는 절차를 제공한다. `docs --list --json`의 `roots.code`, `roots.wiki`는 현재 등록한 실제 위치이며, 표가 없어도 이 값과 오류를 반환한다. 이 출력은 현재 사용자에게 위치를 알리는 실행 결과다. 공유 위치표에는 root 이름과 상대 경로만 기록한다.

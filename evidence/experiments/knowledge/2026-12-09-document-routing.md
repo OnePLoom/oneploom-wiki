@@ -36,3 +36,11 @@ Windows 11의 Python 3.13.9에서 위치표, 명령 입력, 기존 연결과 Cod
 코드의 `oneploom/wiki/mapping.py`가 역할과 표 해석을, `oneploom/commands/documents.py`가 명령 결과와 안내를 맡는다. 명령과 기존 DB 연결을 포함한 검사 입력은 `tests/wiki/test_mapping.py`, `tests/commands/test_documents.py`다. [위치표 설계](../../../design/knowledge/map.md)의 「명령으로 문서 위치 조회」가 현재 계약을 소유한다.
 
 JSON의 객체 키 중복은 [RFC 8259](https://www.rfc-editor.org/rfc/rfc8259#section-4)의 상호운용 문제를 근거로 거부한다. Python 표준 라이브러리와 기존 제품의 JSON/경로/파일 관측 코드를 사용하며 외부 구현이나 새 라이브러리를 포함하지 않았다. 명령은 위치를 반환할 뿐 외부 URL을 다운로드하거나 문서 안의 명령을 실행하지 않는다.
+
+## 병합 전 추가 검토의 조회 오류 보완
+
+기존 정상/JSON 검사에서 놓친 두 사례를 보완했다. 일반 텍스트 출력에서 WIKI 연결이 없거나 역할 입력이 잘못되면 정상 결과 전용 필드를 찾다가 추가 예외가 발생했다. 이제 원래 안내와 종료 코드3/2를 유지하며 정상 위치 출력을 호출하지 않는다.
+
+분리 위치표의 junction이 조회 중 다른 폴더로 바뀌어도 옛 대상 파일만 검사하던 문제도 있었다. 등록한 참조를 다시 해석하고 파일 식별/본문과 함께 비교해 `map_changed`로 처리한다. 실제 Windows에서 내부 대상 변경, 범위 밖 연결, 연결 소실과 재조회 성공을 확인했다.
+
+관련 `tests.commands.test_documents`, `tests.wiki.test_mapping`의 **26개가 9.856초에 통과**했다. 합성 Windows 파일/DB와 실제 CLI 프로세스의 검사이며 AI 요청은 없다. 첫 WSL 제한 실행은 제품 검사 시작 전 interop 소켓 오류로 실패했고, Windows 실행이 가능한 권한에서 같은 검사 범위를 수행했다. 새로운 Codex/AI 사용이나 전체 패키지 검증 결과로 확대하지 않는다.
