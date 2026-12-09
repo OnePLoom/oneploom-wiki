@@ -33,6 +33,16 @@
 
 Hatch 소스 배포본은 다시 wheel을 빌드할 때 필요한 루트 `.gitignore`를 자동 포함했다. 처음에는 이를 예상하지 않은 검사로 실패했으며 [공식 설명](https://github.com/pypa/hatch/discussions/368)을 확인한 뒤 공개된 원본 `.gitignore`까지 정확한 목록/바이트 대조 대상으로 지정했다. 개인 상태나 추가 숨김 파일을 포괄적으로 허용하지 않았다. 설치 wheel과 관리 ZIP에는 이 파일이 없다.
 
+## CI 임시 경로 검사 보완
+
+첫 원격 전체 검사 [48188889795](https://github.com/OnePLoom/oneploom/actions/runs/48188889795)는 1,245개를 실행하고 새 패키지 검사의 세 잘못된 진입점 입력에서 실패했다. 예상한 invalid_release보다 file_path_changed가 먼저 발생했다. 위 로컬 PASS를 원격 성공으로 해석하지 않는다.
+
+새 검사만 임시 폴더를 실제 경로로 해석하지 않고 저수준 파일 검사에 전달했다. 외부 관리 실행기와 기존 설치 검사처럼 Path.resolve()로 실제 위치를 준비하고, 잘못된 진입점 검사 전에 정상 패키지의 해시/검사 성공도 확인하도록 보완했다. 제품의 경로 보호나 기대 오류는 완화하지 않았다.
+
+원래 패키지 검사 6개는 0.193초에, junction 별칭을 거친 같은 6개는 0.212초에 통과했다. 수정 전 junction 조건에서는 세 입력이 unsupported_file로 실패했다. 이는 보호 단계가 본문 검사보다 먼저 동작하는 조건의 대조이며 CI와 동일한 경로 종류/오류의 재현이라고 주장하지 않는다. 로컬에는 해당 시험 폴더의 짧은 경로 별칭이 생성되지 않았다.
+
+제품 코드와 실제 패키지는 그대로이며 테스트 준비 한 파일만 바뀌었다. [수정 후 전체 CI 48191478305](https://github.com/OnePLoom/oneploom/actions/runs/48191478305)는 같은 1,245개/건너뜀 0개를 891.956초에 통과했다. 원래 전체 범위를 줄이지 않았으며 로컬과 원격의 실행 시간 차이를 성능 개선이나 회귀로 단정하지 않는다.
+
 ## 근거와 한계
 
 표준 [console_scripts](https://packaging.python.org/en/latest/specifications/entry-points/#use-for-scripts)로 설치된 명령을 직접 실행했다. [Hatch 파일 선택](https://hatch.pypa.io/latest/config/build/#file-selection)을 제품 Python/SQL로 제한하고 실제 압축 파일을 열어 목록을 대조했다. 외부 구현 코드를 복사하거나 새 실행 의존성을 추가하지 않았다. 기존 MIT 고지와 패키지 LICENSE는 유지한다.
