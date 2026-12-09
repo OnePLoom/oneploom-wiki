@@ -1,6 +1,6 @@
 # SQLite 저장 규칙
 
-2026-11-17에 유지 관리 관계를 보강했고 이후 최초 DB 생성, 계획/승인, 연결 변경, 백업 복구와 최초 인계를 제품 코드에 연결했다. [기록의 의미와 파일](records.md)을 관계, 키, 저장/조회 규칙으로 옮긴다. 현재 구조의 원본은 코드 저장소의 `oneploom/state/sql/` 아래 `schema.sql`, `connection.sql`, `plan_decisions.sql`, `repair.sql`이다. WIKI의 [schema.sql](schema.sql)은 이전 예비 검사를 재현하는 고정 설계 입력으로 보존하며 제품 실행은 참조하지 않는다.
+2026-11-17에 유지 관리 관계를 보강했고 이후 최초 DB 생성, 계획/승인, 연결 변경, 백업 복구와 최초 인계를 제품 코드에 연결했다. [기록의 의미와 파일](records.md)을 관계, 키, 저장/조회 규칙으로 옮긴다. 현재 구조의 원본은 코드 저장소의 `oneploom/state/sql/`이며 생성기가 사용하는 목록은 `state/initialization.py`가 소유한다. WIKI의 [schema.sql](schema.sql)은 이전 예비 검사를 재현하는 고정 설계 입력으로 보존하며 제품 실행은 참조하지 않는다.
 
 이전 WSL 메모리 검사의 저장 29개, 인계 6개와 유지 관리 29개는 당시 관계의 관측이다. 현재 [Windows 초기화 검사](../../evidence/experiments/recovery/2026-11-30_09-51-02-database-initialization.md)는 제품 SQL과 최초 기록을 다루며 설치/인계/업데이트 전체 효과, 장치 장애와 실제 복원 완료를 증명하지 않는다. 같은 DB를 사용한다는 이유로 효과를 가짜 검사나 PASS로 바꾸지 않는다.
 
@@ -14,11 +14,19 @@ DB 저장 기반의 존재와 기능별 적용 시점은 구분한다. v1의 설
 
 현재 `state/database.py`는 DB 식별, 실행 조건과 트랜잭션 수명을 맡는다. `state/initialization.py`는 이를 이용해 제품 SQL과 첫 작업/계획을 함께 생성한다. Windows의 새 파일 확보는 `platforms/windows/files.py`에 두며 DB 기반은 계획 저장이나 초기화 모듈을 역으로 불러오지 않는다. 현용 프로젝트 연결 조회는 `projects/store.py`가 받은 트랜잭션에서 수행하며 `projects/config.py`의 값 검사를 재사용한다. 이 조회 모듈은 실제 WIKI 확인이나 DB 초기화를 호출하지 않는다. 분리 전 `storage.py`와 `connection_store.py`의 기록은 당시 구현 위치다.
 
-최초 생성기는 고정한 제품 패키지의 `state/sql/`에서 SQL 네 파일을 읽는다. [Python 표준 패키지 리소스 API](https://docs.python.org/3.13/library/importlib.resources.html)를 사용하며 현재 작업 폴더나 사용자 입력을 SQL 탐색 기준으로 삼지 않는다. 네 파일을 모두 읽고 해독한 뒤 새 DB를 확보하므로 누락/접근/UTF-8 오류가 빈 DB를 남기지 않는다. 패키지에 SQL이 실제 포함되는지는 후속 빌드/설치 검사에서 별도로 확인한다.
+최초 생성기는 `state/initialization.py`에 명시한 제품 패키지의 `state/sql/` 파일을 읽는다. [Python 표준 패키지 리소스 API](https://docs.python.org/3.13/library/importlib.resources.html)를 사용하며 현재 작업 폴더나 사용자 입력을 SQL 탐색 기준으로 삼지 않는다. 지정 파일을 모두 읽고 해독한 뒤 새 DB를 확보하므로 누락/접근/UTF-8 오류가 빈 DB를 남기지 않는다. 패키지에 SQL이 실제 포함되는지는 후속 빌드/설치 검사에서 별도로 확인한다.
 
 다른 기능의 기존 DB 접근은 `state.database.transaction`, 최초 생성은 `state.initialization.initialize_database`를 사용한다. `_state_path`, `_check_identity`, `_check_runtime`, `_check_request`, `_open_transaction`은 state 내부 조합용이며 일반 저장에서 앞선 확인을 건너뛰는 대체 진입점으로 사용하지 않는다. [내부 함수의 호출 경계](../../discussions/development/package-layout.md#호출%20경계와%20내부%20함수%20이름)를 따른다.
 
 파일과 책임을 나눠도 DB는 하나이며 구조, metadata와 첫 작업/계획은 같은 트랜잭션에서 저장한다. 파일 보호의 공유 범위, 기존 DB의 조회/쓰기와 실패/중단 계약도 유지한다. [DB 책임 분리 검증](../../evidence/experiments/recovery/2026-12-01_08-16-18-state-boundary.md)에서 기존 301개를 포함한 Windows 전체 304개와 SQL 정의 보존을 확인했다. 실제 CLI 연결 저장이나 이전/복구 전체의 완료는 아니다.
+
+### Windows DB와 journal 경로
+
+DB 파일 자체가 열려도 저장 중 사용하는 `-journal` 경로는 더 길다. 현재 공통 연결은 호출부가 검증하거나 직접 확보한 로컬 절대 경로를 Windows 확장 경로로 표현하고, URI 특수문자를 인코딩한 뒤 SQLite의 `win32-longpath` VFS(파일 접근 계층)에 전달한다. 기존 파일 전용 `mode=rw`, 읽기 전용 `mode=ro`, 잠금과 DELETE journal/EXTRA 동기화 계약은 유지한다. 사용자 입력에서 장치/네트워크 경로를 새로 허용하거나 Windows 설정을 변경하는 기능은 아니다.
+
+SQLite의 `database_list`가 돌려주는 확장 표기는 공통 `connection_path()`에서 일반 로컬 절대 경로로 되돌린다. 설치 인계의 기존 위치 기록과 비교할 때도 이 해석을 사용한다. 동일 파일/부모 식별과 인계 단계 대조는 유지하며, 사용자 입력이나 DB 기록을 일괄 변환하지 않는다.
+
+[Windows 확장 경로](https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation), [SQLite Windows VFS](https://sqlite.org/vfs.html#standard_windows_vfses)와 [URI 옵션](https://sqlite.org/uri.html)을 사용했다. 경로 길이만으로 자동 우회하거나 잠금을 끄는 VFS를 선택하지 않는다. 같은 연결을 최초 생성, 조회/저장과 사본 복사에서 사용한다. 실제 재현과 저장/복구 검사는 [최초 준비 관측](../../evidence/experiments/runtime/2026-12-09-harness-initialization.md)의 「긴 DB 경로의 저장 실패 보완」을 따른다. 전체 제품이 모든 길이의 경로를 지원한다고 확대하지 않는다.
 
 ### DB 형식의 첫 배포 기준
 
