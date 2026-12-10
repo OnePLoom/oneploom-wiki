@@ -630,19 +630,19 @@ v1은 한 프로젝트의 적용본 한 벌을 설치하고 재사용한다. 이
 | 현재 상태 | 처리 |
 | --- | --- |
 | WIKI 연결 없음 | 내부/외부 WIKI 경로와 새 로컬 기록 여부를 확인하는 기존 연결 절차로 안내 |
-| 연결은 있고 하네스 계획 없음 | 적용할 경로와 기존 내용 보존 범위를 표시. 확인 전에는 계획만 저장 |
+| 연결은 있고 하네스 계획 없음 | Codex로 기존 규칙을 분석해 재사용/추가/충돌 후보를 만들고 변경 전후를 표시. 확인 전에는 계획만 저장 |
 | 같은 계획을 승인했고 완료 전 | 현재 관측과 원래 승인 범위가 같을 때 남은 파일 저장만 재개 |
 | 적용 완료 후 사용자 편집 | 기존 적용본을 재사용. 공식 원본으로 되돌리거나 완료된 설치를 재실행하지 않음 |
 | 새 clone에 전용 자산 전체가 있음 | 현재 파일을 사용자 적용본으로 재사용하고 개인 연결/로컬 기록만 별도 준비. 생성 기준을 추정하지 않음 |
 | 전용 이름의 일부만 존재하거나 설정이 잘못됨 | 기존 파일을 보존하고 충돌/형식을 안내. 자동 덮어쓰기, 추적 해제나 원문 삭제 없음 |
 
-자동화는 `init --prepare --json`의 `plan_ref`를 받아 사용자에게 변경 범위를 보여 준 뒤 `init --apply --input FILE|- --json`에 `{ "plan_ref": ..., "evidence": { "channel": "terminal", "response": "y" } }`를 전달한다. 준비 결과나 AI의 추정을 사용자 승인으로 바꾸지 않는다. `init --preview --json`은 계획을 저장하지 않는다.
+자동화는 AI 분석을 포함하는 `init --prepare --json`의 `plan_ref`와 `review`를 받아 사용자에게 변경 전후/영향을 보여 준 뒤 `init --apply --input FILE|- --json`에 `{ "plan_ref": ..., "evidence": { "channel": "terminal", "response": "y" } }`를 전달한다. 별도 분석 옵션은 `--` 뒤에 `--profile=NAME`처럼 전달하고 미적용 후보의 적용에서도 같은 설정 옵션을 사용한다. 준비 결과나 AI의 추정을 사용자 승인으로 바꾸지 않는다. `init --preview --json`은 계획을 저장하거나 모델을 실행하지 않는다. 세부 책임과 현재 한계는 [Codex 분석과 후보 적용](entry.md#codex-분석과-후보-적용)을 따른다.
 
 현재 배치는 다음과 같다. 아래는 소비 프로젝트의 자산이며 OnepLoom 개발 저장소의 개발용 skill과는 별개다.
 
 | 위치 | 역할 |
 | --- | --- |
-| 기존 `AGENTS.md`, 이미 우선 파일이 있으면 `AGENTS.override.md`의 OnepLoom 구역 | Direct/Scoped/Harness 판단, 조건별 게이트와 최소 라우팅. 기존 본문/인코딩을 임의 변환하지 않음 |
+| 기존 유효 AGENTS/override/설정 대체 파일의 필요한 구간 | Direct/Scoped/Harness 판단, 조건별 게이트와 최소 라우팅. 동등한 기존 규칙은 재사용하며 승인한 구간만 수정. 실제 선택 중인 지침에만 합의한 변경을 적용하며 새 우선 파일로 기존 지침을 가리지 않음 |
 | `.agents/skills/oneploom-{docs,verify,retry,runbook,followup}/SKILL.md` | 필요한 조건에서만 세부 절차 읽기. 사용자 수정과 무관한 개인 skill 보존 |
 | `.codex/hooks.json`의 세 이벤트 | SessionStart, PreCompact, PostCompact에서 `oneploom followup` 호출. 기존 JSON/TOML 등록과 다른 hook 보존 |
 | `oneploom/followup.py` | 프로젝트가 편집할 복구 처리기. 설치된 공통 프로그램이 현재 작업 사본에서 호출 |
