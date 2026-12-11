@@ -2,6 +2,8 @@
 
 개별 관측의 범위와 공개 한계를 각 문서에서 확인한다.
 
+- [설치 완료 뒤 내부 자료 정리](2026-12-11-install-cleanup.md): 명령 중간 사본/이전 환경, 최초 인계 원본의 자동 정리와 실제 Windows 중단·재개·사용자 자료 보존.
+
 - [최초 하네스 준비와 중단 복구](2026-12-09-harness-initialization.md): 실제 설치 패키지의 내부/외부 적용과 사용자 변경 보존, 미적용 계획 취소. 실제 Codex 네 요청과 수동 compact, 접근/시험 runtime 오류의 복구, SQLite journal 경로 보완을 구분해 기록.
 
 - [설치된 명령의 Codex 사용과 대화 재개](2026-12-08-installed-command-flow.md): 실제 설치 exe의 npm 시작/native 재개, 외부 WIKI 편집 2회와 정상 종료. 붙여넣기 옵션 누락과 미확인 범위 구분.
