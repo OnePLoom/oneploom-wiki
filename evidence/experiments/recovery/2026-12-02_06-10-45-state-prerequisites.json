@@ -591,5 +591,326 @@
       "failures": 0,
       "scope": "whole suite with case and pathspec environment fix"
     }
-  ]
+  ],
+  "git_ignore_observations": [
+    {
+      "query": ".harness/",
+      "case": "root-directory",
+      "tracked": [],
+      "ignore_exit_code": 0,
+      "matches": [
+        {
+          "source": ".gitignore",
+          "line": "1",
+          "pattern": "/.harness/",
+          "path": ".harness/"
+        },
+        {
+          "source": ".gitignore",
+          "line": "1",
+          "pattern": "/.harness/",
+          "path": ".harness/state/state.db"
+        }
+      ]
+    },
+    {
+      "query": ".harness/",
+      "case": "children-only",
+      "tracked": [],
+      "ignore_exit_code": 0,
+      "matches": [
+        {
+          "source": ".gitignore",
+          "line": "1",
+          "pattern": "/.harness/*",
+          "path": ".harness/"
+        },
+        {
+          "source": ".gitignore",
+          "line": "1",
+          "pattern": "/.harness/*",
+          "path": ".harness/state/state.db"
+        }
+      ]
+    },
+    {
+      "query": ".harness/",
+      "case": "parent-reincluded",
+      "tracked": [],
+      "ignore_exit_code": 1,
+      "matches": [
+        {
+          "source": "",
+          "line": "",
+          "pattern": "",
+          "path": ".harness/"
+        },
+        {
+          "source": "",
+          "line": "",
+          "pattern": "",
+          "path": ".harness/state/state.db"
+        }
+      ]
+    },
+    {
+      "query": ".harness/",
+      "case": "child-reincluded",
+      "tracked": [],
+      "ignore_exit_code": 0,
+      "matches": [
+        {
+          "source": ".gitignore",
+          "line": "1",
+          "pattern": "/.harness/",
+          "path": ".harness/"
+        },
+        {
+          "source": ".gitignore",
+          "line": "1",
+          "pattern": "/.harness/",
+          "path": ".harness/state/state.db"
+        }
+      ]
+    },
+    {
+      "query": ".harness/",
+      "case": "local-exclude",
+      "tracked": [],
+      "ignore_exit_code": 0,
+      "matches": [
+        {
+          "source": ".git/info/exclude",
+          "line": "1",
+          "pattern": "/.harness/",
+          "path": ".harness/"
+        },
+        {
+          "source": ".git/info/exclude",
+          "line": "1",
+          "pattern": "/.harness/",
+          "path": ".harness/state/state.db"
+        }
+      ]
+    },
+    {
+      "query": ".harness/",
+      "case": "no-rule",
+      "tracked": [],
+      "ignore_exit_code": 1,
+      "matches": [
+        {
+          "source": "",
+          "line": "",
+          "pattern": "",
+          "path": ".harness/"
+        },
+        {
+          "source": "",
+          "line": "",
+          "pattern": "",
+          "path": ".harness/state/state.db"
+        }
+      ]
+    },
+    {
+      "query": ".harness/",
+      "case": "forced-tracked",
+      "tracked": [
+        ".harness/state/state.db"
+      ],
+      "ignore_exit_code": 0,
+      "matches": [
+        {
+          "source": ".gitignore",
+          "line": "1",
+          "pattern": "/.harness/",
+          "path": ".harness/"
+        },
+        {
+          "source": ".gitignore",
+          "line": "1",
+          "pattern": "/.harness/",
+          "path": ".harness/state/state.db"
+        }
+      ]
+    },
+    {
+      "query": ".harness",
+      "case": "root-directory",
+      "tracked": [],
+      "ignore_exit_code": 0,
+      "matches": [
+        {
+          "source": ".gitignore",
+          "line": "1",
+          "pattern": "/.harness/",
+          "path": ".harness"
+        },
+        {
+          "source": ".gitignore",
+          "line": "1",
+          "pattern": "/.harness/",
+          "path": ".harness/state/state.db"
+        }
+      ]
+    },
+    {
+      "query": ".harness",
+      "case": "children-only",
+      "tracked": [],
+      "ignore_exit_code": 0,
+      "matches": [
+        {
+          "source": "",
+          "line": "",
+          "pattern": "",
+          "path": ".harness"
+        },
+        {
+          "source": ".gitignore",
+          "line": "1",
+          "pattern": "/.harness/*",
+          "path": ".harness/state/state.db"
+        }
+      ]
+    },
+    {
+      "query": ".harness",
+      "case": "absent-area",
+      "tracked": [],
+      "ignore_exit_code": 0,
+      "matches": [
+        {
+          "source": "",
+          "line": "",
+          "pattern": "",
+          "path": ".harness"
+        },
+        {
+          "source": ".gitignore",
+          "line": "1",
+          "pattern": "/.harness/",
+          "path": ".harness/state/state.db"
+        }
+      ]
+    },
+    {
+      "query": ".harness",
+      "case": "parent-reincluded",
+      "tracked": [],
+      "ignore_exit_code": 0,
+      "matches": [
+        {
+          "source": ".gitignore",
+          "line": "2",
+          "pattern": "!/.harness/",
+          "path": ".harness"
+        },
+        {
+          "source": "",
+          "line": "",
+          "pattern": "",
+          "path": ".harness/state/state.db"
+        }
+      ]
+    },
+    {
+      "query": ".harness",
+      "case": "child-reincluded",
+      "tracked": [],
+      "ignore_exit_code": 0,
+      "matches": [
+        {
+          "source": ".gitignore",
+          "line": "1",
+          "pattern": "/.harness/",
+          "path": ".harness"
+        },
+        {
+          "source": ".gitignore",
+          "line": "1",
+          "pattern": "/.harness/",
+          "path": ".harness/state/state.db"
+        }
+      ]
+    },
+    {
+      "query": ".harness",
+      "case": "local-exclude",
+      "tracked": [],
+      "ignore_exit_code": 0,
+      "matches": [
+        {
+          "source": ".git/info/exclude",
+          "line": "1",
+          "pattern": "/.harness/",
+          "path": ".harness"
+        },
+        {
+          "source": ".git/info/exclude",
+          "line": "1",
+          "pattern": "/.harness/",
+          "path": ".harness/state/state.db"
+        }
+      ]
+    },
+    {
+      "query": ".harness",
+      "case": "no-rule",
+      "tracked": [],
+      "ignore_exit_code": 1,
+      "matches": [
+        {
+          "source": "",
+          "line": "",
+          "pattern": "",
+          "path": ".harness"
+        },
+        {
+          "source": "",
+          "line": "",
+          "pattern": "",
+          "path": ".harness/state/state.db"
+        }
+      ]
+    },
+    {
+      "query": ".harness",
+      "case": "forced-tracked",
+      "tracked": [
+        ".harness/state/state.db"
+      ],
+      "ignore_exit_code": 0,
+      "matches": [
+        {
+          "source": ".gitignore",
+          "line": "1",
+          "pattern": "/.harness/",
+          "path": ".harness"
+        },
+        {
+          "source": ".gitignore",
+          "line": "1",
+          "pattern": "/.harness/",
+          "path": ".harness/state/state.db"
+        }
+      ]
+    }
+  ],
+  "case_observations": {
+    ".harness": {
+      "exit": 0,
+      "files": [
+        ""
+      ]
+    },
+    ":(icase).harness": {
+      "exit": 0,
+      "files": [
+        ".HARNESS/state/secret",
+        ""
+      ]
+    }
+  }
 }

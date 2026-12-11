@@ -53,4 +53,4 @@ py -3 -B -X utf8 -W error::DeprecationWarning tools/run_tests.py
 
 외부 코드를 복사하거나 새 라이브러리를 편입하지 않았다. [SQLite의 이용 조건](https://www.sqlite.org/copyright.html)과 [Django의 BSD 라이선스](https://github.com/django/django/blob/stable/5.2.x/LICENSE)를 확인해 참고/편입을 구분했다.
 
-[입력과 검사 목록](2026-12-01_12-12-08-connection-apply.json), [최종 실행 로그](2026-12-01_12-12-08-connection-apply.log)를 함께 제공한다. 원래 실패 로그는 실패 건수/원인과 구분해 보존했고 이 최종 로그와 바꿔 쓰지 않았다.
+[입력과 검사 목록](2026-12-01_12-12-08-connection-apply.json)을 제공한다. 위에 기록한 첫 실패의 건수·원인과 최종 결과를 구분하며 실패를 최종 성공으로 바꿔 쓰지 않는다.

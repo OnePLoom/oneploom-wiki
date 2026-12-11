@@ -142,5 +142,23 @@
     "Header check is not a full database integrity check",
     "Read guard can reject a concurrently open writer",
     "Existing file metadata and ownership work remains open"
+  ],
+  "probe_observations": [
+    {
+      "wal_added_files": [
+        "프로젝트\\.harness\\state\\state.db-shm",
+        "프로젝트\\.harness\\state\\state.db-wal"
+      ],
+      "changed_files": []
+    },
+    {
+      "shared_read_guard_sqlite_metadata": [
+        2
+      ]
+    },
+    {
+      "writer_rejected": true,
+      "windows_error": 32
+    }
   ]
 }

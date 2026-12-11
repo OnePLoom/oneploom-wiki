@@ -19,8 +19,7 @@
         "oneploom/projects/changes.py": "3a3af42ba64e16049c0b7c49fc90795b8d93adc19aee38f037fa256a1422c3a7",
         "oneploom/projects/recovery.py": "17aae2d4e5c7366390498b68187539f6b1cac5e1ebbeffe676efb921053b4dc7",
         "tests/projects/test_recovery.py": "614646e2fbd40f894ff067837aa0cd0359ae2d192309d72c09ad8377a6c9f2c8"
-      },
-      "log": "2026-12-03_21-00-03-setup-inspection-first.log"
+      }
     },
     {
       "label": "targeted-2",
@@ -31,8 +30,7 @@
       "inputs_unchanged": true,
       "input_difference_from_final": {
         "tests/projects/test_recovery.py": "43964aee113547b64fdfc1a98bc849e77eceef29b787942e35b6644635ae7e6d"
-      },
-      "log": "2026-12-03_21-00-03-setup-inspection-second.log"
+      }
     },
     {
       "label": "targeted-3",
@@ -41,8 +39,7 @@
       "command_seconds": 48.67612267599998,
       "exit_code": 0,
       "inputs_unchanged": true,
-      "input_difference_from_final": {},
-      "log": "2026-12-03_21-00-03-setup-inspection-retry.log"
+      "input_difference_from_final": {}
     },
     {
       "label": "full",
@@ -51,8 +48,7 @@
       "command_seconds": 77.31114864999995,
       "exit_code": 0,
       "inputs_unchanged": true,
-      "input_difference_from_final": {},
-      "log": "2026-12-03_21-00-03-setup-inspection.log"
+      "input_difference_from_final": {}
     }
   ],
   "final_inputs": {

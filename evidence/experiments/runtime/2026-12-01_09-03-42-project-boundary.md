@@ -18,7 +18,7 @@ py -3 -B -X utf8 -W error::DeprecationWarning tools/run_tests.py
 
 Windows11/Python3.13.9/Git2.52.0.windows.1/PowerShell5.1.26100.10068에서 기존304개가 실패/오류/skip0으로 통과했다. 이동 전후 테스트 목록도304개로 같고 누락/추가0이다. 검사19.645초, 명령21.714초이며 성능 개선율이 아니다. 실제 Python과 PowerShell CLI 호출, 프로젝트별 WIKI 분리, Git 경계와 기존 파일 보존 검사는 원래 전체 범위에 포함된다.
 
-별도 Windows Python 프로세스3개에서 config와 store의 독립 import 및 CLI import를 확인했다. config/store는 discovery, connection, CLI와 DB 수명 모듈을 불러오지 않았다. 검사 입력49개와 원래 SQL/저장 로직의 보존을 대조한다. [출력](2026-12-01_09-03-42-project-boundary.log)과 [판정/입력](2026-12-01_09-03-42-project-boundary.json)에 근거를 보존한다.
+별도 Windows Python 프로세스3개에서 config와 store의 독립 import 및 CLI import를 확인했다. config/store는 discovery, connection, CLI와 DB 수명 모듈을 불러오지 않았다. 검사 입력49개와 원래 SQL/저장 로직의 보존을 대조한다. [판정/입력](2026-12-01_09-03-42-project-boundary.json)에 근거를 보존한다.
 
 ## 검증의 한계
 

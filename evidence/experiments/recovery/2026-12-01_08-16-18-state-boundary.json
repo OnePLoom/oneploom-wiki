@@ -14,7 +14,6 @@
     "test_seconds": 19.507,
     "errors": 0,
     "skipped": 0,
-    "log": "2026-12-01_08-16-18-state-boundary.log",
     "sha256": "f4b0c525b3660cae05186d731d0b570c6f915b32dfaa67dc415aa5b59ff446cd"
   },
   "test_discovery": {

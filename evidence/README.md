@@ -1,12 +1,12 @@
 # 문제 기록과 측정 근거
 
-현재 구현 상태는 [개발 순서](../development/roadmap.md)가 소유한다. 사용자 명령 설치/관리의 최근 관측은 [명령 관리](experiments/runtime/2026-12-08-command-management.md), [첫 연결](experiments/runtime/2026-12-08-first-connection.md), [설치된 명령의 실제 사용](experiments/runtime/2026-12-08-installed-command-flow.md)에서 확인한다. 아래 기록은 각각의 관측 시점과 검증 범위를 보존한다.
+현재 구현 상태는 [개발 순서](../development/roadmap.md)가 소유한다. 주제별 관측은 [실험 목록](experiments/README.md), 제공 자료의 범위는 [기록 기준](recording.md#공개된-자료와-재현-한계)에서 확인한다. 아래 기록은 각각의 관측 시점과 검증 범위를 보존한다.
 
 > 검토와 관측 기록. 검토 당시의 후보와 관측을 보존한다. 현재 채택 범위는 결정 목록에서 확인하며, 미실행 계획이나 예비 시험을 제품 검증 완료로 해석하지 않는다.
 
 OnepLoom의 설계 판단에 사용한 예비 관측과 검증 근거를 연결한다. 현재 제품의 검증 상태와 과거 시험의 확인 범위를 구별한다.
 
-최신 제품 검사: [새 내부 상태의 접근 정책](experiments/recovery/2026-12-06_04-17-03-handoff-access-policy.md). 최초 보존 폴더의 권한 준비를 연결했고 Windows 전체1,079개가 통과했다. Codex 비AI 접근의 실행 방식별 차이와 미검증 범위를 별도로 기록한다. 전체 설치와 Codex 실행 완료는 아니다.
+2026-12-06 관측: [새 내부 상태의 접근 정책](experiments/recovery/2026-12-06_04-17-03-handoff-access-policy.md). 당시 최초 보존 폴더의 권한 준비를 연결했고 Windows 전체1,079개가 통과했다. Codex 비AI 접근의 실행 방식별 차이와 미검증 범위를 별도로 기록한다. 이 관측만으로 전체 설치와 Codex 실행 완료를 뜻하지 않는다.
 
 ## 기록 위치와 보존
 

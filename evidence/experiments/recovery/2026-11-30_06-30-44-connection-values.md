@@ -12,7 +12,7 @@ connection.py는 운영 값을 명시적으로 받아 기존 WIKI/위치표 검�
 
 ## 결과와 발견한 부작용
 
-최초 206개 통과 뒤 UTF-8 경계를 보강한 전체 207개에서 기존 파일 생성 검사 하나가 실패했다. 공통 windows_path의 새 UTF-8 검사가 기존 파일 API보다 먼저 실패해 오류 이름이 invalid_file_request에서 unsupported_file_location으로 바뀌었다.
+최초 206개 통과 뒤 UTF-8 경계를 보강한 전체 207개(unittest 12.177초)에서 기존 파일 생성 검사 하나가 실패했다. 공통 windows_path의 새 UTF-8 검사가 기존 파일 API보다 먼저 실패해 오류 이름이 invalid_file_request에서 unsupported_file_location으로 바뀌었다.
 
 기존 테스트의 기대값을 바꾸지 않았다. UTF-8 설정의 검사를 connection.py의 입력 경계로 옮기고 공통 Windows 파일 경로 계약을 보존했다. 같은 전체 범위의 최종 207개가 실패/오류/건너뜀 없이 통과했다. unittest 12.199초는 이 환경의 전체 검사 실행 시간이며 사용자 시작 시간이나 성능 개선율이 아니다.
 
@@ -22,8 +22,6 @@ connection.py는 운영 값을 명시적으로 받아 기존 WIKI/위치표 검�
 
 ## 근거
 
-- [최종 전체 출력](2026-11-30_06-30-44-connection-values.log)
-- [원래 범위의 실패 출력](2026-11-30_06-30-44-connection-values-failed.log): traceback의 로컬 루트만 표시용 기호로 바꿨으며 오류와 검사 이름/결과는 보존했다.
 - [입력 해시와 결과](2026-11-30_06-30-44-connection-values.json)
 
 SQL 관계와 조회의 적용 근거는 [SQLite CREATE TABLE](https://www.sqlite.org/lang_createtable.html), [Python sqlite3](https://docs.python.org/3.13/library/sqlite3.html)다. 공식 계약을 참고했으며 외부 코드를 복제하거나 새 의존성을 추가하지 않았다.

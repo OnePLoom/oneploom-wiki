@@ -92,7 +92,8 @@
         "probe_security.py": "9e6373140f981355ef2738311e01f5ebcc2f71131a7a70f22650fe423872c10d"
       },
       "elapsed_seconds": 0.292544160001853,
-      "started": null
+      "started": null,
+      "unittest_seconds": 0.058
     },
     {
       "id": "unconditional_security",
@@ -164,7 +165,8 @@
         "probe_separate_security.py": "42aa78bfea552e27f0a5c3c26b57e8e0c475e3efb23d80873e7d739463cf499b"
       },
       "elapsed_seconds": 0.34197212399885757,
-      "started": null
+      "started": null,
+      "unittest_seconds": 0.069
     },
     {
       "id": "selective_security",
@@ -236,7 +238,8 @@
         "security_flags.py": "b543a082658fa2d4aeb906e5488c2fc32b6f539389580638b6415ace976cf5e0"
       },
       "elapsed_seconds": 0.2855089599979692,
-      "started": "2026-11-30T05:08:02.093960+09:00"
+      "started": "2026-11-30T05:08:02.093960+09:00",
+      "unittest_seconds": 0.057
     },
     {
       "id": "inheritance_first",
@@ -341,7 +344,8 @@
         "security_flags.py": "b543a082658fa2d4aeb906e5488c2fc32b6f539389580638b6415ace976cf5e0"
       },
       "elapsed_seconds": 0.4201310110001941,
-      "started": "2026-11-30T05:09:57.168248+09:00"
+      "started": "2026-11-30T05:09:57.168248+09:00",
+      "unittest_seconds": 0.148
     },
     {
       "id": "native_comparison",
@@ -448,7 +452,8 @@
         "security_flags.py": "186127d2043c3f48311fccc2610f2646ce6def0ba526b3e76782b86f39f67a5b"
       },
       "elapsed_seconds": 0.3706474900027388,
-      "started": "2026-11-30T05:16:05.409743+09:00"
+      "started": "2026-11-30T05:16:05.409743+09:00",
+      "unittest_seconds": 0.143
     },
     {
       "id": "inheritance_recheck",
@@ -557,7 +562,8 @@
         "security_flags.py": "186127d2043c3f48311fccc2610f2646ce6def0ba526b3e76782b86f39f67a5b"
       },
       "elapsed_seconds": 0.40176427899859846,
-      "started": "2026-11-30T05:17:48.477227+09:00"
+      "started": "2026-11-30T05:17:48.477227+09:00",
+      "unittest_seconds": 0.145
     },
     {
       "id": "guard_check",
@@ -659,7 +665,8 @@
         "security_flags.py": "186127d2043c3f48311fccc2610f2646ce6def0ba526b3e76782b86f39f67a5b"
       },
       "elapsed_seconds": 0.3384070729953237,
-      "started": "2026-11-30T05:17:48.911410+09:00"
+      "started": "2026-11-30T05:17:48.911410+09:00",
+      "unittest_seconds": 0.13
     }
   ],
   "components": [

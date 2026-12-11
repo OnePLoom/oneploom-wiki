@@ -54,9 +54,7 @@ SQLite 3.50.4의 [스키마 구성](https://github.com/sqlite/sqlite/blob/versio
 ## 근거와 남은 작업
 
 - [수치, 최종 입력 해시와 SQLite 비교](2026-12-03_21-00-03-setup-inspection.json)
-- [첫 실패](2026-12-03_21-00-03-setup-inspection-first.log), [fixture 오류](2026-12-03_21-00-03-setup-inspection-second.log)
-- [관련 범위 재검사](2026-12-03_21-00-03-setup-inspection-retry.log), [전체 검사](2026-12-03_21-00-03-setup-inspection.log)
 
-로그의 실행기 경로는 `<repository>`와 `<Python>`으로 표시했다. 검사명, 오류 원인, 결과와 시간은 보존했다. 공개 자료가 전체 사용자 환경을 복제하는 것은 아니다.
+검사명, 오류 원인, 결과와 시간은 위 표와 JSON에 보존했다. 공개 자료가 전체 사용자 환경을 복제하는 것은 아니다.
 
 반환된 계획은 조회 순간의 관측이며 실제 반영의 허가가 아니다. Git 제외의 실제 반영, 전체 DB/자료의 인계와 활성화, 이미 실행된 작업의 복구, JSON 이전, CLI 확인/재개와 현재 설치된 Codex 실행은 기능 PR 전 후속 검증 대상이다. 이 조회는 DB 전체 이력의 모든 제약을 인증하는 도구가 아니다.
