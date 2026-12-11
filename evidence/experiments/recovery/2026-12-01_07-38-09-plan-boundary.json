@@ -8,7 +8,6 @@
   },
   "runs": [
     {
-      "log": "2026-12-01_07-38-09-plan-boundary-first.log",
       "returncode": 1,
       "tests": 173,
       "test_seconds": 8.656,
@@ -18,7 +17,6 @@
       "sha256": "8171405f2d6b425b3078d65353f9f728ecc4d741c0962775809e0bc2bfeaa4d5"
     },
     {
-      "log": "2026-12-01_07-38-09-plan-boundary-second.log",
       "returncode": 1,
       "tests": 173,
       "test_seconds": 8.693,
@@ -28,7 +26,6 @@
       "sha256": "ee341765db22eb2cb4be1939bb4ab2dfc93e13a9724b085b0c5418c1c566419e"
     },
     {
-      "log": "2026-12-01_07-38-09-plan-boundary.log",
       "returncode": 0,
       "tests": 301,
       "test_seconds": 19.316,

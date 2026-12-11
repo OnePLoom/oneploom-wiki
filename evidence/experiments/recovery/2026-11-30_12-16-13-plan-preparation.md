@@ -6,7 +6,7 @@
 
 - Windows 11, Python 3.13.9, Windows Git 2.52.0.windows.1. 전체 명령은 `py -3 -B -X utf8 -W error::DeprecationWarning tools/run_tests.py`다.
 - 기존 263개와 새 28개를 포함한 **291개 통과**, 실패/오류/건너뜀 0. unittest 실행은 19.621초다. 성능 비교용 반복 측정이 아니므로 앞선 단위와 속도 개선/저하를 비교하지 않는다.
-- 제품 Python/SQL과 테스트/실행기 31개 입력의 해시는 [실행 결과](2026-11-30_12-16-13-plan-preparation.json), 관측 출력은 [Windows 로그](2026-11-30_12-16-13-plan-preparation.log)에 보존했다.
+- 제품 Python/SQL과 테스트/실행기 31개 입력의 해시와 관측 결과는 [실행 결과](2026-11-30_12-16-13-plan-preparation.json)에 보존했다.
 - 제품 SQL을 사용하는 합성 파일 DB에서 검증했다. 기존 DB의 동일한 트랜잭션 처리와 제약을 사용하며 사용자 원본을 수정하지 않는다.
 
 ## 이전과 이후

@@ -38,7 +38,7 @@
 
 ## 재현과 근거
 
-[관측 코드](2026-11-30_05-52-19-connection-storage.py), [결과 JSON](2026-11-30_05-52-19-connection-storage.json), [검사 로그](2026-11-30_05-52-19-connection-storage.log)를 제공한다. 코드 저장소와 이 WIKI를 준비하고 관측 코드, 코드 루트와 **아직 없는 합성 시험 폴더**를 명시한다.
+[관측 코드](2026-11-30_05-52-19-connection-storage.py)와 [결과 JSON](2026-11-30_05-52-19-connection-storage.json)을 제공한다. 코드 저장소와 이 WIKI를 준비하고 관측 코드, 코드 루트와 **아직 없는 합성 시험 폴더**를 명시한다.
 
 ```powershell
 py -3 -B -X utf8 -W error::DeprecationWarning .\wiki\evidence\experiments\recovery\2026-11-30_05-52-19-connection-storage.py .\oneploom .\connection-storage-observation

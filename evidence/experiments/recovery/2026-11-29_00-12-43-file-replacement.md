@@ -79,7 +79,7 @@
 
 ## 재현과 원시 결과
 
-[관측 코드](2026-11-29_00-12-43-file-replacement.py), [구조화 결과](2026-11-29_00-12-43-file-replacement.json), [검사 로그](2026-11-29_00-12-43-file-replacement.log)를 함께 제공한다. 위 코드 기준의 OnepLoom 저장소와 이 WIKI 저장소를 준비하고 Windows에서 다음처럼 실행한다. 첫 경로는 관측 코드, 마지막 경로는 OnepLoom 코드 루트로 바꾼다.
+[관측 코드](2026-11-29_00-12-43-file-replacement.py)와 [구조화 결과](2026-11-29_00-12-43-file-replacement.json)를 제공한다. 위 코드 기준의 OnepLoom 저장소와 이 WIKI 저장소를 준비하고 Windows에서 다음처럼 실행한다. 첫 경로는 관측 코드, 마지막 경로는 OnepLoom 코드 루트로 바꾼다.
 
 ```powershell
 py -3 -B -X utf8 -W error::DeprecationWarning .\wiki\evidence\experiments\recovery\2026-11-29_00-12-43-file-replacement.py .\oneploom

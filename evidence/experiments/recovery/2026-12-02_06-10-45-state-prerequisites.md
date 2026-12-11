@@ -16,11 +16,11 @@
 | `git check-ignore`의 종료 코드만 확인 | 부정 패턴도 상세 출력에 나타나며 `--no-index`는 추적 여부를 무시하므로 불충분 |
 | 실제 index 조회와 상세 ignore 결과를 함께 확인 | 채택. 공유 규칙의 출처와 전체 폴더 제외를 확인하며 Git의 패턴 해석을 중복 구현하지 않음 |
 
-[첫 예비 코드](2026-12-02_06-10-45-state-prerequisites-trailing-probe.py)와 [출력](2026-12-02_06-10-45-state-prerequisites-trailing-probe.log)은 `.harness/`를 조회했다. 자식만 제외하는 `/.harness/*`도 이 입력에 일치해 폴더 전체 제외를 구별하기에 부적합했다. [후속 코드](2026-12-02_06-10-45-state-prerequisites-probe.py)와 [8개 입력의 출력](2026-12-02_06-10-45-state-prerequisites-probe.log)은 실제 폴더를 만들고 `.harness`로 조회한다. 이 경우 자식 전용 규칙과 부모 제외 취소를 구별했다. 폴더가 아직 없는 경우도 정상 폴더 제외로 추정하지 않는다.
+[첫 예비 코드](2026-12-02_06-10-45-state-prerequisites-trailing-probe.py)는 `.harness/`를 조회했다. 자식만 제외하는 `/.harness/*`도 이 입력에 일치해 폴더 전체 제외를 구별하기에 부적합했다. [후속 코드](2026-12-02_06-10-45-state-prerequisites-probe.py)는 8개 입력에서 실제 폴더를 만들고 `.harness`로 조회한다. 이 경우 자식 전용 규칙과 부모 제외 취소를 구별했다. 폴더가 아직 없는 경우도 정상 폴더 제외로 추정하지 않는다. 입력별 결과는 [JSON](2026-12-02_06-10-45-state-prerequisites.json)의 `git_ignore_observations`에 보존한다.
 
 추적 파일은 ignore 조회가 일치해도 `ls-files`에 나타났다. 반대로 제외된 부모 안의 자식 재포함은 Git에서 효력이 없었다. 실제 관측을 제품 검사에 반영했으며 사용자 규칙을 임의로 고치지 않는다.
 
-Windows 대소문자 경계에서도 누락을 확인했다. [조회 비교 코드](2026-12-02_06-10-45-state-prerequisites-case-probe.py)와 [출력](2026-12-02_06-10-45-state-prerequisites-case-probe.log)에서 `.harness` 조회는 `.HARNESS/state/secret`을 반환하지 않았고 `:(icase).harness`는 반환했다. 제품에 같은 입력을 넣은 [보완 전 검사](2026-12-02_06-10-45-state-prerequisites-case-before.log)도 기대한 거부가 발생하지 않아 실패했다. 최종 구현은 대소문자 무시 조회와 외부 pathspec 환경 제거를 함께 적용한다. 성공한455개 검사만으로 이 경계를 닫지 않고 추가 입력을 포함해 전체 범위를 재검증했다.
+Windows 대소문자 경계에서도 누락을 확인했다. [조회 비교 코드](2026-12-02_06-10-45-state-prerequisites-case-probe.py)에서 `.harness` 조회는 `.HARNESS/state/secret`을 반환하지 않았고 `:(icase).harness`는 반환했다. 제품에 같은 입력을 넣은 보완 전 검사 1개도 기대한 거부가 발생하지 않아 실패했다(unittest 0.231초). 최종 구현은 대소문자 무시 조회와 외부 pathspec 환경 제거를 함께 적용한다. 성공한455개 검사만으로 이 경계를 닫지 않고 추가 입력을 포함해 전체 범위를 재검증했다.
 
 ## 구현의 책임과 비용
 
@@ -32,7 +32,7 @@ Windows 대소문자 경계에서도 누락을 확인했다. [조회 비교 코�
 
 ## 실제 검증
 
-Windows11/Python3.13.9/Git2.52.0.windows.1에서 제품 코드를 사용하는 전체 **458개**가 실패/오류/건너뜀0으로 통과했다. 기존428개 이름을 보존했고 새30개를 추가했다. 검사 자체 시간 **62.934초**이며 성능 비교 수치가 아니다. [입력 해시와 검사 목록](2026-12-02_06-10-45-state-prerequisites.json), [전체 출력](2026-12-02_06-10-45-state-prerequisites.log)에 근거를 보존한다.
+Windows11/Python3.13.9/Git2.52.0.windows.1에서 제품 코드를 사용하는 전체 **458개**가 실패/오류/건너뜀0으로 통과했다. 기존428개 이름을 보존했고 새30개를 추가했다. 검사 자체 시간 **62.934초**이며 성능 비교 수치가 아니다. [입력 해시와 검사 목록](2026-12-02_06-10-45-state-prerequisites.json)에 근거를 보존한다.
 
 - 새 제외25개: 공유 규칙, 다른 유효 표기, 부모/자식 재포함, 자식 전용 규칙, 부재/파일 충돌, 개인 exclude, 강제 등록/삭제 후 index 잔존, 다른 저장소 환경, linked worktree, 읽기/쓰기/교체/중단, 비정상 출력과 Git 실패, junction과 hard link 및 하위 폴더 입력. 대소문자가 다른 index 경로, 외부 pathspec 환경과 index 조회 실패도 포함한다.
 - 최초 연결 새5개: 제외 부재/추적 잔존에서 생성 차단, 상태 영역 밖 내부 경로 거부, 외부 최초 보존 준비와 DB 재조회까지의 보호.

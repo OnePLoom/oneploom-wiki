@@ -51,8 +51,7 @@ py -3 -B -X utf8 -W error::DeprecationWarning tools/run_tests.py
 ## 근거와 남은 범위
 
 - [실행 수치, 환경과 최종 입력 해시](2026-12-04_21-41-52-database-content.json)
-- [최초 실패와 수정 전 실패의 발췌](2026-12-04_21-41-52-database-content-failures.log)
-- [최종 Windows 전체 검사](2026-12-04_21-41-52-database-content.log)
+
 - [내용 형식, 공식 API와 비용 경계](../../../design/workflow/storage.md#DB%20내용%20지문의%20형식)
 
 전체 인계에는 일반 파일 목록/내용, 실제 원본/대상과 실행 소유, 인계 행의 불변 입력/상태, 쓰기 동결과 수신/확인/활성화가 더 필요하다. DB 지문만으로 이 조건을 충족한 것으로 판단하지 않는다. 대규모 DB 성능, 모든 Windows 저장 장치와 전원 손실, 실제 설치/재개 명령의 종단 검증은 이번 관측에 포함하지 않는다.

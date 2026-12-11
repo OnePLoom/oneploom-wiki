@@ -56,9 +56,9 @@ py -3 -B -X utf8 -W error::DeprecationWarning tools/run_tests.py
 
 ## 근거와 재현
 
-- [전체 검사 출력](2026-11-30_08-32-19-database-creation.log), [첫 실패 출력](2026-11-30_08-32-19-database-creation-failed.log), [환경과 입력 해시](2026-11-30_08-32-19-database-creation.json)
-- [예비 관측 출력](2026-11-30_08-32-19-database-creation-probe.log), [예비 관측 코드](2026-11-30_08-32-19-database-creation/probe_creation.py), [파생 파일 생성 후보](2026-11-30_08-32-19-database-creation/candidate.py)
+- [환경과 입력 해시, 실행별 결과](2026-11-30_08-32-19-database-creation.json)
+- [예비 관측 코드](2026-11-30_08-32-19-database-creation/probe_creation.py), [파생 파일 생성 후보](2026-11-30_08-32-19-database-creation/candidate.py). 예비 검사는 8개가 모두 통과했으며 unittest 실행 시간은 2.064초다. 제품 전체 검사와 구분한다.
 
-예비 관측 재현은 두 Python 파일을 같은 폴더에 두고 `py -3 -B <probe_creation.py 경로> <코드 루트> <WIKI 루트>`로 실행한다. 기록한 입력 해시를 확인해야 하며 현재 제품 전체 초기화의 성공 판정으로 사용하지 않는다. 공개 로그는 줄바꿈을 LF로 통일하고 개인 위치를 역할 경로로 바꿨다. 공개 candidate.py는 마지막 빈 줄 하나만 제거했으며 원본/공개본 해시를 구분했다. 오류와 결과는 보존했다.
+예비 관측 재현은 두 Python 파일을 같은 폴더에 두고 `py -3 -B <probe_creation.py 경로> <코드 루트> <WIKI 루트>`로 실행한다. 기록한 입력 해시를 확인해야 하며 현재 제품 전체 초기화의 성공 판정으로 사용하지 않는다. 공개 candidate.py는 마지막 빈 줄 하나만 제거했으며 원본/공개본 해시를 구분했다. 오류와 결과는 보존했다.
 
 SQLite `rw/rwc`의 차이는 [URI 문서](https://www.sqlite.org/uri.html), Windows 파일의 새 생성과 공유 계약은 [Microsoft 파일 생성 문서](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-zwcreatefile)를 참고했다. 관측 버전의 [SQLite Windows 구현](https://raw.githubusercontent.com/sqlite/sqlite/version-3.50.4/src/os_win.c)은 읽기/쓰기 공유와 파일 열기 조건을 확인한 근거다. 임의 파일 쓰기, 다른 링크와 이름 변경의 위험은 [SQLite 손상 원인 안내](https://www.sqlite.org/howtocorrupt.html)와 함께 검토했다. 외부 코드를 복제하거나 새 라이브러리를 추가하지 않았다. SQLite의 원저작물 공개 조건은 [공식 저작권 안내](https://www.sqlite.org/copyright.html)에 명시돼 있다.

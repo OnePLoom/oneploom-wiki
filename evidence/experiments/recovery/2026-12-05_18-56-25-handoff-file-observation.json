@@ -167,5 +167,11 @@
     "other_test_inputs_unchanged": true,
     "initial_git_diff_check_exit": 2,
     "initial_git_diff_check_stdout": "tests/state/test_handoff_file.py:309: new blank line at EOF."
+  },
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.9 (tags/v3.13.9:8183fa5, Oct 14 2025, 14:09:13) [MSC v.1944 64 bit (AMD64)]",
+    "git": "git version 2.52.0.windows.1",
+    "powershell": "5.1.26100.10068"
   }
 }

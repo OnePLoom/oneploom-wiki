@@ -1,7 +1,11 @@
 # 실험 기록
 
+각 문서는 관측 당시 입력과 결과를 보존한다. 현재 구현과 남은 작업은 [개발 순서](../../development/roadmap.md), 제공 자료와 재현 한계는 [기록 기준](../recording.md)을 확인한다.
+
 - [baseline](baseline/README.md)
 - [runtime](runtime/README.md)
 - [recovery](recovery/README.md)
 - [wiki-access](wiki-access/README.md)
 - [design](design/README.md)
+- [문서 역할 조회](knowledge/2026-12-09-document-routing.md)
+- [커밋 단위 조사 자료](development/2026-11-26-commit-boundaries.json)

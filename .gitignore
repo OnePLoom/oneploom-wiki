@@ -15,3 +15,6 @@ Desktop.ini
 
 # 문서 검사 개발 환경
 /node_modules/
+
+# 반복 실행 출력은 개발 WIKI에 보관하지 않음
+/evidence/experiments/**/*.log
