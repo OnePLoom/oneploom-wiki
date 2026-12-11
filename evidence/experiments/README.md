@@ -8,4 +8,5 @@
 - [wiki-access](wiki-access/README.md)
 - [design](design/README.md)
 - [문서 역할 조회](knowledge/2026-12-09-document-routing.md)
+- [상세 WIKI 복원의 준비 조회](knowledge/2026-12-11-reconstruction-preview.md)
 - [커밋 단위 조사 자료](development/2026-11-26-commit-boundaries.json)
