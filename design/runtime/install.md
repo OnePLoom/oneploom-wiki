@@ -116,6 +116,16 @@ IntelliJ 터미널의 셸과 JDK, Gradle, 실행 설정은 각각 확인한다. 
 
 화면 갱신 빈도는 제한하되 실패/확인 대기/종료는 지체 없이 보여준다. 구체 빈도와 표시 도구는 실제 설치 처리 및 Windows 출력 비용을 확인해 정한다. 단계 전환을 관측할 수 없는 외부 도구는 실행 중/반환 결과까지만 표시하고 내부 진행률을 추정하지 않는다. 화면 출력 실패를 작업 성공이나 복구 기록 삭제로 바꾸지 않는다.
 
+#### 명령 설치 화면과 입력 배치
+
+명령 설치 화면은 제목, 설치 위치·PATH 영향·적용 범위, 한 줄의 확인 질문 순서로 표시한다. 질문 바로 뒤에 `설치를 진행할까요? [y/n, Enter=진행]:`처럼 선택지와 입력 커서를 둔다. 선택지 표기는 `y/n`으로 통일하며 설치의 Enter=진행, 복구·제거의 Enter=취소와 실제 입력의 대소문자 무시를 유지한다.
+
+명령 설치의 환경 준비를 Python 실행 환경 생성, 로컬 패키지 설치, 설치 파일 확인, 명령 실행 확인으로 구분한다. 파일 확인 수는 설치된 RECORD의 실제 목록과 완료한 검증, 명령 검사 수는 실행한 버전·도움말·잘못된 옵션 검사의 결과에서 얻는다. 검사가 실패한 항목을 완료 수에 넣지 않으며 재조회와 JSON 실행에 표시를 추가하지 않는다.
+
+전체량 미정인 환경 생성과 패키지 설치는 같은 줄의 왕복 막대를 사용한다. 이 막대는 실행 중 표시이며 채워지는 퍼센트가 아니다. 파일·명령 검사처럼 전체량이 정해진 부분은 실제 완료 수에 따라 막대를 채운다. 즉시 끝나는 단계를 늦추지 않고 최종 수량과 결과를 남긴다. 전체 설치의 시간 비중이나 예상 남은 시간은 만들지 않는다.
+
+[Docker의 진행 예시와 CLI 가이드](https://clig.dev/#robustness)는 작업별 상태와 실시간 표시를 함께 보여주며, [npm의 progress 설정](https://docs.npmjs.com/cli/v11/using-npm/config/#progress)은 일반 터미널과 CI/비대화형 출력을 구분한다. [Click의 입력 안내](https://click.palletsprojects.com/en/stable/prompts/)는 질문과 기본값이 연결된 확인 입력의 참고다. [Rich의 전체량 미정 표시](https://rich.readthedocs.io/en/stable/progress.html#indeterminate-progress)는 미정 구간에서 왕복 표시를 사용하는 근거다. 표현 원칙을 참고한 것이며 해당 라이브러리들을 제품 의존성에 추가하지 않는다.
+
 #### 참고 구현과 남은 선택
 
 [pip 26.3의 진행 표시 코드](https://github.com/pypa/pip/blob/26.3/src/pip/_internal/cli/progress_bars.py)는 크기를 아는 다운로드와 모르는 다운로드를 다르게 표현하고, 설치 대상 수와 화면 갱신 빈도를 별도로 관리한다. [Rich의 진행 표시](https://rich.readthedocs.io/en/stable/progress.html)는 여러 작업, 전체량 미정 표시와 갱신 주기를 지원하며, [Console의 대화형 처리](https://rich.readthedocs.io/en/stable/console.html#interactive-mode)는 터미널이 아닌 출력에서 애니메이션을 생략한다. 구현 가능성의 근거이며 OnepLoom에서의 성능이나 호환성 검증 결과는 아니다.
