@@ -6,7 +6,7 @@
 
 | 검사 | 확인할 범위 | 현재 단계 |
 | --- | --- | --- |
-| 코드의 Windows tests | 현재 제품의 Windows 테스트 전체와 실패 전달 | main 필수 검사로 운영. 최신 제출의 결과는 해당 PR에서 확인 |
+| 코드의 Windows tests | 변경 분류와 필요한 Windows 전체 검사의 최종 결과 | main 필수 검사로 운영. 최신 제출의 결과는 해당 PR에서 확인 |
 | WIKI 내부 링크 | 검사기 자체와 저장소 내부 문서 파일/섹션의 연결 | main 필수 검사로 운영. 최신 제출의 결과는 해당 PR에서 확인 |
 
 최초 구성과 완료 근거는 [공통 이슈 4](https://github.com/OnePLoom/oneploom/issues/4)와 아래 병합 기록에 연결한다. 현재 실행 조건과 코드 검사 명령은 CONTRIBUTING을 따른다.
@@ -40,7 +40,7 @@ Python은 현재 직접 검증한 3.13 계열로 시작한다. 검사를 실행�
 
 PR은 병합 대상과 합쳐질 변경을 검사하고, main push는 실제 반영된 상태를 확인한다. 작업 브랜치의 push에 별도 실행을 추가하지 않아 같은 제출을 push와 PR에서 반복 검사하는 비용을 줄인다. 필수 검사에서 경로 필터로 실행 자체를 건너뛰면 결과가 계속 대기할 수 있으므로 PR에 파일 경로 필터를 두지 않는다. 같은 PR 또는 같은 이벤트/참조에 새 실행이 생기면 이전 실행을 취소하고 최신 결과를 확인한다. [workflow 실행 조건과 동시 실행 제어](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)를 따른다.
 
-현재 테스트는 하나도 발견하지 못하거나 하나라도 건너뛰면 실패로 처리한다. 오류를 발견하지 않았다는 사실과 필요한 검사를 모두 수행했다는 사실을 구분하기 위한 기준이다. 의도적인 선택 검사가 필요해지면 실행 조건, 필수 범위와 결과 표현을 함께 검토한다. 준비 실패, 테스트 실패와 시간 초과도 성공으로 바꾸지 않는다.
+실행 대상으로 선택한 테스트는 하나도 발견하지 못하거나 하나라도 건너뛰면 실패로 처리한다. 문서 전용 PR의 의도적인 제품 검사 생략은 아래 변경 분류로 구분하고 최종 판정이 선택 범위와 결과를 대조한다. 준비 실패, 테스트 실패와 시간 초과를 성공으로 바꾸지 않는다.
 
 ### 시간 상한과 수동 실행
 
@@ -52,23 +52,45 @@ job 상한은 시작 뒤 준비와 검사에 쓸 최대 시간이다. 작업 대
 
 빈 `workflow_dispatch:`는 미구현 항목이 아니라 별도 입력 없는 수동 시작 이벤트다. 현재는 PR과 main 변경이 검사의 출발점이며 별도 수동 실행 목적이 없어 제거했다. 일시적 준비 실패는 [기존 실행의 재시도](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs)로 처리한다. 재시도는 원래 커밋을 검사하므로 수정한 코드의 검증은 새 커밋에서 확인한다.
 
-## 다음 CI 개선의 순서
+## 변경별 선택과 독립 실행
 
-명령 설치 PR에서는 위 상한만 보완한다. 변경 분류와 실제 시간 단축은 별도 개발 단위로 진행하며, 다음 조건을 설계/검증한 뒤 구현한다. [다른 확장 작업과의 순서](../discussions/development/improvement-sequence.md#진행-순서와-소유-문서)와 제품 v1의 필수 작업을 구분한다.
+[작업 이슈 15](https://github.com/OnePLoom/oneploom/issues/15)에서 기존 전체 검사를 유지하면서 대기 시간을 줄인다. 실행기와 workflow의 현재 명령은 코드 CONTRIBUTING이 소유한다.
 
-| 단계 | 수행할 작업 | 보존할 기준 |
+| 단계 | 동작 | 보존할 조건 |
 | --- | --- | --- |
-| 비용 측정 | 위 코드 실행의 checkout 8초/Python 준비 1초/검사 명령 13분 48초를 출발점으로 테스트별 준비/정리 시간을 측정 | 1,291개 테스트가 보고한 818.936초와 job 전체 시간을 구분. 인접 로그 시각을 개별 테스트의 정확한 시간으로 단정하지 않음 |
-| 변경 분류 | 문서 전용과 실행에 영향을 주는 변경을 구별하고, 모르는 변경은 전체 검사 | 필수 workflow는 항상 실행. 최종 판정 job에서 필요한 하위 검사 실패/취소/예상 밖 생략을 감추지 않음 |
-| 중복 준비 개선 | 불변 시험자료의 생성 재사용부터 비교 | PATH/레지스트리/중단 상태 같은 가변 환경은 독립 유지. 실제 Windows 설치/복구 검사를 mock으로 치환하지 않음 |
-| 필요한 병렬화 | 효과가 남으면 독립 프로세스/job 분할을 비교 | 발견한 전체 테스트와 실행 집합의 누락/중복을 대조. 프로세스 전역 상태를 바꾸는 시험을 단순 스레드로 묶지 않음 |
-| 이벤트별 역할 | PR은 변경 검토, main은 최종 통합 상태 검사. 실제 배포는 해당 기능에서 별도 권한으로 구성 | 같은 검사를 YAML 두 벌에 복제하지 않음. 현재 필수 검사 이름/규칙을 바꾸면 실제 결과 확인과 보호 설정 전환을 함께 수행 |
+| 변경 선택 | PR의 실제 시험 병합 결과를 첫 부모와 비교. 알려진 개발 안내만 바뀌면 제품 검사 생략 | 새 경로, 비교 실패, 제품 Markdown/SQL과 모든 main 변경은 전체 검사 |
+| Windows 검사 | 모듈 이름의 SHA-256 값으로 4개 독립 job에 분할 | 같은 모듈/클래스의 준비와 정리 유지. 전체 발견 오류·중복·미발견·skip은 실패 |
+| 최종 판정 | 선택 결과와 모든 분할의 결과 대조 | 기존 필수 이름 `Windows tests` 유지. 실패/취소/예상 밖 생략은 실패 |
 
-[unittest의 `durations`](https://docs.python.org/3.13/library/unittest.html#unittest.TextTestRunner)로 실제 테스트 시간을 측정할 수 있다. [CPython workflow](https://github.com/python/cpython/blob/main/.github/workflows/build.yml)와 [변경 분류 구현](https://github.com/python/cpython/blob/main/Tools/build/compute-changes.py)은 역할 분리의 참고 사례이며 전체 구성을 복제하지 않는다. [라이선스](https://github.com/python/cpython/blob/main/LICENSE)를 확인했으며 이번에는 구조 비교만 했다.
+루트 README/CONTRIBUTING, PR 양식, 이슈 양식의 바로 아래 Markdown만 개발 문서로 인정한다. 확장자가 `.md`라는 이유로 제품 지침을 제외하지 않는다. rename은 두 경로로 비교한다. workflow는 항상 시작하므로 문서 전용 PR도 필수 결과를 받는다. PR은 검토할 병합 결과, main은 실제 통합 결과를 확인하며 같은 실행 코드를 사용한다. 배포·쓰기 권한 작업은 이 읽기 전용 검사와 별도다.
 
-[필수 검사 안내](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks)의 workflow 생략 후 Pending 문제와 의존 job 실패 뒤 생략을 모두 검증 입력에 넣는다. PR의 시험용 병합 결과와 main의 실제 반영 상태는 역할이 달라, 시간 단축을 위해 main 검사를 먼저 제거하지 않는다.
+분할 기준은 테스트 함수가 아니라 Python 모듈이다. `setUpModule`/`setUpClass`가 있는 테스트를 서로 다른 job으로 나누거나 스레드에서 Windows 프로세스 전역 상태를 공유하지 않는다. 새 테스트는 발견 즉시 이름에 따라 배정되며 수동 목록에 추가할 필요가 없다. 각 job은 전체 발견 후 자기 부분만 실행한다. 고르게 분산된다는 보장은 없으므로 실행 시간으로 다시 확인한다.
 
-현재 두 public 저장소의 표준 GitHub-hosted runner 사용은 [공식 과금 기준](https://docs.github.com/en/actions/concepts/billing-and-usage)상 무료다. [동시 실행/시간/저장 한도](https://docs.github.com/en/actions/reference/limits)는 별도이며 무제한 자원을 뜻하지 않는다. 지금은 [공개 저장소의 self-hosted 보안 부담](https://docs.github.com/en/actions/reference/security/secure-use#hardening-for-self-hosted-runners)을 늘리는 전환보다 hosted 검사의 비용 원인을 줄인다. WIKI는 의존성 설치 3초, 검사기 테스트 5초, 링크 검사 1초였으므로 복잡한 캐시/분할은 우선하지 않는다.
+### 비용 측정과 선택 근거
+
+개선 전 [코드 검사](https://github.com/OnePLoom/oneploom/actions/runs/48685219597)는 job 1,478초, 검사 step 1,463초, checkout 9초, Python 준비 1초 미만이었다. 준비 캐시보다 검사 실행이 주요 비용이었다. 동일 코드의 뒤이은 [main 검사](https://github.com/OnePLoom/oneploom/actions/runs/48693920680)는 job 735초였다. 실행 간 편차가 있으므로 느린 한 번을 고정 기준이나 정상 예상 시간으로 사용하지 않는다. 같은 1,392개를 Windows 11/Python 3.13.9에서 측정한 기준은 746.191초이며 설치 58개와 하네스 73개가 약 63.1%를 사용했다. 서로 다른 실행기의 시간을 개선 전후로 비교하지 않는다.
+
+로컬 후보는 기존 1,392개와 새 실행기/선택 검사 11개, 총 1,403개를 실행해 모두 통과했다. 4개 분할은 298/420/340/345개이며 합집합에 기존 검사 누락 0, 중복 0, 실패·오류·skip 0이었다. 같은 Windows 11에서 동시에 실행한 경과 시간은 309.245초로 기준보다 58.6% 짧았다. 분할 실행 시간 합계는 966.170초로 더 길었다. 같은 컴퓨터의 자원 경쟁과 새 11개 검사 비용이 포함되므로 이 차이를 별도 GitHub 실행기의 총 비용이나 반복 측정 평균으로 해석하지 않는다. 원격 관측은 아래에 구분한다.
+
+[개선 PR의 실제 CI](https://github.com/OnePLoom/oneploom/actions/runs/48696487781)도 Windows 1,403개, Linux 선택 검사 6개와 최종 `Windows tests`가 통과했다. 첫 job 시작부터 최종 job 종료까지 초기 대기열을 제외한 348초(5분 48초)로, 직전 main의 735초보다 52.7% 짧았다. 4개 Windows job은 각각 230/335/184/312초이며 선택 4초와 최종 판정 5초를 합친 job 시간은 1,070초다. 직전 단일 job 735초보다 합산 실행 시간은 늘었고, 이전 1,478초 실행과도 편차가 있어 비용 전체 감소나 일정한 개선율을 보장하지 않는다. 표준 public hosted runner를 유지한다.
+
+실제 원격에서 확인한 것은 코드 변경의 전체 분할과 최종 성공 경로다. 문서 전용 생략과 실패·취소·누락 조합은 로컬 Git/자식 프로세스/상태 조합 검사에서 확인했다. 개선 workflow의 main 실행은 병합 뒤 확인한다. 이를 이미 관측한 원격 결과로 표시하지 않는다.
+
+| 대안 | 판단 |
+| --- | --- |
+| 의존성 캐시 추가 | 현재 검사에 외부 Python 의존성 설치가 없고 준비 시간이 짧아 우선하지 않음 |
+| 실제 설치/복구를 모의 검사로 치환 | 빨라질 수 있지만 실제 Windows 동작 확인이 줄어 채택하지 않음 |
+| 가변 설치 환경 공유 | PATH/레지스트리/중단 상태가 섞일 수 있어 독립 유지. 불변 자료 재사용은 생성 비용을 별도로 측정한 뒤 검토 |
+| 모듈별 독립 job | 기존 범위를 유지하면서 병렬 실행 가능. 실행기 준비 비용과 총 사용 시간, 분할 간 불균형은 관측 필요 |
+| main 검사 제거 | PR의 시험 병합과 실제 main 반영을 구분하므로 채택하지 않음 |
+
+[pip의 workflow](https://github.com/pypa/pip/blob/16e24adacc627af2b19354326d59210716d76c5c/.github/workflows/ci.yml)는 변경 분류와 Windows 분할, [uv](https://github.com/astral-sh/uv/blob/7eafc3549bedf4621d1ce0913c34de78df6df0f9/.github/workflows/ci.yml)는 목적별 job과 Windows 분할, [CPython](https://github.com/python/cpython/blob/88bf258941452cf4f6d4892fe5cea5eabaa1d1a1/.github/workflows/build.yml)은 변경별 검사를 사용한다. 구조 참고이며 코드를 복제하지 않았다. 다른 저장소의 검사 범위와 실행기가 달라 소요 시간을 산업 평균으로 보지 않는다.
+
+분할의 누락/중복, 모듈·클래스 준비/정리, import 실패, 잘못된 분할 번호, 빈 분할과 skip 판정을 회귀 검사한다. 선택/결과 판정에는 성공·실패·취소·생략·시간 초과의 조합과 실제 Git 병합/rename을 사용한다. 원격 workflow 발동과 최종 필수 검사는 실제 PR에서 별도로 확인한다.
+
+[GitHub 필수 검사 안내](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks)에 따라 의존 job의 생략을 최종 성공으로 숨기지 않는다. `always()`로 최종 판정을 실행하되 필요한 결과를 직접 대조한다. 취소된 workflow 자체를 통과로 취급하지 않는다.
+
+현재 public 저장소의 표준 hosted runner는 [공식 과금 기준](https://docs.github.com/en/actions/concepts/billing-and-usage)상 무료지만 [동시 실행/시간/저장 한도](https://docs.github.com/en/actions/reference/limits)는 별도다. 4개 Windows job은 준비 비용과 총 실행기 사용 시간을 늘릴 수 있으며 벽시계 시간 단축과 구분해 측정한다. 공개 PR을 개인 self-hosted 환경에서 실행하는 전환은 하지 않는다. WIKI의 약 26초 검사는 이번에 분할하거나 캐시를 추가하지 않는다.
 
 ## Actions 버전과 비밀값
 
