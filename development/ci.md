@@ -19,7 +19,7 @@
 
 | 위치 | 맡는 책임 |
 | --- | --- |
-| 코드 `.github/workflows/windows-tests.yml` | 이벤트, 실행기/Python 준비, 토큰 권한, 동시 실행과 시간 상한 |
+| 코드 `.github/workflows/windows-tests.yml` | 이벤트와 경로 선택, 실행기/Python 준비, 토큰 권한, 동시 실행과 시간 상한, PR 최종 결과 대조 |
 | 코드 `tools/run_tests.py` | 환경 확인, 저장소의 테스트 발견, 실행과 성공 판정. 로컬과 CI가 함께 호출 |
 | 코드 `tests/test_runner.py` | 빈 검사, 실패, 건너뜀, 로딩 오류, 경고와 중단이 성공으로 바뀌지 않는지 검사 |
 | 코드 `CONTRIBUTING.md` | 실행 명령과 실패 대응의 안내 원본 |
@@ -58,11 +58,17 @@ job 상한은 시작 뒤 준비와 검사에 쓸 최대 시간이다. 작업 대
 
 | 단계 | 동작 | 보존할 조건 |
 | --- | --- | --- |
-| 변경 선택 | PR의 실제 시험 병합 결과를 첫 부모와 비교. 알려진 개발 안내만 바뀌면 제품 검사 생략 | 새 경로, 비교 실패, 제품 Markdown/SQL과 모든 main 변경은 전체 검사 |
+| 변경 선택 | PR은 `dorny/paths-filter`로 변경 파일을 조회하고, main은 GitHub `paths`로 workflow 시작을 선택 | 제품/검사 입력 경로를 명시. PR 조회 실패와 예상 밖 출력은 통과시키지 않음 |
 | Windows 검사 | 모듈 이름의 SHA-256 값으로 4개 독립 job에 분할 | 같은 모듈/클래스의 준비와 정리 유지. 전체 발견 오류·중복·미발견·skip은 실패 |
-| 최종 판정 | 선택 결과와 모든 분할의 결과 대조 | 기존 필수 이름 `Windows tests` 유지. 실패/취소/예상 밖 생략은 실패 |
+| PR 최종 판정 | GitHub `needs` 결과와 선택 출력으로 통과 여부를 계산 | 기존 필수 이름 `Windows tests` 유지. 실패/취소/예상 밖 생략은 실패 |
 
-루트 README/CONTRIBUTING, PR 양식, 이슈 양식의 바로 아래 Markdown만 개발 문서로 인정한다. 확장자가 `.md`라는 이유로 제품 지침을 제외하지 않는다. rename은 두 경로로 비교한다. workflow는 항상 시작하므로 문서 전용 PR도 필수 결과를 받는다. PR은 검토할 병합 결과, main은 실제 통합 결과를 확인하며 같은 실행 코드를 사용한다. 배포·쓰기 권한 작업은 이 읽기 전용 검사와 별도다.
+검사 대상은 제품, 설치 자산, 검사/개발 도구와 패키지 및 CI/Git 입력이다. 정확한 목록은 같은 workflow 안의 `on.push.paths`와 PR 필터에 둔다. 새 최상위 실행 경로를 만들 때 두 목록을 함께 갱신하며, 기존 대상 아래 새 파일은 자동 포함된다. 루트 안내, 이슈/PR 양식 등의 대상 밖 파일만 바뀌면 Windows 검사를 하지 않는다. 확장자가 `.md`라는 이유로 `oneploom/harness/templates`의 실행 지침을 제외하지 않는다. 실제 배포 산출물의 검증은 출시 검증 범위이며 일반 문서 변경에 전체 기능 검사를 붙여 대신하지 않는다.
+
+PR은 필수 결과를 보고해야 하므로 가벼운 선택과 최종 판정을 유지한다. main은 대상 밖 변경만 있으면 workflow 자체를 시작하지 않고, 대상 변경이면 별도 선택/최종 판정 job 없이 전체 Windows 검사를 수행한다. PR은 검토할 병합 결과, main은 실제 통합 결과를 같은 실행기로 확인한다. `needs`로 연결한 PR 선택 job이 main에서 생략되더라도 테스트가 실행되도록 테스트 조건에 `!cancelled()`를 명시한다.
+
+직접 작성한 Python 변경 분류/최종 판정과 그 전용 검사는 제거한다. 파일 이동은 Action이 이전 경로 삭제와 새 경로 추가로 처리한다. 변경 목록 조회 실패는 분류 실패로 남고 최종 필수 검사도 실패한다. GitHub의 경로 필터와 PR 파일 API에는 비교 범위와 파일 수 한계가 있으므로 대규모 구조 이동에서 누락 없이 분류한다고 무제한 보장하지 않는다. [공식 경로 필터](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow)와 [PR 파일 조회](https://docs.github.com/en/rest/pulls/pulls#list-pull-requests-files)를 따른다.
+
+[pip](https://github.com/pypa/pip/blob/main/.github/workflows/ci.yml)과 [FastAPI](https://github.com/fastapi/fastapi/blob/master/.github/workflows/test.yml)는 관련 경로를 `dorny/paths-filter`로 선택하고 조건부 테스트와 최종 검사를 연결한다. OnepLoom은 같은 역할의 Action을 사용하되 최종 판정은 단순한 GitHub 표현식으로 처리해 추가 Action을 넣지 않는다. 작은 경로 목록의 중복을 없애기 위한 별도 생성기도 만들지 않는다.
 
 분할 기준은 테스트 함수가 아니라 Python 모듈이다. `setUpModule`/`setUpClass`가 있는 테스트를 서로 다른 job으로 나누거나 스레드에서 Windows 프로세스 전역 상태를 공유하지 않는다. 새 테스트는 발견 즉시 이름에 따라 배정되며 수동 목록에 추가할 필요가 없다. 각 job은 전체 발견 후 자기 부분만 실행한다. 고르게 분산된다는 보장은 없으므로 실행 시간으로 다시 확인한다.
 
@@ -70,11 +76,13 @@ job 상한은 시작 뒤 준비와 검사에 쓸 최대 시간이다. 작업 대
 
 개선 전 [코드 검사](https://github.com/OnePLoom/oneploom/actions/runs/48685219597)는 job 1,478초, 검사 step 1,463초, checkout 9초, Python 준비 1초 미만이었다. 준비 캐시보다 검사 실행이 주요 비용이었다. 동일 코드의 뒤이은 [main 검사](https://github.com/OnePLoom/oneploom/actions/runs/48693920680)는 job 735초였다. 실행 간 편차가 있으므로 느린 한 번을 고정 기준이나 정상 예상 시간으로 사용하지 않는다. 같은 1,392개를 Windows 11/Python 3.13.9에서 측정한 기준은 746.191초이며 설치 58개와 하네스 73개가 약 63.1%를 사용했다. 서로 다른 실행기의 시간을 개선 전후로 비교하지 않는다.
 
-로컬 후보는 기존 1,392개와 새 실행기/선택 검사 11개, 총 1,403개를 실행해 모두 통과했다. 4개 분할은 298/420/340/345개이며 합집합에 기존 검사 누락 0, 중복 0, 실패·오류·skip 0이었다. 같은 Windows 11에서 동시에 실행한 경과 시간은 309.245초로 기준보다 58.6% 짧았다. 분할 실행 시간 합계는 966.170초로 더 길었다. 같은 컴퓨터의 자원 경쟁과 새 11개 검사 비용이 포함되므로 이 차이를 별도 GitHub 실행기의 총 비용이나 반복 측정 평균으로 해석하지 않는다. 원격 관측은 아래에 구분한다.
+첫 분할 후보는 기존 1,392개와 새 실행기/선택 검사 11개, 총 1,403개를 로컬에서 실행해 모두 통과했다. 4개 분할은 298/420/340/345개이며 합집합에 기존 검사 누락 0, 중복 0, 실패·오류·skip 0이었다. 같은 Windows 11에서 동시에 실행한 경과 시간은 309.245초로 기준보다 58.6% 짧았다. 분할 실행 시간 합계는 966.170초로 더 길었다. 같은 컴퓨터의 자원 경쟁과 새 11개 검사 비용이 포함되므로 이 차이를 별도 GitHub 실행기의 총 비용이나 반복 측정 평균으로 해석하지 않는다. 원격 관측은 아래에 구분한다.
 
 [개선 PR의 실제 CI](https://github.com/OnePLoom/oneploom/actions/runs/48696487781)도 Windows 1,403개, Linux 선택 검사 6개와 최종 `Windows tests`가 통과했다. 첫 job 시작부터 최종 job 종료까지 초기 대기열을 제외한 348초(5분 48초)로, 직전 main의 735초보다 52.7% 짧았다. 4개 Windows job은 각각 230/335/184/312초이며 선택 4초와 최종 판정 5초를 합친 job 시간은 1,070초다. 직전 단일 job 735초보다 합산 실행 시간은 늘었고, 이전 1,478초 실행과도 편차가 있어 비용 전체 감소나 일정한 개선율을 보장하지 않는다. 표준 public hosted runner를 유지한다.
 
-실제 원격에서 확인한 것은 코드 변경의 전체 분할과 최종 성공 경로다. 문서 전용 생략과 실패·취소·누락 조합은 로컬 Git/자식 프로세스/상태 조합 검사에서 확인했다. 개선 workflow의 main 실행은 병합 뒤 확인한다. 이를 이미 관측한 원격 결과로 표시하지 않는다.
+위 수치는 Python 분류기를 사용한 첫 후보의 관측이다. 이후 분류를 Action으로 바꾸고 전용 검사 6개를 제거해 현재 검사 수는 1,397개다. 기존 전체 검사 1,392개와 실행기 회귀 검사 5개는 보존됐으며 4개 분할 목록의 누락/중복은 없다. 실제 Action 릴리스에 모의 PR API 응답을 전달해 안내 문서, 제품 지침/SQL, 혼합 변경, 이동/삭제, 페이지 이동과 조회 실패 등 19사례를 확인했다. YAML의 최종 결과 표현식/셸은 100개 상태 조합, 테스트 실행 조건은 80개 조합으로 확인했고 Windows 실행기 회귀 검사 15개도 통과했다. 이 로컬 확인을 GitHub 스케줄러나 실제 문서 전용 PR의 관측으로 확대하지 않는다. main 이벤트의 실제 실행은 병합 뒤 확인한다.
+
+최종 경로 선택 후보의 [GitHub 실행](https://github.com/OnePLoom/oneploom/actions/runs/48705502965)은 1,397개 전체와 최종 필수 검사를 통과했다. 분할은 298/420/340/339개이며 전체 흐름은 333초(5분 33초), job 시간 합계는 1,124초였다. 선택과 최종 판정은 각각 3초였다. 직전 후보의 348초와 차이가 있지만 실행 편차와 검사 수 변화가 있어 15초를 분류기 교체의 고정 절감 효과로 해석하지 않는다. 문서 전용 PR 생략과 main 이벤트는 이번 코드 변경 PR의 관측에 포함되지 않는다.
 
 | 대안 | 판단 |
 | --- | --- |
@@ -82,11 +90,11 @@ job 상한은 시작 뒤 준비와 검사에 쓸 최대 시간이다. 작업 대
 | 실제 설치/복구를 모의 검사로 치환 | 빨라질 수 있지만 실제 Windows 동작 확인이 줄어 채택하지 않음 |
 | 가변 설치 환경 공유 | PATH/레지스트리/중단 상태가 섞일 수 있어 독립 유지. 불변 자료 재사용은 생성 비용을 별도로 측정한 뒤 검토 |
 | 모듈별 독립 job | 기존 범위를 유지하면서 병렬 실행 가능. 실행기 준비 비용과 총 사용 시간, 분할 간 불균형은 관측 필요 |
-| main 검사 제거 | PR의 시험 병합과 실제 main 반영을 구분하므로 채택하지 않음 |
+| main 전체 검사 제거 | 제품 관련 변경의 실제 통합 검사는 유지. 대상 밖 변경의 workflow만 생략 |
 
 [pip의 workflow](https://github.com/pypa/pip/blob/16e24adacc627af2b19354326d59210716d76c5c/.github/workflows/ci.yml)는 변경 분류와 Windows 분할, [uv](https://github.com/astral-sh/uv/blob/7eafc3549bedf4621d1ce0913c34de78df6df0f9/.github/workflows/ci.yml)는 목적별 job과 Windows 분할, [CPython](https://github.com/python/cpython/blob/88bf258941452cf4f6d4892fe5cea5eabaa1d1a1/.github/workflows/build.yml)은 변경별 검사를 사용한다. 구조 참고이며 코드를 복제하지 않았다. 다른 저장소의 검사 범위와 실행기가 달라 소요 시간을 산업 평균으로 보지 않는다.
 
-분할의 누락/중복, 모듈·클래스 준비/정리, import 실패, 잘못된 분할 번호, 빈 분할과 skip 판정을 회귀 검사한다. 선택/결과 판정에는 성공·실패·취소·생략·시간 초과의 조합과 실제 Git 병합/rename을 사용한다. 원격 workflow 발동과 최종 필수 검사는 실제 PR에서 별도로 확인한다.
+분할의 누락/중복, 모듈·클래스 준비/정리, import 실패, 잘못된 분할 번호, 빈 분할과 skip 판정을 회귀 검사한다. 선택/결과 판정은 실제 Action의 PR API 처리와 성공·실패·취소·생략/출력 누락 조합으로 확인한다. 원격 workflow 발동과 최종 필수 검사는 실제 PR에서 별도로 확인한다.
 
 [GitHub 필수 검사 안내](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks)에 따라 의존 job의 생략을 최종 성공으로 숨기지 않는다. `always()`로 최종 판정을 실행하되 필요한 결과를 직접 대조한다. 취소된 workflow 자체를 통과로 취급하지 않는다.
 
@@ -105,7 +113,7 @@ job 상한은 시작 뒤 준비와 검사에 쓸 최대 시간이다. 작업 대
 
 현재는 `actions/checkout@v7`과 `actions/setup-python@v7`을 선택한다. [GitHub의 Action 릴리스 안내](https://docs.github.com/en/actions/how-tos/create-and-publish-actions/manage-custom-actions#using-release-management-for-actions)와 [공식 Actions 버전 운영 안내](https://github.com/actions/toolkit/blob/main/docs/action-versioning.md)는 같은 메이저의 호환되는 수정 사항을 받고, 문제가 있을 때 구체 릴리스나 SHA 고정을 검토하는 흐름을 설명한다. 메이저 태그는 새 메이저로 자동 전환되지 않는다.
 
-OnepLoom의 현재 CI는 공식 Action 두 개로 검사만 수행하고 저장소 쓰기 권한, 사용자 Secret과 배포 단계를 갖지 않는다. 이 범위에서는 실행 커밋을 매번 수동 갱신하는 비용보다 같은 메이저의 수정 수신과 간결한 유지관리를 우선한다. 초안의 SHA 고정 권고는 실행 코드의 고정에 무게를 두었지만 현재 운영 범위를 다시 대조해 변경했다. 향후 배포나 외부 Action을 추가할 때는 해당 권한과 위험에 맞춰 별도로 평가한다.
+OnepLoom의 CI는 저장소 쓰기 권한, 사용자 Secret과 배포 단계를 갖지 않는다. 공식 Action 두 개에는 기존 메이저 태그 정책을 유지한다. 이 범위에서는 실행 커밋을 매번 수동 갱신하는 비용보다 같은 메이저의 수정 수신과 간결한 유지관리를 우선한다. 초안의 SHA 고정 권고는 실행 코드의 고정에 무게를 두었지만 현재 운영 범위를 다시 대조해 변경했다. 외부 변경 분류 Action은 별도로 확인한 `dorny/paths-filter@v4.0.3`을 사용한다. 구체 릴리스로 자동 갱신 범위를 줄이되 태그를 불변 SHA와 같은 보장으로 취급하지 않는다. 배포와 추가 외부 Action은 해당 권한과 위험에 맞춰 평가한다.
 
 SHA 고정도 정상적인 보안 관례다. 위 Requests와 pip의 실제 workflow에서도 사용하며, [GitHub 보안 지침](https://docs.github.com/en/actions/reference/security/secure-use)은 변경 가능한 태그보다 고정한 실행 코드의 장점을 설명한다. 전체 SHA는 비밀 토큰이 아닌 공개 커밋 식별자이며 호환성보다 코드가 바뀌지 않는다는 보장을 위한 선택이다. 반대로 메이저 태그의 호환성 원칙은 회귀 오류나 실행기 변경의 영향을 없애지는 않는다. 실패하면 원인을 확인한 뒤 필요한 경우 정상 동작한 릴리스나 SHA로 일시 고정한다. 읽기 권한만 부여해도 실행 코드를 신뢰해야 하는 위험은 남는다.
 
@@ -113,9 +121,11 @@ SHA 고정도 정상적인 보안 관례다. 위 Requests와 pip의 실제 workf
 
 ### 검증 작업의 최소 권한
 
-workflow 기본 권한을 `{}`로 두고 Windows 검사 job에만 `contents: read`를 부여한다. [공식 checkout의 권장 권한](https://github.com/actions/checkout#recommended-permissions)에 맞춰 저장소를 읽는 데 사용하며 커밋, 이슈 수정과 배포 권한은 필요 없다. GitHub API 토큰 권한과 실행기 파일시스템 권한은 다르므로 테스트의 임시 파일 쓰기는 가능하다. 새 job은 필요한 권한을 별도로 명시한다.
+workflow 기본 권한을 `{}`로 두고 PR 변경 선택에 `pull-requests: read`, Windows 검사에 `contents: read`를 부여한다. 최종 판정은 checkout이나 저장소 토큰 권한이 필요 없다. [공식 checkout의 권장 권한](https://github.com/actions/checkout#recommended-permissions)에 맞춰 저장소를 읽는 데 사용하며 커밋, 이슈 수정과 배포 권한은 필요 없다. GitHub API 토큰 권한과 실행기 파일시스템 권한은 다르므로 테스트의 임시 파일 쓰기는 가능하다. 새 job은 필요한 권한을 별도로 명시한다.
 
 checkout의 자격증명 보존은 끄고 사용자 PAT, 다른 저장소 토큰이나 배포 비밀값은 전달하지 않는다. `pull_request`로 외부 코드를 검사하며 높은 권한의 `pull_request_target`으로 교체하지 않는다. 현재 workflow에는 PR 제목 같은 외부 입력을 실행할 스크립트 본문에 삽입하는 구문도 없다. [GitHub의 외부 입력과 권한 경계](https://docs.github.com/en/actions/reference/security/secure-use)를 따른다.
+
+`paths-filter`는 PR API로 파일 이름을 조회하며 PR 코드를 checkout/실행하지 않는다. 기본 `list-files: none`을 유지하고 파일 목록을 셸 명령에 삽입하지 않는다. GitHub가 제공하는 임시 토큰을 사용하며 제품 설치물에는 Action을 포함하지 않는다.
 
 현재 사용자가 등록할 Secret은 없다. 이후 비밀값이 필요한 기능을 실제 추가할 때만 필요한 저장소/환경과 job에 한정해 등록한다. 등록 위치와 노출 시 대응은 코드 CONTRIBUTING의 「CI의 비밀값 관리」가 소유한다. 비밀값 탐지 검사에서 발견하지 못했다는 사실이 모든 자격증명과 보안 문제의 부재를 보증하지는 않는다.
 
@@ -231,6 +241,7 @@ PR 생성과 수정 커밋, 아래 main 병합 후 push에서 실제 실행을 �
 | actions/checkout | [v7.0.1](https://github.com/actions/checkout/releases/tag/v7.0.1), [MIT](https://github.com/actions/checkout/blob/3d3c42e5aac5ba805825da76410c181273ba90b1/LICENSE) | CI 작업 사본 준비 |
 | actions/setup-python | [v7.1.0](https://github.com/actions/setup-python/releases/tag/v7.1.0), [MIT](https://github.com/actions/setup-python/blob/6d4fd22b20465ccc0f7354476588e8df7c9ca0e0/LICENSE) | CI Python 환경 선택 |
 | actions/setup-node | [v7](https://github.com/actions/setup-node/tree/v7), [MIT](https://github.com/actions/setup-node/blob/v7/LICENSE) | WIKI CI의 Node.js 준비 |
+| dorny/paths-filter | [v4.0.3](https://github.com/dorny/paths-filter/releases/tag/v4.0.3), [MIT](https://github.com/dorny/paths-filter/blob/v4.0.3/LICENSE) | PR 변경 파일 조회와 검사 대상 선택. Node.js 24 Action이며 제품에 포함하지 않음 |
 | markdown-it | [15.0.3](https://www.npmjs.com/package/markdown-it/v/15.0.3), MIT | WIKI의 Markdown 문법 해석 |
 | github-slugger | [2.0.0](https://www.npmjs.com/package/github-slugger/v/2.0.0), ISC | 제목의 GitHub식 식별자와 중복 번호 생성 |
 | actionlint | [v1.7.12](https://github.com/rhysd/actionlint/releases/tag/v1.7.12), [MIT](https://github.com/rhysd/actionlint/blob/v1.7.12/LICENSE.txt) | 개발 중 workflow 정적 검사. 제품/CI 실행 의존성으로 추가하지 않음 |
