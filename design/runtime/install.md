@@ -126,7 +126,9 @@ IntelliJ 터미널의 셸과 JDK, Gradle, 실행 설정은 각각 확인한다. 
 
 예를 들어 설치 파일 117개 중 58개를 확인했다면 해당 줄은 49%이고, 검증이 끝나면 100%다. 이어 명령 검사 3개 중 1개가 끝나면 새 줄은 33%다. 비율은 `완료량 / 전체량`을 정수 퍼센트로 내림하되, 마지막 항목 뒤의 결과 검증과 완료 통지를 기다리는 동안에는 최대 99%다. 파일 확인의 100%는 그 작업의 완료이며 전체 설치 성공은 마지막 등록 결과와 별도로 판단한다.
 
-Python 환경 생성·패키지 설치처럼 내부 처리량을 관측할 수 없는 구간에는 실행 중 막대를 표시한다. 완료 시에는 해당 줄도 100%가 된다. 화면을 채우기 위한 추가 파일 탐색, 외부 출력 형식 해석, 시간 기반 추정은 하지 않는다. 경과 시간은 각 작업 시작부터 계산하며 `8s`, `1m 5s`처럼 표시한다.
+Python 환경 생성·패키지 설치처럼 내부 처리량을 관측할 수 없는 구간에는 작업명 앞의 작은 점 스피너와 실행 중 상태를 표시한다. 빈 막대나 임의 퍼센트를 보여주지 않으며, 완료 시에는 해당 줄도 100%와 채워진 막대로 바뀐다. 화면을 채우기 위한 추가 파일 탐색, 외부 출력 형식 해석, 시간 기반 추정은 하지 않는다. 경과 시간은 각 작업 시작부터 계산하며 `8s`, `1m 5s`처럼 표시한다.
+
+처리량을 아는 작업의 막대는 Unicode 블록을 한 칸의 1/8 단위로 채운다. 기본 20칸은 160개의 표현 단위를 가지므로 충분한 창 폭에서는 각 1% 변화가 구분된다. 수량을 먼저 정수 퍼센트로 줄이지 않고 실제 완료량으로 막대를 계산한다. 좁은 창에서는 막대 폭을 줄이거나 생략하며, 빠른 작업의 모든 중간 값을 보여주려고 실행을 늦추지 않는다. 출력 인코딩이 해당 문자를 지원하지 않으면 기본 문자 막대와 회전 표시로 전환한다. 비대화형 출력은 애니메이션과 장식 없이 기존 시작/결과 텍스트를 유지한다.
 
 중단 후 재개는 현재 파일과 기록을 대조한 기존 환경을 재사용한다. 확인한 기존 환경은 그 작업만 100%로 마치며 환경을 다시 만들거나 예전 단계 수를 합산하지 않는다. 완료 요청의 재전달이나 정상 등록 조회에는 설치 진행률을 새로 만들지 않는다. 뒤따르는 내부 자료 정리도 독립된 작업이며, 정리 보류를 설치 재실행이나 정리 완료로 표시하지 않는다.
 
@@ -134,7 +136,7 @@ Python 환경 생성·패키지 설치처럼 내부 처리량을 관측할 수 �
 
 [Rich의 작업 갱신](https://rich.readthedocs.io/en/stable/progress.html#updating-tasks)은 응용 프로그램이 정한 작업 단위의 전체량과 완료량을 분리한다. 이 원칙을 참고하되 라이브러리를 추가하지 않는다. Python의 [venv 환경 생성](https://docs.python.org/3.13/library/venv.html#venv.EnvBuilder.create)은 기존 공개 실행 방식을 유지하며, 내부 함수나 pip 출력 형식을 해석해 가짜 비율을 만들지 않는다.
 
-[Docker의 진행 예시와 CLI 가이드](https://clig.dev/#robustness)는 작업별 상태와 실시간 표시를 함께 보여주며, [npm의 progress 설정](https://docs.npmjs.com/cli/v11/using-npm/config/#progress)은 일반 터미널과 CI/비대화형 출력을 구분한다. [Click의 입력 안내](https://click.palletsprojects.com/en/stable/prompts/)는 질문과 기본값이 연결된 확인 입력의 참고다. [Rich의 전체량 미정 표시](https://rich.readthedocs.io/en/stable/progress.html#indeterminate-progress)는 미정 구간에서 왕복 표시를 사용하는 근거다. 표현 원칙을 참고한 것이며 해당 라이브러리들을 제품 의존성에 추가하지 않는다.
+[Docker의 진행 예시와 CLI 가이드](https://clig.dev/#robustness)는 작업별 상태와 실시간 표시를 함께 보여주며, [npm의 progress 설정](https://docs.npmjs.com/cli/v11/using-npm/config/#progress)은 일반 터미널과 CI/비대화형 출력을 구분한다. [Click의 입력 안내](https://click.palletsprojects.com/en/stable/prompts/)는 질문과 기본값이 연결된 확인 입력의 참고다. 전체량 미정 표현에는 [Rich의 움직이는 막대](https://rich.readthedocs.io/en/stable/progress.html#indeterminate-progress)와 [Ora의 점 스피너](https://github.com/sindresorhus/ora)가 있다. 한 줄에서 작업명을 읽기 쉬운 점 스피너를 선택하고, 실제 수량 막대는 [tqdm의 부분 블록](https://github.com/tqdm/tqdm/blob/master/tqdm/std.py)을 참고한다. 표현 원칙을 참고한 것이며 해당 라이브러리의 코드를 복제하거나 제품 의존성에 추가하지 않는다.
 
 #### 참고 구현과 남은 선택
 
