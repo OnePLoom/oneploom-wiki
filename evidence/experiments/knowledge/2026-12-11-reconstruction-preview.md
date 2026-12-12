@@ -77,6 +77,8 @@ Hatch wheel과 관리 ZIP의 복원 스킬과 문서 선택 코드가 소스와 
 
 [CPython 3.13의 임시 폴더 생성](https://github.com/python/cpython/blob/3.13/Lib/tempfile.py)은 [Windows에서 접근이 제한되는 모드](https://docs.python.org/3.13/library/os.html#os.mkdir)를 지정한다. 별도의 접근 설정 변경 없이 보통 폴더에 합성 설치와 프로젝트를 준비해 같은 입력을 다시 확인했다. 목록 한 문서와 두 절의 연결, 요약의 코드 후보 1개·제외 2개, WIKI 2개, 선택 1개·착수 한도 1개가 터미널 결과와 같았다. 두 명령의 전체 JSON도 일치했다. 시험 폴더에 따른 차이를 모든 설치 환경이나 자연어 요청의 성공으로 일반화하지 않는다.
 
+2026-12-12 상위 Git 표식과 분리한 일반 폴더에서 같은 결제 요청을 한 번 더 실행했다. 같은 Codex 버전에서 스킬을 명시한 자연어 요청 한 건으로 목록과 미리보기 명령이 차례로 종료 코드 0을 반환했다. 문서 선택과 한도 각 1개를 포함해 요약 JSON 전체가 터미널과 일치했고 원문·DB 포함 17개 파일을 보존했다. 이 시험은 문서명을 직접 지정한 비대화형 요청이다. 대화식 번호 선택이나 실제 문서 생성까지 검증한 것은 아니다.
+
 ## 현재 본문과 과거 파일의 점검
 
 Windows Python 3.13.9와 3.14.0에서 관련 명령·문서·이력·모델 조회 등 같은 검사 122개씩 통과했다. 3.13.9에서 하네스 설치·재개·패키지 검사 65개도 통과했다. 동일한 내용 길이의 미커밋 수정, 접근할 수 없는 자료, 문서 연결 변경, 얕은 복제, 같은 이름 패턴의 다른 파일, 잘못된 Git 응답과 중단을 포함했다.
@@ -91,6 +93,29 @@ wheel과 관리 ZIP의 점검 코드와 스킬을 대조했다. wheel을 설치�
 
 여섯 입력의 JSON이 양쪽에서 일치했고 합성값은 출력되지 않았다. 각 프로젝트에서 Git 내부 자료를 제외한 원문과 DB 포함 17개 파일이 같았다. AI 요청은 없었다. 이 검증은 모든 비밀값의 검출이나 과거 의도 복원을 증명하지 않는다.
 
+## 복원 계획과 하위 모델 조회
+
+2026-12-12 Windows에서 [복원 계획](../../../design/knowledge/wiki.md#모델과-작업량-확인)을 확인했다. Python 3.13.9에서 명령·자료·모델 관련 134개와 하네스·배포 관련 65개를 함께 실행해 199개가 통과했다. Python 3.14.0에서도 같은 앞 134개가 통과했다. 번호 입력과 취소 검사는 대화형 입력을 모의했다.
+
+```powershell
+python -B -X utf8 -m unittest -q tests.commands.test_reconstruction_plan tests.commands.test_reconstruct tests.wiki.test_selection tests.wiki.test_sources tests.wiki.test_mapping tests.commands.test_documents tests.test_cli tests.codex.test_models tests.codex.test_metadata tests.wiki.test_inspection
+python -B -X utf8 -m unittest -q tests.harness.test_bundle tests.harness.test_installation tests.harness.test_recovery tests.harness.test_first_use tests.harness.test_integration tests.installation.test_package
+```
+
+설치한 wheel에서 결제 폴더와 제외 파일, 등록된 공통 문서 하나와 착수 한도 1개를 지정했다. 현재 목록에서 지원하는 모델과 강도를 대조했다. Windows Codex CLI 0.177.3의 [명령 실행](https://learn.chatgpt.com/docs/app-server)과 일반 터미널을 비교했다. 이 검사에서는 AI 분석을 시작하지 않았다.
+
+| 실행 위치와 동작 | 외부 WIKI | 내부 WIKI |
+| --- | --- | --- |
+| 일반 터미널에서 모델·강도·계획 확인 | 코드 1개, 문서 1개, 49바이트 | 동일 |
+| Codex 명령 실행 안에서 같은 계획 확인 | 모델 조회 실패, 종료 3 | 동일 |
+| 조회 실패 안내 후 모델 없는 별도 파일 점검 | 터미널의 같은 점검 결과와 일치 | 동일 |
+| 원래 터미널에서 같은 계획을 다시 확인 | 최초 계획과 일치 | 동일 |
+| 원문과 DB 보존 | 17개 일치 | 17개 일치 |
+
+별도 진단에서 양쪽 모두 Codex 버전을 읽었다. 일반 터미널의 앱 서버는 초기화에 성공했다. Codex 안에서 다시 시작한 앱 서버는 초기화 응답 전에 자체 SQLite 상태를 열지 못하고 종료했다. [SQLite 코드 14](https://www.sqlite.org/rescode.html#cantopen)는 파일 열기 실패를 나타낸다. 이 코드만으로 구체적인 파일이나 권한 원인을 확정할 수 없다. [Windows 샌드박스](https://learn.chatgpt.com/docs/windows/windows-sandbox)의 권한, 인증과 사용자 설정을 변경하지 않았다.
+
+같은 두 조건에서 다시 확인했을 때 `required: model_catalog`와 다음 행동이 반환됐다. **제한된 환경 자체에서 모델 목록까지 조회하는 흐름은 실패 상태다.** 위 미리보기 성공은 별도 앱 서버로 모델을 다시 조회하지 않는 범위에 한정한다.
+
 ## 남은 범위
 
-미리보기는 경로와 목록/크기 확인이다. 로컬 점검과 실제 모델의 근거 해석을 구분한다. 자연어 대화의 전체 흐름, 분석 입력과 출력 검토, 의미 단위 분할, 모델 선택과 분석 사용량 확인, 후보 품질/누락 검사, 승인 반영과 전체 완료는 후속 구현·검증이다.
+자연어 대화의 전체 흐름, 제한된 하위 실행에서의 분석, 전송할 입력과 출력 검토, 의미 단위 분할, 분석 사용량 확인, 후보 품질과 누락 검사, 승인 반영과 전체 완료는 후속 구현·검증이다.
