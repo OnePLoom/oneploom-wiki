@@ -16,6 +16,8 @@
 | [최초 보존 기록의 프로젝트별 발견](runtime/setup-records.md) | `discussions/runtime/setup-records.md` |
 | [프로젝트 연결 정보의 저장 책임 재검토](runtime/connection-storage.md) | `discussions/runtime/connection-storage.md` |
 | [WIKI 생성과 보강](knowledge/reconstruction.md) | `discussions/knowledge/reconstruction.md` |
+| [요구사항 복원의 내용과 깊이](knowledge/requirements-reconstruction.md) | `discussions/knowledge/requirements-reconstruction.md` |
+| [문서 단위 복원과 실행 범위](knowledge/reconstruction-units.md) | `discussions/knowledge/reconstruction-units.md` |
 | [WIKI 저장과 Obsidian](knowledge/storage.md) | `discussions/knowledge/storage.md` |
 | [Q1.](history/questions.md) | `discussions/history/questions.md` |
 | [설치 방식의 비교와 시험 이력](history/install.md) | `discussions/history/install.md` |
