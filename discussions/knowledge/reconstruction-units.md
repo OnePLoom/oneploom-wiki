@@ -76,7 +76,7 @@ v1의 기본은 문서별 순차 처리다. 병렬 실행은 속도 이점의 �
 
 ## 사용자가 내리는 명령의 제안
 
-아래는 **구현 전 사용 예시**다. 현재 `reconstruct`에는 `--models`와 `--preview` 조회만 구현됐으며 인자 없는 생성, `--document`, `--max-documents`는 아직 동작하지 않는다.
+아래 명령의 **생성 흐름은 설계 예시**다. 현재 인자 없는 실행은 안내, `--choices`는 기존 문서와 기능 조회다. `--document`와 `--max-documents`는 [미리보기](../../design/knowledge/wiki.md#기능-이름과-문서-선택)에서 목표와 이번 착수량을 확인할 때 사용한다. 명령에 `--preview` 없이 실행하는 분석과 저장은 아직 제공하지 않는다.
 
 ```text
 oneploom reconstruct
@@ -110,12 +110,15 @@ oneploom reconstruct --max-documents 3
 
 | 사용자 목적 | Codex 대화 예시 | 같은 실행 코드에서 할 일 |
 | --- | --- | --- |
+| 선택 방법 안내 | `$oneploom-reconstruct` | 이미 입력한 정보는 그대로 사용하고 필요한 경로, 기능이나 문서 선택만 안내 |
+| 기능을 알고 코드 경로를 모름 | `$oneploom-reconstruct payment 기능을 찾고 싶어` | `--choices --feature payment`로 경로 힌트와 등록 문서 제시. 폴더명만으로 기능이나 공통 의존을 확정하지 않음 |
+| 방금 표시한 문서를 선택 | `$oneploom-reconstruct 그중 2번만` | 같은 목록의 WIKI 상대 경로를 미리보기에서 재확인. 목록이 없거나 모호하면 확인 전 보류 |
 | 결제 폴더의 자료 규모만 확인 | `$oneploom-reconstruct --scope src/payment 미리보기` | `oneploom reconstruct --preview --summary --scope src/payment --json`으로 조회. 본문 분석이나 기록 변경 없음 |
 | 전체 요청 | 프로젝트 루트에서 `$oneploom-reconstruct --scope .` | 현재 폴더가 루트인지 확인. 입력 범위, 제외, 모델과 소비 조건을 안내하고 동의한 후 분석 |
 | 계획 중 일부만 요청 | `$oneploom-reconstruct 결제에서 계약 문서만` | 모호한 문서나 기능은 계획에서 선택. 확인한 코드 경로와 WIKI 상대 경로를 각각 `--scope`, `--document`로 전달 |
 | 전체 목표를 유지하며 나눠 진행 | `$oneploom-reconstruct --scope src/payment --max-documents 2` | 이번에 착수할 문서 수만 제한. 재개 시 완료 항목과 입력 변화 대조 |
 
-첫 행은 [배포 자산과 조회를 검증한 경로](../../evidence/experiments/knowledge/2026-12-11-reconstruction-preview.md#채팅용-요약과-스킬-발견)이며 나머지는 생성 단계의 목표 사용 예시다. `.`은 호출 위치다. 하위 폴더에서 요청한 `.`을 프로젝트 전체로 바꾸지 않는다. 경로에 공백, 한글, 옵션처럼 보이는 글자가 있어도 각각 하나의 값으로 전달한다. 대화의 문자열 전체를 명령으로 실행하거나, 알 수 없는 선택을 버리고 범위를 넓히지 않는다.
+위 표는 대화가 처리할 예시다. [실제 검증 범위](../../evidence/experiments/knowledge/2026-12-11-reconstruction-preview.md#기능과-문서-선택)는 명령 실행, 패키지와 스킬 발견까지다. `.`은 호출 위치다. 하위 폴더에서 요청한 `.`을 프로젝트 전체로 바꾸지 않는다. 경로에 공백, 한글, 옵션처럼 보이는 글자가 있어도 각각 하나의 값으로 전달한다. 대화의 문자열 전체를 명령으로 실행하거나, 알 수 없는 선택을 버리고 범위를 넓히지 않는다.
 
 - [Codex 스킬](https://learn.chatgpt.com/docs/build-skills)은 `$` 명시 호출과 `/skills` 선택을 지원한다. [Claude Code](https://code.claude.com/docs/en/skills)와 [Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills)의 `/스킬명`을 모든 호스트에 공통인 명령으로 약속하지 않는다. 스킬 뒤의 문장은 대화 입력이며 CLI 인자 파싱은 실행 코드에서 확인한다.
 - [OpenAI의 CI 조사 스킬](https://github.com/openai/skills/blob/main/skills/.curated/gh-fix-ci/SKILL.md)처럼 반복 절차는 프로그램에 맡긴다. 입력 경로, 문서 선택과 실행량은 함께 쓸 수 있으므로 별도 스킬로 나누지 않는다. 평소 문서 탐색은 기존 `oneploom-docs`를 유지한다.
