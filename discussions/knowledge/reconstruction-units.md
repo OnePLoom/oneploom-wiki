@@ -118,12 +118,20 @@ oneploom reconstruct --max-documents 3
 | 계획 중 일부만 요청 | `$oneploom-reconstruct 결제에서 계약 문서만` | 모호한 문서나 기능은 계획에서 선택. 확인한 코드 경로와 WIKI 상대 경로를 각각 `--scope`, `--document`로 전달 |
 | 전체 목표를 유지하며 나눠 진행 | `$oneploom-reconstruct --scope src/payment --max-documents 2` | 이번에 착수할 문서 수만 제한. 재개 시 완료 항목과 입력 변화 대조 |
 
-위 표는 대화가 처리할 예시다. [실제 검증 범위](../../evidence/experiments/knowledge/2026-12-11-reconstruction-preview.md#기능과-문서-선택)는 명령 실행, 패키지와 스킬 발견까지다. `.`은 호출 위치다. 하위 폴더에서 요청한 `.`을 프로젝트 전체로 바꾸지 않는다. 경로에 공백, 한글, 옵션처럼 보이는 글자가 있어도 각각 하나의 값으로 전달한다. 대화의 문자열 전체를 명령으로 실행하거나, 알 수 없는 선택을 버리고 범위를 넓히지 않는다.
+위 표는 대화가 처리할 예시다. [Windows에서 확인한 범위](../../evidence/experiments/knowledge/2026-12-11-reconstruction-preview.md#대화와-명령-실행의-차이)는 명령 성공과 실제 대화에서 멈춘 단계를 구분한다. `.`은 호출 위치다. 하위 폴더에서 요청한 `.`을 프로젝트 전체로 바꾸지 않는다. 경로에 공백, 한글, 옵션처럼 보이는 글자가 있어도 각각 하나의 값으로 전달한다. 대화의 문자열 전체를 명령으로 실행하거나, 알 수 없는 선택을 버리고 범위를 넓히지 않는다.
 
 - [Codex 스킬](https://learn.chatgpt.com/docs/build-skills)은 `$` 명시 호출과 `/skills` 선택을 지원한다. [Claude Code](https://code.claude.com/docs/en/skills)와 [Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills)의 `/스킬명`을 모든 호스트에 공통인 명령으로 약속하지 않는다. 스킬 뒤의 문장은 대화 입력이며 CLI 인자 파싱은 실행 코드에서 확인한다.
 - [OpenAI의 CI 조사 스킬](https://github.com/openai/skills/blob/main/skills/.curated/gh-fix-ci/SKILL.md)처럼 반복 절차는 프로그램에 맡긴다. 입력 경로, 문서 선택과 실행량은 함께 쓸 수 있으므로 별도 스킬로 나누지 않는다. 평소 문서 탐색은 기존 `oneploom-docs`를 유지한다.
 - 비대화형 호출은 입력이 부족하면 필요한 선택과 이유를 반환한다. 현재 대화에서 답을 받아 같은 계획에 연결하고, 경로나 모델과 입력이 바뀌면 영향받는 기존 동의를 다시 확인한다. 승인 대기로 자식 프로세스를 매달아 두지 않는다. 내부 분석이 다시 시작 스킬을 호출하지 못하게 한다.
 - 현재 대화에서 사용자가 선택한 모델과 별도 분석용 프로세스의 모델을 구분한다. [Windows 샌드박스](https://learn.chatgpt.com/docs/windows/windows-sandbox)에서 자식의 접근이나 인증이 막히면 자동으로 권한을 늘리지 않는다. 처리하지 못한 작업과 현재 사용자 환경에서 이어갈 방법을 안내한다. 새 모델로 몰래 바꾸거나 분석을 반복하지 않는다.
+
+### 파일 목록과 본문을 구분하는 이유
+
+목록만 보고 싶은 요청에서 매번 모든 원문과 과거 변경을 읽으면 선택 전 비용과 접근 범위가 커진다. 반대로 파일명만 검사하면 평범한 설정 파일이나 과거 삭제된 줄에 있는 값을 놓친다. [로컬 본문 점검](../../design/knowledge/wiki.md#복원-전-본문-점검)은 두 단계를 나누고 이력의 상한을 사용자가 고른 경우에만 과거 자료를 조회한다.
+
+- [Git 경로 처리](https://git-scm.com/docs/git)에서 경로 패턴 해석과 누락 객체의 자동 다운로드를 끌 수 있다. 예를 들어 `price[1].py`를 선택했을 때 `price1.py`도 조사하는 문제를 막는다.
+- [git log](https://git-scm.com/docs/git-log)의 경로 제한, 변경 전후 객체와 [git cat-file](https://git-scm.com/docs/git-cat-file)의 크기·종류 조회를 사용한다. 같은 객체를 반복해서 읽지 않는다. 파일 이름이 바뀐 경우와 다른 모듈의 계약은 현재 경로만으로 추적되지 않는다. 필요한 추가 근거는 사용자에게 범위와 이유를 제시한다.
+- [GitHub의 민감값 검사 유형](https://docs.github.com/en/code-security/secret-scanning/introduction/supported-secret-scanning-patterns)은 형식이 정해진 값과 비정형 자료의 검출 범위가 다르다. 로컬 점검은 일부 형태만 확인한다. 일반 변수 선언도 의심될 수 있고 비정형 비밀은 놓칠 수 있다.
 
 ## 새 문맥과 동시 실행의 선택
 
