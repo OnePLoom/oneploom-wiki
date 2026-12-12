@@ -331,6 +331,10 @@ Git 저장소가 없는 WIKI는 임시 폴더의 빈 Git 메타데이터로 [che
 
 `review.source_checks`는 보조 자료와 미해결 조건의 종류, 관련 항목 번호, 사유, 실제 원문의 위치를 담는다. 실행 코드는 선택한 자료 번호·줄·인용 일치, 유효한 항목 번호, 중복과 역할을 확인한다. 일반 참고나 검사 근거를 직접 인용과 이중으로 세지 않는다. 인용한 구간에서도 미해결 조건이 있으면 `review.unresolved_items`에 관련 번호를 남긴다. `review.uncited_sources`는 직접 근거와 보조 검토 어디에도 연결하지 못한 구간이다. 이전 분석에 없던 검토 결과를 소급해 만들지 않는다.
 
+중복은 자료 번호, 원문 줄, 연결된 항목으로 판단한다. 한 테스트 파일의 두 줄이 서로 다른 경계를 검사하거나 한 줄이 서로 다른 항목의 근거가 될 수 있다. 미해결 조건은 같은 줄에서도 사유와 대상 항목 집합을 함께 비교한다. 예를 들어 동일한 가격 조항에서 할인과 환불 기준이 불명확하면 두 사유를 유지하고 검토가 필요한 번호는 한 번씩만 표시한다. [실제 배송비 응답 재검증](../../evidence/experiments/knowledge/2026-12-11-reconstruction-preview.md#한-자료에-여러-역할이-있는-배송비-응답)에서 구간만으로 판별했을 때의 실패를 확인했다.
+
+수신한 응답의 근거 검사가 실패하면 `analysis_rejected`로 사유와 확인된 입력·출력 토큰 수를 알린다. 후보와 인용 원문은 저장하지 않는다. 로컬에는 시도 기록이 남고, 같은 범위의 `--review`로 유효한 결과의 유무를 확인할 수 있다. 이 시도 기록만으로 거절과 통신 중단을 구별할 수 없다. 새로 분석하려면 아래 재전송 절차를 따른다.
+
 [배송비 대조](../../evidence/experiments/knowledge/2026-12-11-reconstruction-preview.md#자료별-역할과-미해결-조건)에서 확인한 범위는 인용과 연결의 일치다. 모델이 연결한 의미와 누락 여부를 이 검사만으로 증명할 수 없다. [AWS의 평가 항목](https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-evaluation-metrics.html)도 인용과 답변 완전성을 구별하고, [Microsoft의 평가 기준](https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators)은 중요한 내용의 누락을 기대 답안과 대조한다. [구조화한 응답에서도 발생하는 오류](https://developers.openai.com/api/docs/guides/structured-outputs)를 고려해 인용 비율을 복원율로 사용하지 않는다.
 
 [모델 선택 원칙](../../decisions/knowledge/0018-reconstruction.md#채택-범위와-비용)에 따라 현재 Codex에서 선택할 수 있는 조합과 복원 품질을 구분한다. [배송비 사례](../../evidence/experiments/knowledge/2026-12-11-reconstruction-preview.md#배송비-요구사항과-인용-범위-대조) 한 건이 성공해도 `analysis.quality`는 `not_verified`로 유지한다. 표시명만 달라진 경우 같은 후보를 재사용한다. 실제 모델이나 강도가 달라지면 이전 분석 번호와 후보를 새 결과로 쓰지 않는다. 검토 요약은 기존 결과와 입력 대조만으로 만들며 별도 분석을 실행하지 않는다.
