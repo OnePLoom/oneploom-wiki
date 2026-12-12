@@ -330,6 +330,8 @@ Git 저장소가 없는 WIKI는 임시 폴더의 빈 Git 메타데이터로 [che
 
 대화에서는 사람이 직접 말한 변경만 `--review --json --input -`의 UTF-8 표준 입력으로 전달한다. 사용자가 확인한 시점의 `review_ref`와 해당 항목 변경을 묶어 처리한다. 검토 번호는 분석과 저장된 의견의 버전을 대조하는 값이다. 원문·연결이나 다른 창의 검토 내용이 달라졌다면 새 결과에 이전 입력을 재적용하지 않는다. 검토 번호 자체는 사용자 동의의 증거가 아니다.
 
+대화에서 후보를 열고 의견을 저장할 때 DB 파일은 연결 조회와 같은 프로젝트 루트부터 보호한다. 그 아래 상태 경로, Git 제외, DB와 연결의 식별은 매번 확인한다. 검토를 위해 루트 위의 폴더에 새 권한을 요구하지 않는다. Windows PowerShell은 [외부 프로그램에 쓰는 문자 인코딩](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_preference_variables?view=powershell-5.1#outputencoding)을 해당 전송 구간에서만 UTF-8로 맞추고, 결과에 담긴 문장을 사용자 입력과 대조한다. [재개와 한글 입력 검사](../../evidence/experiments/knowledge/2026-12-11-reconstruction-preview.md#대화-재개와-한글-검토-의견)를 참고한다.
+
 | 입력 | 처리 |
 | --- | --- |
 | 확인 또는 나머지 확인 | 기존 문서와 코드 관찰에서 제시한 문장을 기대 동작으로 확인한다. 일괄 확인은 답하지 않은 항목만 처리한다. |
