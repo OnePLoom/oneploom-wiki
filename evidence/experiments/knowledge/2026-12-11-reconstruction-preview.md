@@ -116,6 +116,33 @@ python -B -X utf8 -m unittest -q tests.harness.test_bundle tests.harness.test_in
 
 같은 두 조건에서 다시 확인했을 때 `required: model_catalog`와 다음 행동이 반환됐다. **제한된 환경 자체에서 모델 목록까지 조회하는 흐름은 실패 상태다.** 위 미리보기 성공은 별도 앱 서버로 모델을 다시 조회하지 않는 범위에 한정한다.
 
+## Windows 실행 계정과 상태 DB
+
+2026-12-12. Windows Codex CLI 0.177.3의 [명령 실행 API](https://learn.chatgpt.com/docs/app-server)에서 AI 요청 없이 확인했다. 위 실패는 [이슈19](https://github.com/OnePLoom/oneploom/issues/19)의 터미널과 대화 공통 절차에 영향을 주므로 같은 작업에서 다룬다.
+
+### 실패한 단계
+
+일반 실행과 하위 명령에 상속된 사용자 폴더는 같았지만 [Windows가 반환한 현재 계정의 프로필](https://learn.microsoft.com/en-us/windows/win32/api/shlobj_core/nf-shlobj_core-shgetknownfolderpath)은 달랐다. [Codex의 기본 홈 결정](https://github.com/openai/codex/blob/rust-v0.177.3/codex-rs/utils/home-dir/src/lib.rs#L1-L58)은 별도 홈이 없을 때 [실행 사용자 폴더](https://docs.rs/dirs/latest/dirs/fn.home_dir.html)를 따른다. [SQLite 초기화](https://github.com/openai/codex/blob/rust-v0.177.3/codex-rs/state/src/runtime.rs#L129-L154) 중 상태 DB 열기가 실패하면 모델 조회까지 가지 못한다. OnepLoom의 연결 DB는 이 프로세스가 여는 대상과 다르다.
+
+### 같은 디렉터리에서 생성 조건만 바꾼 시험
+
+합성 프로젝트 안의 빈 시험 폴더를 별도 Codex 프로세스의 SQLite 위치로 지정했다. 제품에는 이 설정을 넣지 않았다. 같은 설치본과 폴더에서 순서대로 명령을 실행하고, 폴더에 파일을 추가할 권리와 DB 생성 전후, 실패한 파일 경로 일치 여부를 대조했다.
+
+| 명령 실행 조건 | 실행 전 상태 DB | 폴더에 파일 추가 | 초기화 결과 | 계정 조회 |
+| --- | --- | --- | --- | --- |
+| 시험 호스트의 기본 정책 | 없음 | Windows 오류 5 | SQLite 14 | 도달하지 않음 |
+| 읽기 전용 | 없음 | Windows 오류 5 | SQLite 14 | 도달하지 않음 |
+| 시험 작업 폴더 쓰기 허용 | 없음 | 가능 | DB 생성, 성공 | 로그인 필요 |
+| 같은 위치를 다시 읽기 전용으로 실행 | 있음 | Windows 오류 5 | 성공 | 로그인 필요 |
+
+첫 두 실행은 오류가 가리킨 파일이 시험 디렉터리의 `state_5.sqlite`와 일치했다. [Windows 오류 5](https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499-)가 발생한 폴더에서 새 DB를 만들지 못하는 조건을 재현했다. 기존 파일이 있을 때의 결과는 이 시험의 계정과 접근 조건에 한정된다. 최초 장애 당시 폴더의 DB 존재 여부까지 소급해 확정할 자료는 없다. 별도 위치에서 생성에 성공한 뒤에도 로그인은 이어지지 않았다.
+
+### 수정 후 동일 입력
+
+하위 계정에서는 새 앱 서버를 시작하기 전 `required: user_context`를 반환한다. 배포 후보를 설치하고 모델 목록, 모델 선택 전 계획, 선택 후 계획을 내부·외부 WIKI 각각에서 확인했다. 원래 사용자 환경에서 같은 인자로 이어간 결과 6건 모두 기준 JSON과 일치했다. 별도 `--inspect`는 하위 명령에서도 두 기준과 일치했고 원문과 DB는 각 17개가 보존됐다. 일반 환경 실행을 직접 대조했으며 실제 대화의 승인창과 사용자 응답은 이 시험에 포함하지 않았다.
+
+위 두 검사 명령의 대상에 프로필·명시한 홈·무단 재시도 방지 검사 3개를 추가했다. Windows Python 3.13.9에서 202개, 3.14.0에서 하네스·배포 65개를 제외한 동일 범위 137개가 통과했다.
+
 ## 남은 범위
 
 자연어 대화의 전체 흐름, 제한된 하위 실행에서의 분석, 전송할 입력과 출력 검토, 의미 단위 분할, 분석 사용량 확인, 후보 품질과 누락 검사, 승인 반영과 전체 완료는 후속 구현·검증이다.
