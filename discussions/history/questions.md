@@ -1,6 +1,9 @@
 # Q1.
 
 > 과거 검토 기록. 검토 당시의 후보와 관측을 보존한다. 현재 채택 범위는 결정 목록에서 확인하며, 미실행 계획이나 예비 시험을 제품 검증 완료로 해석하지 않는다.
+
+> 아래 검토에서 프로젝트별 설정을 설명하는 예시의 모듈명과 연결 대상은 일반화했다.
+
 `로컬 ai`
 
 # A1.
@@ -431,7 +434,7 @@ codex exec "현재 프로젝트의 src/main/ java 코드를 전부 분석하고,
 
 공통 레포지토리의 .codex/skill/에는 모든 프로젝트가 다 쓰는 공통 기능만 넣어둡니다. 그리고 프로젝트별 특수 스킬은 .gitignore에서 제외된 해당 프로젝트 전용 서브 폴더에 격리합니다.
 • 예시: .codex/skill/project-specific/ 폴더를 비워두고 공통 레포에 올립니다.
-• 작동 방식: AGENTS.md에 다음과 같은 라우팅 규칙을 적어둡니다."너는 도구를 사용할 때, 먼저 .codex/skill/common/에서 공통 스킬을 찾고, 만약 해당 프로젝트 고유의 도메인 로직(예: 우리 회사 정산 시스템 API 연동)이 필요하다면 .codex/skill/project-specific/ 폴더 하위에 정의된 전용 스킬 정의서를 읽어서 실행해야 한다."
+• 작동 방식: AGENTS.md에 다음과 같은 라우팅 규칙을 적어둡니다."너는 도구를 사용할 때, 먼저 .codex/skill/common/에서 공통 스킬을 찾고, 만약 해당 프로젝트 고유의 도메인 로직(예: 프로젝트 전용 API 연동)이 필요하다면 .codex/skill/project-specific/ 폴더 하위에 정의된 전용 스킬 정의서를 읽어서 실행해야 한다."
 이렇게 설계하면 공통 하네스 엔진과 전역 룰은 깃 레포를 통해 항상 일관되게 중앙 관리하면서도, 각 프로젝트의 특수성에 맞는 개별 스킬과 역추산된 문서 데이터는 각 프로젝트 레포에 온전하게 귀속시킬 수 있습니다.
 이 자율 역추산 자동화 구조를 구축하기 위해, 공통 템플릿으로 사용할 마크다운(ADR이나 Requirements)의 표준 양식(Format)을 이미 정해두셨나요? 만약 필요하시다면 AI가 분석 후 해당 포맷을 이탈하지 않고 정확히 채우도록 강제하는 역추산 스크립트용 시스템 프롬프트 가이드를 작성해 드릴 수 있습니다.
 
@@ -462,16 +465,16 @@ toml
 [project]
 name = "my-spring-sub-module"
 type = "gradle-multi-module"
-root_package = "com.company.project.billing"
+root_package = "com.company.project.sample"
 
 [scripts]
 # 하네스나 훅이 내부적으로 실행할 명령어 인터페이스 정의
-test_run_command = "./gradlew :billing-api:test --tests"
+test_run_command = "./gradlew :sample-api:test --tests"
 db_migration_command = "migrate-local-mysql.sh"
 
 [routing_links]
 # 이 프로젝트에서 특별히 라우팅 소스로 삼아야 하는 핵심 패키지/경로
-domain_root = "src/main/java/com/company/project/billing/domain"
+domain_root = "src/main/java/com/company/project/sample/domain"
 코드를 사용할 때는 주의가 필요합니다.
 • 작동 방식: 공통 하네스 스크립트(.codex/script/gate_validator.py 등)나 AI가 구동될 때, 가장 먼저 이 manifest.toml을 읽어 들입니다. AI에게 프롬프트를 줄 때 "테스트 코드를 실행할 때는 무조건 이 프로젝트의 매니페스트에 정의된 scripts.test_run_command 인터페이스 명령어에 클래스명을 조합해서 실행해"라고 규칙을 강제(AGENTS.md)하면 종속성 문제가 완벽히 해결됩니다.
 
@@ -509,10 +512,10 @@ domain_root = "src/main/java/com/company/project/billing/domain"
 • 해결 책: .codex/ 폴더에 manifest.json 또는 project-env.json 파일을 프로젝트마다 다르게 작성하여 배치합니다.
 • 예시 (.codex/manifest.json):json
 {
-"project_name": "billing-system",
+"project_name": "sample-system",
 "build_tool": "gradle",
-"test_command": "./gradlew :billing-api:test --tests",
-"routing_root": "src/main/java/com/company/billing",
+"test_command": "./gradlew :sample-api:test --tests",
+"routing_root": "src/main/java/com/company/sample",
 "target_fixtures": "src/test/resources/fixtures"
 }
 코드를 사용할 때는 주의가 필요합니다.
