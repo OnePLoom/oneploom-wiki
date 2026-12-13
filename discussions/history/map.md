@@ -18,7 +18,7 @@
 
 형식의 근거는 [JSON 표준](https://www.rfc-editor.org/rfc/rfc8259), [TOML 명세](https://toml.io/en/v1.0.0), [GFM 표 문법](https://github.github.com/gfm/#tables-extension-)이다. 선택과 유지 비용의 평가는 이 모듈의 설계 판단이며 각 표준이 우열을 정해 주지는 않는다.
 
-초기 항목 예시는 [저장 형식 초안](../../design/knowledge/map.md)에 통합했다. 역할, 범위, 원본, 경로와 선택적 절을 연결하며, 가상 상품의 요구와 계약을 같은 기능 아래 구분한 예시다. 정확한 필드, 역할 값, 절 선택자는 아직 최종 입력 계약으로 채택하지 않았다. 기능 범위를 코드 디렉토리 이름만으로 확정하지 않는다.
+초기 항목 예시는 [저장 형식 초안](../../design/knowledge/map.md)에 통합했다. 역할, 범위, 원본, 경로와 선택적 절을 연결하며, 한 기능의 요구와 계약을 각각 다른 역할로 연결한 예시다. 정확한 필드, 역할 값, 절 선택자는 아직 최종 입력 계약으로 채택하지 않았다. 기능 범위를 코드 디렉토리 이름만으로 확정하지 않는다.
 
 위치표는 프로젝트가 소유하는 WIKI 연결 자료로 관리하는 안이다. 공통 배포물에는 빈 형식과 처리 절차만 제공하고 실제 경로, 내용은 해당 프로젝트가 채운다. `code`, `wiki`의 실제 절대 경로와 권한은 호스트의 로컬 설정에 둔다. 코드 저장소가 공개되고 WIKI가 비공개인 경우 위치표도 비공개 WIKI 쪽에 두며, 코드의 공유 지침에는 일반 진입 절차만 연결한다. 구체 설치 위치는 설치 계약에서 확정한다.
 
@@ -67,9 +67,9 @@ JSON, TOML, Markdown의 기존 비교는 유지한다. JSON 추천은 AI의 일�
 프로젝트 WIKI/
 ├── map.json                # 공통 연결과 분할 목록
 ├── maps/
-│   ├── product.json        # 상품 기능의 여러 역할
+│   ├── indexing.json       # 색인 기능의 여러 역할
 │   ├── search.json         # 검색 기능의 여러 역할
-│   └── transaction.json    # 여러 서비스에 걸친 흐름
+│   └── workflow.json       # 여러 서비스에 걸친 흐름
 └── 기존 문서들
 ```
 
@@ -79,7 +79,7 @@ JSON, TOML, Markdown의 기존 비교는 유지한다. JSON 추천은 AI의 일�
 
 첫 지원 검증에는 단일/분할에서 같은 요청의 필수 원본에 도달하는지, 분할 파일 누락, 중복 선언, 이름 변경, 부분 갱신을 발견하고 기존 자료를 보존하는지를 포함한다. 분리하면 AI가 덜 읽는다는 효과는 자동으로 성립하지 않는다. 공통/의존 관계를 빠뜨리지 않는 선택과 실제 전달량을 따로 측정한다.
 
-[MkDocs](https://www.mkdocs.org/user-guide/writing-your-docs/#configure-pages-and-navigation)는 중앙 설정에서 여러 문서의 계층적 탐색을 정의하는 사례다. [Backstage의 Location](https://backstage.io/docs/features/software-catalog/descriptor-format/#kind-location)은 다른 카탈로그 파일들을 참조하는 사례다. [arc42](https://docs.arc42.org/section-5/)는 구성 요소, 의존 관계를 계층적으로 설명한다. 이 자료들은 가능한 조직 방식을 보여주며, 특정 파일 수의 분리 기준이나 우리 방식의 성능 우위를 입증하지 않는다. 해당 도구 전체를 채택하는 결정도 아니다.
+[MkDocs](https://www.mkdocs.org/user-guide/writing-your-docs/#configure-pages-and-navigation)는 중앙 설정에서 여러 문서의 계층적 탐색을 정의하는 사례다. [Backstage의 Location](https://backstage.io/docs/features/software-lookup/descriptor-format/#kind-location)은 다른 카탈로그 파일들을 참조하는 사례다. [arc42](https://docs.arc42.org/section-5/)는 구성 요소, 의존 관계를 계층적으로 설명한다. 이 자료들은 가능한 조직 방식을 보여주며, 특정 파일 수의 분리 기준이나 우리 방식의 성능 우위를 입증하지 않는다. 해당 도구 전체를 채택하는 결정도 아니다.
 
 ## 분할 파일을 찾는 방식
 
@@ -94,14 +94,14 @@ JSON, TOML, Markdown의 기존 비교는 유지한다. JSON 추천은 AI의 일�
 ```json
 {
   "maps": [
-    "maps/product.json",
+    "maps/indexing.json",
     "maps/search.json",
-    "maps/transaction.json"
+    "maps/workflow.json"
   ]
 }
 ```
 
-상품 설명이 늘면 상품 문서나 `product.json`만 바뀐다. 독립된 결제 위치표를 추가할 때는 `payment.json`과 목록을 함께 갱신한다. 파일이 존재한다는 이유만으로 자동 포함하지 않는다. 공통/하위 위치표를 일반 코드가 읽어 조회하고, 필요한 결과만 모델에 전달할 수 있다. 목록에 경로만 있으므로 하위 역할/범위를 확인하려면 하위 위치표도 읽어야 한다.
+색인 설명이 늘면 해당 문서나 `indexing.json`만 바뀐다. 독립된 내보내기 위치표를 추가할 때는 `export.json`과 목록을 함께 갱신한다. 파일이 존재한다는 이유만으로 자동 포함하지 않는다. 공통/하위 위치표를 일반 코드가 읽어 조회하고, 필요한 결과만 모델에 전달할 수 있다. 목록에 경로만 있으므로 하위 역할/범위를 확인하려면 하위 위치표도 읽어야 한다.
 
 **B. 정한 폴더에서 파일을 자동 탐색**
 
@@ -111,31 +111,31 @@ JSON, TOML, Markdown의 기존 비교는 유지한다. JSON 추천은 AI의 일�
 }
 ```
 
-이 예시는 지정 폴더 바로 아래의 `.json` 위치표를 모두 읽는다. `payment.json`을 넣으면 상위 설정 수정 없이 포함된다. 하위 폴더까지 탐색할지는 별도 규칙이며 이 예시는 재귀 탐색을 하지 않는다. 같은 폴더의 초안 JSON도 포함 대상이 되므로 완료 전 자료는 바깥에 두는 등의 운영 규칙이 필요하다. 등록 파일이 사라졌을 때 명시적 목록이 없으므로 의도한 삭제와 누락을 구별할 다른 기준도 필요하다.
+이 예시는 지정 폴더 바로 아래의 `.json` 위치표를 모두 읽는다. `export.json`을 넣으면 상위 설정 수정 없이 포함된다. 하위 폴더까지 탐색할지는 별도 규칙이며 이 예시는 재귀 탐색을 하지 않는다. 같은 폴더의 초안 JSON도 포함 대상이 되므로 완료 전 자료는 바깥에 두는 등의 운영 규칙이 필요하다. 등록 파일이 사라졌을 때 명시적 목록이 없으므로 의도한 삭제와 누락을 구별할 다른 기준도 필요하다.
 
 **C. 목록을 여러 단계로 분리**
 
 ```text
 map.json
 └── maps/
-    ├── catalog/
+    ├── lookup/
     │   ├── map.json
-    │   ├── product.json
+    │   ├── indexing.json
     │   └── search.json
-    └── trade/
+    └── shared/
         ├── map.json
-        └── transaction.json
+        └── workflow.json
 ```
 
-루트 목록은 `maps/catalog/map.json`과 `maps/trade/map.json`만 연결한다. `maps/catalog/map.json`은 자기 위치 기준으로 다음을 연결한다.
+루트 목록은 `maps/lookup/map.json`과 `maps/shared/map.json`만 연결한다. `maps/lookup/map.json`은 자기 위치 기준으로 다음을 연결한다.
 
 ```json
 {
-  "maps": ["product.json", "search.json"]
+  "maps": ["indexing.json", "search.json"]
 }
 ```
 
-상품군에 위치표를 추가하면 상품군 목록만 바뀐다. 목록의 총량이 사라지는 것은 아니며 관리 책임을 여러 곳으로 나눈다. 여러 단계의 참조 누락, 중복, 순환과 경로 이동을 검사해야 한다. 서비스 간 거래처럼 여러 영역을 가로지르는 관계도 디렉토리 계층만으로 해결되지 않는다.
+조회 기능에 위치표를 추가하면 그 하위 목록만 바뀐다. 목록의 총량이 사라지는 것은 아니며 관리 책임을 여러 곳으로 나눈다. 여러 단계의 참조 누락, 중복, 순환과 경로 이동을 검사해야 한다. 서비스 간 작업처럼 여러 영역을 가로지르는 관계도 디렉토리 계층만으로 해결되지 않는다.
 
 | 방식 | 유지보수 이점 | 비용, 실패 가능성 |
 | --- | --- | --- |
@@ -149,4 +149,4 @@ map.json
 
 이 추천은 현재의 원문 보존, 범위 제한, 누락 발견, 작은 구현 범위에 대한 판단이다. 명시적 목록도 길어질 수 있고 실제 충돌 빈도, 탐색 성능은 미측정이다. 폴더 탐색이 본질적으로 열등하다는 뜻은 아니며, 목록 관리가 실제 부담이면 B를 재평가한다. 처음부터 세 가지를 모두 구현하지 않는다. 어떤 방식을 쓰든 파일 탐색 자체는 일반 코드로 처리할 수 있고, 토큰 차이는 AI에 전달한 정보, 추가 탐색, 재작업을 측정해야 한다.
 
-[Backstage Location](https://backstage.io/docs/features/software-catalog/descriptor-format/#kind-location)은 명시한 대상과 상대 경로 연결의 사례다. [Terraform 파일 구성](https://developer.hashicorp.com/terraform/language/files#directories-and-modules)은 정한 디렉토리의 설정 파일을 함께 읽고 하위 폴더를 자동 포함하지 않는 사례다. 두 사례는 가능한 발견 방식을 보여주며 이 JSON 예시나 추천을 그대로 규정하지 않는다.
+[Backstage Location](https://backstage.io/docs/features/software-lookup/descriptor-format/#kind-location)은 명시한 대상과 상대 경로 연결의 사례다. [Terraform 파일 구성](https://developer.hashicorp.com/terraform/language/files#directories-and-modules)은 정한 디렉토리의 설정 파일을 함께 읽고 하위 폴더를 자동 포함하지 않는 사례다. 두 사례는 가능한 발견 방식을 보여주며 이 JSON 예시나 추천을 그대로 규정하지 않는다.

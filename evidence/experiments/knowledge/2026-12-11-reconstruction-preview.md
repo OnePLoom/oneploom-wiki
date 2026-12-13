@@ -181,7 +181,7 @@ python -B -X utf8 -m unittest -q tests.harness.test_bundle tests.harness.test_in
 
 앞서 제외 파일을 직접 선택할 수 있던 동작을 바꿨다. [현재 기준](../../../design/knowledge/wiki.md#제외-규칙의-우선순위)에 따라 추적을 시작한 뒤 제외한 경로의 현재 본문과 과거 버전을 점검에서 뺐다. 무시한 디렉터리 안의 파일을 직접 지정해도 사용 가능한 코드 수는 0이었다. 점검 중 제외 규칙이 바뀌면 이전 목록으로 계속하지 않았다.
 
-Windows에서 설치한 명령으로 내부와 외부 WIKI를 각각 5회 확인했다. 두 경우 모두 직접 제외한 문서와 Git에서 제외한 파일을 뺀 코드 2개와 문서 3개를 점검했다. 기능 A으로 좁히면 문서 1개가 남았다. 의심값이 든 문서의 직접 제외를 풀면 `sensitive_content`로 보류했다. 시험 파일은 그대로였고 출력에는 해당 값이 없었다.
+Windows에서 설치한 명령으로 내부와 외부 WIKI를 각각 5회 확인했다. 두 경우 모두 직접 제외한 문서와 Git에서 제외한 파일을 뺀 코드 2개와 문서 3개를 점검했다. 기능 A로 좁히면 문서 1개가 남았다. 의심값이 든 문서의 직접 제외를 풀면 `sensitive_content`로 보류했다. 시험 파일은 그대로였고 출력에는 해당 값이 없었다.
 
 wheel과 배포 ZIP의 구현 파일 5개를 원본과 대조했다. 최종 수정 후 목록·본문·선택·명령·분석 계획 검사 73개를 Python 3.13.9와 3.14.0에서 각각 통과했다. Git 없는 WIKI의 하위 제외와 예외, 중첩 저장소 제외도 포함한다. 모델을 호출하지 않아 전송과 실제 분석은 검증 범위에 들어가지 않는다.
 
@@ -542,7 +542,7 @@ Windows에서 A가 B를 호출하는 사본을 준비했다. A 경로를 선택�
 
 ### 복원 중단과 위치표 재점검
 
-2026-12-14에 Windows에서 [분할 복과 보류](https://github.com/OnePLoom/oneploom/commit/438294f28cebf93d3ccd6080177bb84d4cb4276d), [원본 문서와 위치표 구분](https://github.com/OnePLoom/oneploom/commit/d64416d7672b8124e6b567441eab835c3e470b34)을 재검사했다.
+2026-12-14에 Windows에서 [분할 복원과 보류](https://github.com/OnePLoom/oneploom/commit/438294f28cebf93d3ccd6080177bb84d4cb4276d), [원본 문서와 위치표 구분](https://github.com/OnePLoom/oneploom/commit/d64416d7672b8124e6b567441eab835c3e470b34)을 재검사했다.
 
 | 재현 조건 | 수정 전 | 같은 조건으로 다시 확인한 결과 |
 | --- | --- | --- |
