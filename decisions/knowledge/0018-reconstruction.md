@@ -61,7 +61,7 @@ B에서 사용하는 분석 지침/skill과 현재 AI CLI에서 B를 시작하�
 
 WIKI 결과 재사용을 자체 테스트 PASS 캐시로 확대하지 않으며 필요한 검사는 ADR 0002의 계약을 유지한다. 기존 코드/문서가 바뀌었으면 이전 후보 적용을 멈추고 영향받는 후보와 검증을 다시 확인한다. 별도 DB/상주 서비스, 매 개발 요청의 복원 절차나 자동 전체 덮어쓰기를 추가하는 결정이 아니다.
 
-[설계 대조 — 「기존 설계와의 연결」](../../discussions/knowledge/reconstruction.md)와 [미실행 검증 입력 — 「완료 후 재실행의 검증 입력」](../../verification/acceptance.md)을 연결했다. 명령/필드와 실제 Windows 반영, AI 품질/비용, 중단 재개는 아직 구현/검증 전이다. 이전 공개 도구의 구현 사례나 문서 검사 PASS를 제품의 무충돌 보장으로 사용하지 않는다.
+[설계 대조 — 「기존 설계와의 연결」](../../discussions/knowledge/reconstruction.md)와 [미실행 검증 입력 — 「완료 후 재실행의 검증 입력」](../../verification/acceptance.md)을 연결했다. 이후 개발 작업본에서 [승인 후 저장과 재실행](../../evidence/experiments/knowledge/2026-12-11-reconstruction-preview.md#분할-반영-뒤-반복-분석), [설정 대조와 분할 준비](../../evidence/experiments/knowledge/2026-12-11-reconstruction-preview.md#설정-대조와-분할-복원의-완료-범위)를 확인했다. 대규모 실사용에서의 정확도와 비용은 추가 검증 대상이다. 이전 공개 도구의 구현 사례나 문서 검사 PASS를 제품의 무충돌 보장으로 사용하지 않는다.
 
 ## 확인 조건
 

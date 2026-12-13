@@ -2,7 +2,7 @@
 
 ## 현재 위치
 
-2026-12-13 현재 프로젝트 최초 준비·조건부 하네스 이식 이슈13과 개발 CI 개선 이슈15는 검증 및 양쪽 PR 병합을 마쳤다. 공개 검증 자료 정리는 WIKI PR11 병합을 확인했다. 설치 진행 표시와 내부 자료 정리 이슈17도 코드 PR18과 WIKI PR12의 병합 및 main 검사를 마쳤다. 현재는 [상세 WIKI 생성과 보강 이슈19](https://github.com/OnePLoom/oneploom/issues/19)를 진행한다. [사용자 설치와 팀 공유의 경계](../design/runtime/install.md#사용자-설치와-팀-공유의-경계)는 유지한다.
+2026-12-14 현재 프로젝트 최초 준비·조건부 하네스 이식 이슈13과 개발 CI 개선 이슈15는 검증 및 양쪽 PR 병합을 마쳤다. 공개 검증 자료 정리는 WIKI PR11 병합을 확인했다. 설치 진행 표시와 내부 자료 정리 이슈17도 코드 PR18과 WIKI PR12의 병합 및 main 검사를 마쳤다. 현재는 [상세 WIKI 생성과 보강 이슈19](https://github.com/OnePLoom/oneploom/issues/19)를 진행한다. [사용자 설치와 팀 공유의 경계](../design/runtime/install.md#사용자-설치와-팀-공유의-경계)는 유지한다.
 
 [프로젝트별 WIKI 연결과 Codex 시작 이슈](https://github.com/OnePLoom/oneploom/issues/8)는 코드 PR9와 WIKI PR6의 병합을 확인해 완료했다. [사용자별 명령 설치와 관리 이슈11](https://github.com/OnePLoom/oneploom/issues/11)도 두 PR과 최종 main CI를 확인해 완료했다. [프로젝트 최초 준비와 조건부 하네스 이식 이슈13](https://github.com/OnePLoom/oneploom/issues/13)도 병합 후 마감했다. 앞선 단위의 완료 범위는 다음과 같다.
 
@@ -62,7 +62,7 @@
 | 첫 실행 | 입력/도움말, 프로젝트 발견, 설치본 식별, WIKI 연결과 현재 Codex로 시작 | WIKI 연결/실행 인계와 두 공식 설치의 실제 사용을 검증하고 main 반영 완료 |
 | 설치/관리 | 공식 자료, 계정별 명령 준비, 프로젝트 설치, 중단 후 인계와 정리, 실제 단계/처리량의 진행 표시 | 이슈11의 사용자 공통 wheel/관리 ZIP과 등록·복구·제거 완료. 이슈13의 프로젝트 최초 준비/중단 복구와 기존 규칙 통합을 main 반영 완료. 이슈17에서 설치 진행 표시와 용도가 끝난 명령/최초 인계 자료 정리를 구현하고 검증했다. 코드 PR18/WIKI PR12와 main 검사를 마쳤으며 전체 갱신/해제와 최종 배포 통합은 남음 |
 | 조건부 작업 | 필요한 지침/검사 선택, 원래 실패 재시도, 세션 문맥과 실행 재개 | 이슈13에서 이식과 실제 문서 기반 구현/수동 압축 재개를 확인. 기존 규칙 의미 통합을 보완하고 main 반영 완료. 자동 압축과 최종 지원 조합은 남음 |
-| 지식 복원 | 코드/이력 분석, 상세 후보, 근거/관계, 재실행과 사용자 변경 보존 | 이슈19 진행. 승인 파일 반영·복구 기반, 자료·모델 선택과 요구 후보 검토를 구현했다. [배송비 사례와 실제 분석](../evidence/experiments/knowledge/2026-12-11-reconstruction-preview.md#배송비-요구사항과-인용-범위-대조)과 [자료별 역할 검사](../evidence/experiments/knowledge/2026-12-11-reconstruction-preview.md#자료별-역할과-미해결-조건)를 구분한다. [승인한 기존 요구사항의 보강과 저장 재개](../evidence/experiments/knowledge/2026-12-11-reconstruction-preview.md#저장과-결과-기록-사이의-중단)를 확인했다. [첫 요구사항과 위치표의 동시 승인](../evidence/experiments/knowledge/2026-12-11-reconstruction-preview.md#첫-요구사항과-위치표의-동시-승인)을 확인했다. [여러 문서 반영](../evidence/experiments/knowledge/2026-12-11-reconstruction-preview.md#여러-문서-반영과-누락-대조)과 [문서별 연결 확인](../evidence/experiments/knowledge/2026-12-11-reconstruction-preview.md#문서별-연결과-뒤늦은-충돌)을 검사했다. 큰 범위의 자동 분할, 선택 확장과 전체 품질 검증은 남아 있다 |
+| 지식 복원 | 코드/이력 분석, 상세 후보, 근거/관계, 재실행과 사용자 변경 보존 | 이슈19 진행. 승인 파일 반영·복구 기반, 자료·모델 선택과 요구 후보 검토를 구현했다. [배송비 사례와 실제 분석](../evidence/experiments/knowledge/2026-12-11-reconstruction-preview.md#배송비-요구사항과-인용-범위-대조)과 [자료별 역할 검사](../evidence/experiments/knowledge/2026-12-11-reconstruction-preview.md#자료별-역할과-미해결-조건)를 구분한다. [승인한 기존 요구사항의 보강과 저장 재개](../evidence/experiments/knowledge/2026-12-11-reconstruction-preview.md#저장과-결과-기록-사이의-중단)를 확인했다. [첫 요구사항과 위치표의 동시 승인](../evidence/experiments/knowledge/2026-12-11-reconstruction-preview.md#첫-요구사항과-위치표의-동시-승인)을 확인했다. [여러 문서 반영](../evidence/experiments/knowledge/2026-12-11-reconstruction-preview.md#여러-문서-반영과-누락-대조)과 [문서별 연결 확인](../evidence/experiments/knowledge/2026-12-11-reconstruction-preview.md#문서별-연결과-뒤늦은-충돌)을 검사했다. [설정 대조와 순차 분할, 설명 확장 및 완료 범위](../evidence/experiments/knowledge/2026-12-11-reconstruction-preview.md#설정-대조와-분할-복원의-완료-범위)를 확인했다. 대규모 실사용에서의 누락과 비용은 별도로 평가한다 |
 | 원격 연계 | 코드/WIKI PR 생성/재사용/연결/상태, 부분 실패와 CI | 제품 자동화 미구현 |
 | 이식/배포 | 실제 Windows 설치/사용, 기본/선택 기능, 갱신/복구, README와 라이선스 | 개발 패키지와 대표 실제 사용 확인. 공식 릴리스, 전체 관리/선택 기능과 최종 지원 조합은 미완료 |
 

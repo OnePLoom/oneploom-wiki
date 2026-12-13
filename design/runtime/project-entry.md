@@ -6,7 +6,7 @@
 
 `oneploom` wheel의 표준 명령은 `oneploom.cli:main`을 직접 호출한다. 현재 위치 또는 명시한 프로젝트를 선택하고 해당 작업 사본의 개인 DB에서 WIKI 연결을 읽는다. `connect`의 내부/외부 WIKI 준비·확인·저장·중단 재개와 기존 Codex 시작/재개 인계를 같은 프로그램이 처리한다.
 
-전체 조건부 하네스 이식, 위치표의 의미 분석과 자동 준비, 상세 WIKI 복원은 후속 v1 작업이다. 연결 성공을 이 기능들의 완료로 보고하지 않는다. 새 배치의 검증 결과는 [사용자 공통 런타임 관측](../../evidence/experiments/runtime/2026-12-09-user-runtime.md)을 따른다.
+프로젝트 [하네스 준비](install.md)와 [상세 WIKI 복원](../knowledge/wiki.md)은 같은 명령의 별도 단계다. 연결만 하면 기존 자료를 자동 분석하거나 문서를 생성하지 않는다. 새 배치의 검증 결과는 [사용자 공통 런타임 관측](../../evidence/experiments/runtime/2026-12-09-user-runtime.md)을 따른다.
 
 ## 실행 파일과 설치 기준
 
