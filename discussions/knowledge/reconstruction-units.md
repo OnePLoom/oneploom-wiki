@@ -126,7 +126,7 @@ oneploom reconstruct --max-documents 3
 | 전체 요청 | 프로젝트 루트에서 `$oneploom-reconstruct --scope .` | 현재 폴더가 루트인지 확인. 입력 범위, 제외, 모델과 소비 조건을 안내하고 동의한 후 분석 |
 | 계획 중 일부만 요청 | `$oneploom-reconstruct 결제에서 계약 문서만` | 모호한 문서나 기능은 계획에서 선택. 확인한 코드 경로와 WIKI 상대 경로를 각각 `--scope`, `--document`로 전달 |
 | 전체 목표를 유지하며 나눠 진행 | `$oneploom-reconstruct --scope src/payment --max-documents 2` | 이번에 착수할 문서 수만 제한. 재개 시 완료 항목과 입력 변화 대조 |
-| 주제와 답만 제시 | `$oneploom-reconstruct --resume 출금은 10,000원 초과야` | 현재 연결의 대기 목록에서 관련 기록을 찾고 미검토·보류 항목에만 답변. 대상이나 경계가 모호하면 그 부분만 질문 |
+| 주제와 답만 제시 | `$oneploom-reconstruct --resume 출금은 10,000원 초과야` | 현재 연결의 대기 목록에서 관련 기록을 찾고 미검토·보류 항목과 아직 남은 세부 질문에만 답변. 대상이나 경계가 모호하면 그 부분만 질문 |
 | 기록과 질문을 직접 지정 | `$oneploom-reconstruct --resume 17 1번은 10,000원 초과야` | 17번 기록의 1번 질문과 대조. 번호와 의미가 다르면 보류. [검토 재개](../../design/knowledge/wiki.md#보류한-질문에-답하고-재개)는 원문 재전송을 시작하지 않음 |
 
 위 표는 대화가 처리할 예시다. [Windows에서 확인한 범위](../../evidence/experiments/knowledge/2026-12-11-reconstruction-preview.md#대화와-명령-실행의-차이)는 명령 성공과 실제 대화에서 멈춘 단계를 구분한다. `.`은 호출 위치다. 하위 폴더에서 요청한 `.`을 프로젝트 전체로 바꾸지 않는다. 경로에 공백, 한글, 옵션처럼 보이는 글자가 있어도 각각 하나의 값으로 전달한다. 대화의 문자열 전체를 명령으로 실행하거나, 알 수 없는 선택을 버리고 범위를 넓히지 않는다.
