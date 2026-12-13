@@ -85,20 +85,20 @@ v1의 기본은 문서별 순차 처리다. 병렬 실행은 속도 이점의 �
 
 ## 사용자가 내리는 명령의 제안
 
-아래 명령의 **생성 흐름은 설계 예시**다. 현재 인자 없는 실행은 안내, `--choices`는 기존 문서와 기능 조회다. `--document`와 `--max-documents`는 [미리보기](../../design/knowledge/wiki.md#기능-이름과-문서-선택)에서 목표와 이번 착수량을 확인할 때 사용한다. 개발 작업본의 [요구사항 후보 분석](../../design/knowledge/wiki.md#공통-지침을-유지하는-요구사항-후보-분석)은 `--requirements`와 별도 동의로 시작한다. 후속 문서의 분석과 저장은 아직 제공하지 않는다.
+인자 없는 실행은 안내, `--choices`는 기존 문서와 기능 조회다. 개발 작업본에서는 [범위 안의 상세 문서 후보](../../design/knowledge/wiki.md#범위-안의-상세-문서-후보)를 한 번의 범위 동의로 분석한다. 문서마다 다시 확인하면 사용자가 내부 분석 순서를 알아야 하고, 요구사항 단독 동의를 재사용하면 예상하지 못한 비용이 생긴다. 그래서 처음 안내할 때 단일 분석과 범위 분석을 구별하고, 진행 중 승인 범위를 넘어설 수 없게 한다. 상세 문서의 승인 저장은 후속 작업이다.
 
 ```text
 oneploom reconstruct
 oneploom reconstruct --scope src/payment --scope src/refund
 ```
 
-첫 명령은 현재 위치를 범위 후보로 확인하고, 두 번째는 지정한 입력을 사용한다. 범위만 지정했으면 해당 범위의 핵심 문서 전체를 기본으로 제안한다. REQUIREMENTS 검토 뒤 문서별 실행 지시를 반복해서 받지 않는다. 같은 명령을 다시 실행하면 현재 작업을 대조해 미완료부터 이어가고, 완료 상태라면 필요한 변경 보강만 제안한다. `oneploom resume`는 Codex 대화 재개와 구별해 유지한다.
+첫 명령은 사용 예시를 보여 주며, 두 번째는 지정한 입력을 사용한다. 범위만 지정했으면 해당 범위의 핵심 문서 전체를 기본으로 제안한다. REQUIREMENTS 검토 뒤 문서별 실행 지시를 반복해서 받지 않는다. 같은 명령을 다시 실행하면 현재 작업을 대조해 미완료부터 이어가고, 완료 상태라면 필요한 변경 보강만 제안한다. `oneploom resume`는 Codex 대화 재개와 구별해 유지한다.
 
 원할 때만 다음과 같은 제한을 추가하는 안이다.
 
 ```text
-oneploom reconstruct --document design/payment.md
-oneploom reconstruct --max-documents 3
+oneploom reconstruct --scope src/payment --document design/payment.md
+oneploom reconstruct --scope src/payment --max-documents 3
 ```
 
 - `--document`는 복원 계획에 있는 연결 WIKI 기준 상대 경로를 선택하고 반복 지정할 수 있다. 임의의 경로에 새 문서를 쓰라는 허가가 아니다. 기존 문서의 절만 요청하면 해당 문서 작업의 보강 범위로 기록한다.
