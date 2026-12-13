@@ -56,6 +56,12 @@ python -B -X utf8 -m unittest tests.installation.test_editing tests.installation
 
 기존 하네스 설치/복구/최초 사용의 Windows 회귀 26개도 통과했다. 해당 회귀는 분석 응답을 합성 자료로 고정하며 실제 모델 호출은 하지 않았다.
 
+### 문서 역할과 쓰기 대상 대조
+
+2026-12-13. 시험용 승인 계획으로 내부 저장 함수를 호출하면 WIKI 안의 `example.py`도 수정할 수 있었다. 공개 조회 명령에서 코드 변경이 관측된 것은 아니다. 변경 계획의 승인과 폴더만으로는 문서 복원의 쓰기 범위를 제한하기에 부족했다.
+
+수정 뒤 Windows의 내부·외부 WIKI에서 일반 문서 생성, 수정과 중단 복구를 확인했다. 문서 역할을 붙인 코드·설정·지침·서식, 역할이 없거나 알 수 없는 문서, 스킬 폴더 자체를 WIKI로 연결한 경우에는 저장을 시작하지 않았다. 경로·역할·완성본 크기가 다른 재개 입력도 거부했다. 같은 프로젝트의 일반 지침 편집과 설치 동작은 복원 경로와 별도로 검사했다. 파일 이름의 모호성과 열린 파일의 대조는 [Windows 이름 규칙](https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file)과 [핸들의 실제 경로 조회](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-getfinalpathnamebyhandlew)를 참고한다.
+
 이 결과는 파일 반영 경계의 검증이다. 상세 복원 명령, 여러 문서의 전체 완료 판단, 실제 Codex의 문서 생성 품질은 아직 포함하지 않는다. 아래 같은 객체 저장의 한계는 그대로 유지한다.
 
 ## 남은 한계와 다음 검증
