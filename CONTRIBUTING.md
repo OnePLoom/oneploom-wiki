@@ -1,5 +1,13 @@
 # WIKI 기여 안내
 
+## Codex에서 문서 기여하기
+
+WIKI만 받아도 “이 설명이 빠진 이유와 완료 조건을 이슈 초안으로 써 줘”, “스테이징한 문서만 커밋해 줘”, “이슈부터 문서 검사와 PR 제출까지 진행해 줘”처럼 요청할 수 있다. 직접 선택하려면 `/skills`에서 [loom-wiki](.agents/skills/loom-wiki/SKILL.md)를 찾거나 `$loom-wiki 문서 PR 본문만 작성해 줘`처럼 입력한다.
+
+초안은 대화에서 확인하고 커밋은 로컬에 저장한다. 게시를 요청하면 권한을 확인한다. 원본에 쓸 수 없다면 본인 포크의 작업 브랜치에서 원본으로 PR을 보낸다. 병합은 관리자가 맡는다.
+
+이 스킬은 WIKI 기여용이다. 제품 설치나 Git 기능 활성화는 필요 없다. 저장소 신뢰를 허용하지 않았거나 도구를 사용할 수 없다면 아래 양식과 검사 절차를 따른다. GitHub CLI가 없어도 작성안을 GitHub의 New issue나 New pull request에 옮길 수 있다.
+
 ## 작업 위치와 작성 순서
 
 OnepLoom의 요구사항, 설계, 토의, ADR과 검증 근거를 이 저장소에서 관리한다. 문서 내용의 기준은 [development/documentation.md](development/documentation.md), 브랜치, 커밋과 코드/WIKI PR 연계의 공통 기준은 [코드 저장소 CONTRIBUTING.md](https://github.com/OnePLoom/oneploom/blob/main/CONTRIBUTING.md)가 소유한다.

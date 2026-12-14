@@ -11,3 +11,4 @@
 - [일반 개발의 WIKI 대조와 갱신](knowledge/2026-12-14-document-reviews.md)
 - [상세 WIKI 복원의 준비 조회](knowledge/2026-12-11-reconstruction-preview.md)
 - [커밋 단위 조사 자료](development/2026-11-26-commit-boundaries.json)
+- [저장소 기여 스킬과 제품 설치의 분리](development/2026-12-15_02-58-11-contributor-skills.md)

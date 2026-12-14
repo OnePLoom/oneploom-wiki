@@ -66,7 +66,11 @@ v1의 기존 흐름을 기준으로 보존한 뒤 같은 시나리오/입력/모
 
 [OpenAI Agents SDK의 AGENTS](https://github.com/openai/openai-agents-python/blob/main/AGENTS.md)는 저장소 스킬과 검증 절차를 연결하고, [빌드 설정](https://github.com/openai/openai-agents-python/blob/main/pyproject.toml)은 `.agents`와 `.github`를 배포 입력에서 제외하며 wheel에는 제품 패키지를 넣는다. 공개 개발 원본과 설치 자산을 구별하는 참고 사례다. [MIT 라이선스](https://github.com/openai/openai-agents-python/blob/main/LICENSE)를 확인했으며 이번 검토에서는 코드를 복사하지 않았다.
 
-공개 기여 자산 후보는 일반 개발 지침, 코드/WIKI 검증과 기여 절차의 스킬, 필요한 개발 훅, 빌드/테스트 도구다. 현재 일반 개발 AGENTS는 이미 공개되어 있다. 추가 자산은 다음 경계를 설계한 뒤 별도 작업으로 구현한다.
+2026-12-15 [이슈 31](https://github.com/OnePLoom/oneploom/issues/31)에서 저장소 기여 절차를 공개 스킬로 분리했다. [코드 기여](https://github.com/OnePLoom/oneploom/blob/main/CONTRIBUTING.md#codex에서-기여하기)에는 `loom-code`, [문서 기여](../../CONTRIBUTING.md#codex에서-문서-기여하기)에는 `loom-wiki`를 사용한다. 각각 해당 저장소의 양식을 읽으므로 다른 저장소를 받거나 제품을 설치할 필요가 없다.
+
+단계별 스킬을 각각 설치하면 같은 작업에서 원격 대상과 완료한 단계를 다시 판단해야 한다. 저장소마다 한 스킬에서 이슈, 커밋과 PR을 요청한 만큼만 처리한다. [자연어 요청과 직접 선택](https://developers.openai.com/codex/skills/)을 모두 지원하고 기존에 맡긴 절차가 있으면 중복 실행하지 않는다. 별도 상시 훅은 추가하지 않는다.
+
+외부 기여자는 [본인 포크의 브랜치에서 원본으로 PR을 제출](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request-from-a-fork)할 수 있다. 이슈 편집이나 Project 관리가 허용되지 않으면 확인 결과를 제출안에 남긴다. [단독 사본과 배포 검증](../../evidence/experiments/development/2026-12-15_02-58-11-contributor-skills.md)에서 실제로 실행한 범위를 구분한다. 추가 기여 도구에도 다음 기준을 적용한다.
 
 1. **역할과 호출:** [공식 스킬 위치](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)를 따르되 기여자용과 최종 사용자용 이름/적용 조건을 구분한다. 같은 이름의 다른 동작을 자동 합성하는 전제를 두지 않는다.
 2. **권한과 안전한 기본 동작:** 외부 기여자와 관리자의 원격 권한 차이를 처리한다. 로컬 검사와 원격 쓰기를 분리하고 스킬 호출을 push/병합 권한으로 간주하지 않는다. 특정 계정/경로/모델/권한 기본값이나 전역 설정 변경에 의존하지 않는다.

@@ -45,7 +45,9 @@ runbook과 예방 훅의 결합은 이 P1 비교에 포함한다. [안내/보완
 
 ## 개발 기반 개선
 
-제품 버전의 기능 확장과 별도로 진행하는 개발 작업이다. [CI 개선 이슈 15](https://github.com/OnePLoom/oneploom/issues/15)에서 [변경 분류와 분할 실행](ci.md#변경별-선택과-독립-실행)을 구현·검증하고 main에 반영했다. 추가적인 준비 자료 재사용은 남은 비용이 확인될 때 검토한다. [기여자 공통 자산](../discussions/development/improvement-sequence.md#기여자-공통-자산과-제품-설치-자산)은 권한과 제품 배포 제외 경계를 먼저 설계한 뒤 구현한다. 기여자 공통 자산의 완료를 v1 기능 개발의 선행 조건으로 두지 않는다.
+제품 버전의 기능 확장과 별도로 진행하는 개발 작업이다. [CI 개선 이슈 15](https://github.com/OnePLoom/oneploom/issues/15)에서 [변경 분류와 분할 실행](ci.md#변경별-선택과-독립-실행)을 구현·검증하고 main에 반영했다. 추가적인 준비 자료 재사용은 남은 비용이 확인될 때 검토한다.
+
+[기여자 공통 자산](../discussions/development/improvement-sequence.md#기여자-공통-자산과-제품-설치-자산) 중 이슈·커밋·PR 스킬은 두 저장소에서 제공한다. [권한과 배포 경계](../evidence/experiments/development/2026-12-15_02-58-11-contributor-skills.md)를 확인했다. 추가 개발 도구는 실제 필요가 생길 때 검토하며 v1 기능 개발의 선행 조건으로 두지 않는다.
 
 ## 추가 후보
 
