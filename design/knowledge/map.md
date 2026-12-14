@@ -4,7 +4,7 @@
 
 이 문서는 기계가 처리할 연결 자료를 소유한다. WIKI의 정보 역할, 본문 관계는 [WIKI 설계](wiki.md), 형식, 분리의 비교 이유는 [검토 이력](../../discussions/history/map.md), 원문 보호는 [설치와 보존](../runtime/install.md)이 소유한다. 문서와 위치표를 순서대로 쓰다 멈추면 [첫 문서와 위치표의 승인](wiki.md#첫-문서와-위치표의-승인)에서 정한 대로 원래 승인과 현재 파일을 대조한다.
 
-11/09 후속 확인: 현재 구성은 유지하고 구현에서 문제가 드러나면 관련 근거와 함께 재검토한다. 이후 역할과 범위의 위치 조회는 아래 구현 계약으로 구체화했다. `docs`는 위치를 조회한다. `reconstruct`는 선택한 절을 대조하고 변경안으로 승인한 본문과 연결만 저장한다.
+기본 `docs`는 위치를 조회한다. [변경 대조](#일반-개발의-변경-대조)는 검토 범위의 로컬 기준을 다룬다. `reconstruct`는 선택한 절을 대조하고 변경안으로 승인한 본문과 연결만 저장한다.
 
 ## 입력의 경계
 
@@ -38,6 +38,24 @@ oneploom docs --role requirements --role contract --scope extra --json
 위치 조회 뒤의 외부 편집, Codex의 읽기 권한과 실제 본문 읽기 성공은 별도다. 역할 위치 조회를 WIKI 전체 복원이나 하네스 설치 완료로 표시하지 않는다. 검사와 실제 관측은 [문서 위치 조회 검증](../../evidence/experiments/knowledge/2026-12-09-document-routing.md)에 둔다.
 
 조회 종료 전에는 읽은 위치표의 본문/파일 식별뿐 아니라 등록한 상대 경로가 여전히 같은 실제 파일을 가리키는지도 대조한다. WIKI 안의 junction(폴더 연결)이 다른 표로 바뀌거나 사라진 경우도 `map_changed`다. 변경 이후 모든 편집을 잠그는 기능은 아니다. 연결 준비 전 오류나 잘못된 역할 입력에서도 정상 결과의 `roots`를 출력하려 하지 않고 원래 안내와 종료 코드3/2를 유지한다.
+
+## 일반 개발의 변경 대조
+
+Codex가 다음 관련 작업에서 직접 커밋한 부분을 놓쳤는지 확인하거나, 검토가 끝난 범위의 기준을 남길 때 사용한다. 사용자는 대화에서 기능과 원하는 결과를 말하면 된다. 에이전트는 같은 기능에 같은 역할과 코드 경로를 사용한다. 아래는 배포 스킬이 사용하는 호출 형식이다.
+
+```text
+oneploom docs --role requirements --scope NAME --code-path PATH --changes --json
+oneploom docs --role requirements --scope NAME --code-path PATH --record TOKEN --json
+```
+
+- 한 번에 기능 하나를 선택한다. 생략하면 공통 범위다. 역할과 프로젝트 기준 상대 경로는 반복 가능하다. 공통 문서와 기능 문서를 함께 찾되 실제 짝과 절은 직접 확인한다. 내부 WIKI와 비공개 경로를 코드 경로에 포함하지 않는다.
+- `--changes`는 위치 조회에 `review`를 더한다. 기본 위치 조회와 달리 선택한 원문의 지문도 읽는다. `content_read: false`와 `not_checked`는 본문과 절의 의미를 직접 확인해야 한다는 뜻이다. 본문이나 커밋 메시지를 반환하지 않는다.
+- `comparable`이면 `since`와 `head` 사이에 남은 경로 차이(`committed`), 담아 놓은 변경(`staged`), 그 뒤 편집(`unstaged`), 추적 전 파일(`untracked`)을 구분한다. [Git status의 porcelain v2](https://git-scm.com/docs/git-status#_porcelain_format_version_2)와 [두 커밋의 diff](https://git-scm.com/docs/git-diff)를 함께 사용한다. 되돌린 변경의 과거 이력 전체를 재생하지 않는다.
+- `pending_changed`는 저장한 미커밋 상태와의 차이, `documents_changed`는 선택한 문서 파일과 역할·절 연결의 차이다. 한 파일의 다른 절을 고쳐도 재확인 신호가 올 수 있다. 원문 대조 없이 갱신을 결정하지 않는다.
+- `missing`은 동일한 선택의 기록이 없는 경우다. 연결과 브랜치가 바뀌거나 [이전 기준과의 조상 관계](https://git-scm.com/docs/git-merge-base)가 성립하지 않으면 `invalidated`다. 비교할 수 없는 목록과 판정은 `null`이다. 빈 목록처럼 처리하지 않고 선택한 원문과 코드부터 대조한다.
+- `--record`는 검토가 끝난 결과의 `review_token`을 같은 선택으로 전달한다. 이전 기준과 현재 관측을 다시 대조하고 [로컬 비교 기준](../workflow/records.md#일반-개발의-문서-검토-기준)만 저장한다. 조회 후 편집했다면 변경을 다시 확인한 뒤 기록한다. 원문이나 연결이 누락되면 기준을 갱신하지 않는다. `document_review_changed`이면 그사이 바뀐 내용을 검토한다.
+
+일반 위치 조회와 변경 대조는 원문을 쓰거나 Git에 변경을 담지 않는다. 실제 반영 시점과 승인 범위는 [작업 중 읽기와 갱신](wiki.md#작업-중-읽기와-갱신)을 따른다.
 
 ## 기능과 역할 대조
 
