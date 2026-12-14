@@ -509,7 +509,7 @@ Git의 [작업 폴더와 루트 조회](https://git-scm.com/docs/git-rev-parse)�
 
 ### 여러 프로젝트의 선택과 실행
 
-11/23 [ADR 0024](../../decisions/runtime/0024-project-selection.md)로 현재 프로젝트 우선, 밖에서는 등록 목록 선택, 명시적 선택도 제공하는 흐름을 채택했다. 정확한 옵션과 입력 우선순위는 [프로젝트 선택 명령 — 「시작 대상과 명령 문법」](project-selection.md), 화면/취소/자동 실행은 [목록 화면과 입력 종료](project-selection.md)가 소유한다. 이 명세를 실제 제품 실행 결과로 해석하지 않는다.
+11/23 [ADR 0024](../../decisions/runtime/0024-project-selection.md)로 현재 프로젝트 우선, 밖에서는 등록 목록 선택, 명시적 선택도 제공하는 흐름을 채택했다. 정확한 옵션과 입력 우선순위는 [프로젝트 선택 명령 — 「시작 대상과 명령 문법」](project-selection.md), 화면/취소/자동 실행은 [목록 화면과 입력 종료](project-selection.md)가 소유한다. [Windows 설치본에서 확인한 범위](../../evidence/experiments/runtime/2026-12-15-project-catalog.md)를 참조한다.
 
 **선택은 이번 실행에만 적용한다.** A 창을 유지한 채 B를 선택해도 A의 프로젝트/WIKI/권한은 바뀌지 않는다. 전역 활성 프로젝트나 기본 WIKI를 저장하지 않으며, 미설치/손상된 현재 대상이나 잘못된 명시 경로를 다른 프로젝트로 대체하지 않는다. 한 호출에서 여러 프로젝트를 일괄 실행하는 기능은 아니다. 같은 WIKI를 지정한 별개 프로젝트에는 기존 [동시 편집 보호 — 「동시 편집과 반영」](install.md)가 계속 적용된다.
 
