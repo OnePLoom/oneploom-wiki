@@ -54,12 +54,12 @@ job 상한은 시작 뒤 준비와 검사에 쓸 최대 시간이다. 작업 대
 
 ## 변경별 선택과 독립 실행
 
-[작업 이슈 15](https://github.com/OnePLoom/oneploom/issues/15)에서 기존 전체 검사를 유지하면서 대기 시간을 줄인다. 실행기와 workflow의 현재 명령은 코드 CONTRIBUTING이 소유한다.
+[변경 선택과 분할](https://github.com/OnePLoom/oneploom/issues/15)에 [실행 시간에 따른 배정](https://github.com/OnePLoom/oneploom/issues/21)을 적용한다. 실행기와 workflow의 현재 명령은 코드 CONTRIBUTING이 소유한다.
 
 | 단계 | 동작 | 보존할 조건 |
 | --- | --- | --- |
 | 변경 선택 | PR은 `dorny/paths-filter`로 변경 파일을 조회하고, main은 GitHub `paths`로 workflow 시작을 선택 | 제품/검사 입력 경로를 명시. PR 조회 실패와 예상 밖 출력은 통과시키지 않음 |
-| Windows 검사 | 모듈 이름의 SHA-256 값으로 4개 독립 job에 분할 | 같은 모듈/클래스의 준비와 정리 유지. 전체 발견 오류·중복·미발견·skip은 실패 |
+| Windows 검사 | 모듈별 예상 시간에 따라 8개 독립 job에 분할 | 같은 모듈/클래스의 준비와 정리 유지. 전체 발견 오류·중복·미발견·skip은 실패 |
 | PR 최종 판정 | GitHub `needs` 결과와 선택 출력으로 통과 여부를 계산 | 기존 필수 이름 `Windows tests` 유지. 실패/취소/예상 밖 생략은 실패 |
 
 검사 대상은 제품, 설치 자산, 검사/개발 도구와 패키지 및 CI/Git 입력이다. 정확한 목록은 같은 workflow 안의 `on.push.paths`와 PR 필터에 둔다. 새 최상위 실행 경로를 만들 때 두 목록을 함께 갱신하며, 기존 대상 아래 새 파일은 자동 포함된다. 루트 안내, 이슈/PR 양식 등의 대상 밖 파일만 바뀌면 Windows 검사를 하지 않는다. 확장자가 `.md`라는 이유로 `oneploom/harness/templates`의 실행 지침을 제외하지 않는다. 실제 배포 산출물의 검증은 출시 검증 범위이며 일반 문서 변경에 전체 기능 검사를 붙여 대신하지 않는다.
@@ -70,7 +70,7 @@ PR은 필수 결과를 보고해야 하므로 가벼운 선택과 최종 판정�
 
 [pip](https://github.com/pypa/pip/blob/main/.github/workflows/ci.yml)과 [FastAPI](https://github.com/fastapi/fastapi/blob/master/.github/workflows/test.yml)는 관련 경로를 `dorny/paths-filter`로 선택하고 조건부 테스트와 최종 검사를 연결한다. OnepLoom은 같은 역할의 Action을 사용하되 최종 판정은 단순한 GitHub 표현식으로 처리해 추가 Action을 넣지 않는다. 작은 경로 목록의 중복을 없애기 위한 별도 생성기도 만들지 않는다.
 
-분할 기준은 테스트 함수가 아니라 Python 모듈이다. `setUpModule`/`setUpClass`가 있는 테스트를 서로 다른 job으로 나누거나 스레드에서 Windows 프로세스 전역 상태를 공유하지 않는다. 새 테스트는 발견 즉시 이름에 따라 배정되며 수동 목록에 추가할 필요가 없다. 각 job은 전체 발견 후 자기 부분만 실행한다. 고르게 분산된다는 보장은 없으므로 실행 시간으로 다시 확인한다.
+분할 기준은 테스트 함수가 아니라 Python 모듈이다. `setUpModule`/`setUpClass`가 있는 테스트를 서로 다른 job으로 나누거나 스레드에서 Windows 프로세스 전역 상태를 공유하지 않는다. 새 테스트는 발견 즉시 소속 모듈의 예상 시간에 포함된다. 각 job은 전체 발견 후 자기 부분만 실행한다. 고르게 분산된다는 보장은 없으므로 실행 시간으로 다시 확인한다.
 
 ### 비용 측정과 선택 근거
 
@@ -80,7 +80,7 @@ PR은 필수 결과를 보고해야 하므로 가벼운 선택과 최종 판정�
 
 [개선 PR의 실제 CI](https://github.com/OnePLoom/oneploom/actions/runs/48696487781)도 Windows 1,403개, Linux 선택 검사 6개와 최종 `Windows tests`가 통과했다. 첫 job 시작부터 최종 job 종료까지 초기 대기열을 제외한 348초(5분 48초)로, 직전 main의 735초보다 52.7% 짧았다. 4개 Windows job은 각각 230/335/184/312초이며 선택 4초와 최종 판정 5초를 합친 job 시간은 1,070초다. 직전 단일 job 735초보다 합산 실행 시간은 늘었고, 이전 1,478초 실행과도 편차가 있어 비용 전체 감소나 일정한 개선율을 보장하지 않는다. 표준 public hosted runner를 유지한다.
 
-위 수치는 Python 분류기를 사용한 첫 후보의 관측이다. 이후 분류를 Action으로 바꾸고 전용 검사 6개를 제거해 현재 검사 수는 1,397개다. 기존 전체 검사 1,392개와 실행기 회귀 검사 5개는 보존됐으며 4개 분할 목록의 누락/중복은 없다. 실제 Action 릴리스에 모의 PR API 응답을 전달해 안내 문서, 제품 지침/SQL, 혼합 변경, 이동/삭제, 페이지 이동과 조회 실패 등 19사례를 확인했다. YAML의 최종 결과 표현식/셸은 100개 상태 조합, 테스트 실행 조건은 80개 조합으로 확인했고 Windows 실행기 회귀 검사 15개도 통과했다. 이 로컬 확인을 GitHub 스케줄러나 실제 문서 전용 PR의 관측으로 확대하지 않는다. main 이벤트의 실제 실행은 병합 뒤 확인한다.
+위 수치는 Python 분류기를 사용한 첫 후보의 관측이다. 이후 분류를 Action으로 바꾸고 전용 검사 6개를 제거해 당시 검사 수는 1,397개였다. 기존 전체 검사 1,392개와 실행기 회귀 검사 5개는 보존됐으며 4개 분할 목록의 누락/중복은 없다. 실제 Action 릴리스에 모의 PR API 응답을 전달해 안내 문서, 제품 지침/SQL, 혼합 변경, 이동/삭제, 페이지 이동과 조회 실패 등 19사례를 확인했다. YAML의 최종 결과 표현식/셸은 100개 상태 조합, 테스트 실행 조건은 80개 조합으로 확인했고 Windows 실행기 회귀 검사 15개도 통과했다. 이 로컬 확인을 GitHub 스케줄러나 실제 문서 전용 PR의 관측으로 확대하지 않는다. main 이벤트의 실제 실행은 병합 뒤 확인한다.
 
 최종 경로 선택 후보의 [GitHub 실행](https://github.com/OnePLoom/oneploom/actions/runs/48705502965)은 1,397개 전체와 최종 필수 검사를 통과했다. 분할은 298/420/340/339개이며 전체 흐름은 333초(5분 33초), job 시간 합계는 1,124초였다. 선택과 최종 판정은 각각 3초였다. 직전 후보의 348초와 차이가 있지만 실행 편차와 검사 수 변화가 있어 15초를 분류기 교체의 고정 절감 효과로 해석하지 않는다. 문서 전용 PR 생략과 main 이벤트는 이번 코드 변경 PR의 관측에 포함되지 않는다.
 
@@ -98,7 +98,35 @@ PR은 필수 결과를 보고해야 하므로 가벼운 선택과 최종 판정�
 
 [GitHub 필수 검사 안내](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks)에 따라 의존 job의 생략을 최종 성공으로 숨기지 않는다. `always()`로 최종 판정을 실행하되 필요한 결과를 직접 대조한다. 취소된 workflow 자체를 통과로 취급하지 않는다.
 
-현재 public 저장소의 표준 hosted runner는 [공식 과금 기준](https://docs.github.com/en/actions/concepts/billing-and-usage)상 무료지만 [동시 실행/시간/저장 한도](https://docs.github.com/en/actions/reference/limits)는 별도다. 4개 Windows job은 준비 비용과 총 실행기 사용 시간을 늘릴 수 있으며 벽시계 시간 단축과 구분해 측정한다. 공개 PR을 개인 self-hosted 환경에서 실행하는 전환은 하지 않는다. WIKI의 약 26초 검사는 이번에 분할하거나 캐시를 추가하지 않는다.
+현재 public 저장소의 표준 hosted runner는 [공식 과금 기준](https://docs.github.com/en/actions/concepts/billing-and-usage)상 무료지만 [동시 실행/시간/저장 한도](https://docs.github.com/en/actions/reference/limits)는 별도다. 병렬 실행으로 늘어나는 준비 비용과 총 실행기 사용 시간은 사용자가 기다린 시간과 구분해 측정한다. 공개 PR을 개인 self-hosted 환경에서 실행하는 전환은 하지 않는다. WIKI의 약 26초 검사는 이번에 분할하거나 캐시를 추가하지 않는다.
+
+### Windows 검사 시간에 따른 분산
+
+[이슈 21](https://github.com/OnePLoom/oneploom/issues/21)의 변경 전 [PR](https://github.com/OnePLoom/oneploom/actions/runs/49178462150)과 [main](https://github.com/OnePLoom/oneploom/actions/runs/49184259133)은 각각 1,781건을 검사했다. main의 네 검사 시간은 338초, 692초, 1,284초, 661초였다. 세 번째 묶음에 복원 검사 세 모듈이 몰려 약 928초를 차지했다. 모듈별 시간은 개별 테스트 종료 로그의 시각 차이로 추정했다.
+
+**배정 방법**은 [PyTorch의 실행 시간 기반 분산](https://github.com/pytorch/pytorch/blob/main/tools/testing/test_selections.py#L165-L184)을 참고했다. [CircleCI의 이력 활용](https://circleci.com/docs/guides/optimize/use-the-circleci-cli-to-split-tests/)처럼 최근 실행별 기록을 계속 가져오려면 모든 실행기가 동일한 이력을 받아야 한다. 여기서는 측정에서 차이가 컸던 공통 준비 유형만 구분한다. 추가 다운로드나 실행 이력 저장 권한이 필요 없고 로컬에서도 같은 배정을 재현할 수 있다.
+
+1. 각 모듈에 들어 있는 검사의 예상 시간을 더한다. PR과 main의 건당 관측값은 일반 검사 약 0.3초, 프로젝트 연결 1.5~1.8초, 복원 9.7~9.8초, 명령 설치 22~23초였다. 여러 종류가 섞인 모듈의 시간은 검사 수에 비례해 나눈 근삿값이다. 복원은 아래 반복 준비 절감분을 반영해 8초로 추정한다.
+2. 무거운 모듈부터 합계가 가장 작은 묶음에 넣는다. 동점은 모듈 이름과 분할 번호 순으로 정한다. 실행은 원래 발견 순서를 따른다. 무거운 검사에 새 사례가 붙으면 같은 준비 유형의 비용을 자동으로 반영한다.
+3. 기존 main에서 검사 시간 합계는 약 2,975초, 가장 긴 단일 모듈은 약 406초였다. 네 묶음이면 이상적으로 나눠도 약 744초가 든다. 여덟 묶음부터는 개별 모듈 시간이 제약이 되므로 우선 여덟 개로 운영한다. 분모는 [GitHub의 `strategy.job-total`](https://docs.github.com/en/actions/reference/workflows-and-actions/contexts#strategy-context)에서 받는다.
+
+기존 모듈별 시간을 새 배정에 그대로 대입하면 PR과 main에서 각각 가장 긴 묶음이 약 628초와 498초다. 준비 비용 절감과 실행기 대기·변동을 포함하지 않은 계산이다. 실제 GitHub 소요 시간은 새 PR의 Windows 실행 결과와 비교한다.
+
+**반복 비용**은 [느린 파일부터 확인하는 GitLab의 방식](https://docs.gitlab.com/development/testing_guide/unhealthy_tests/#fix-a-slow-file)과 [Google의 검사 범위 선택 기준](https://testing.googleblog.com/2015/04/just-say-no-to-more-end-to-end-tests.html)을 참고했다. 같은 Windows 복원 검사 세 건에서 고정된 AI 응답으로 CLI를 34회 호출했다. 한 사례 안에서 폴더별 Git 실행 환경을 재사용하자 외부 프로세스 실행은 1,570회에서 1,192회로, 한 차례 측정 시간은 48.1초에서 38.8초로 줄었다. 세 사례에서 실제 Git 자료 조회는 전후 모두 966회였다. Git 실행 환경 자체를 바꾸는 검사는 별도의 사례에서 원래 준비 과정을 거친다. 작업 사본의 실제 파일 조회, 제외 판정, 사용자 변경과 재개 검증은 매번 유지한다.
+
+2026-12-14에 같은 Windows 11 PC와 Python 3.13.9에서 변경 전후를 각각 한 번 측정했다. 동시에 최대 네 프로세스를 실행하고, 변경 후에는 빈 자리가 나면 다음 분할을 실행했다. 전체 경과 시간에는 실행 준비가 포함되고, 분할 시간은 각 테스트 실행 구간을 잰 값이다.
+
+| 측정 항목 | 변경 전 4분할 | 변경 후 8분할 |
+| --- | ---: | ---: |
+| 전체 경과 시간 | 1,031.3초 | 807.0초 |
+| 가장 오래 걸린 분할 | 1,029.9초 | 484.9초 |
+| 분할 실행 시간 합계 | 2,630.6초 | 2,627.4초 |
+| 앞서 편중된 복원 세 모듈 합계 | 770.9초 | 692.5초 |
+| 통과한 검사 | 1,781건 | 1,782건 |
+
+기존 검사에 배정 기준을 검증하는 한 건을 추가했다. 전체 목록과 각 분할의 실행 순서를 대조해 108개 모듈에서 누락·중복·실패·오류·건너뜀이 없음을 확인했다. 대기 시간은 21.7% 짧아졌고 합산 시간의 차이는 0.1%였다. 같은 PC에서 여러 프로세스가 경합한 단일 측정이므로 전체 자원 절감이나 GitHub 실행 속도를 보장하지 않는다.
+
+같은 동작을 다시 확인하려면 전체 목록과 모든 분할의 결과를 대조한다. 누락, 중복, 한 모듈이 여러 곳에서 실행된 경우와 순서 변경을 구분한다. 이후 여러 실행에서 같은 모듈이 계속 지연되면 그 모듈의 반복 준비와 검증 범위를 먼저 살핀다. 전체 시간이 비슷한데 특정 묶음만 길어지면 공통 비용 추정치를 검토한다. 실행기 수를 늘리거나 시간 제한을 바꾸기 전에 대기 시간과 합산 실행 시간을 함께 본다.
 
 ## Actions 버전과 비밀값
 
