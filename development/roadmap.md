@@ -2,7 +2,7 @@
 
 ## 현재 위치
 
-2026-12-14 현재 프로젝트 최초 준비·조건부 하네스 이식 이슈13과 개발 CI 개선 이슈15는 검증 및 양쪽 PR 병합을 마쳤다. 공개 검증 자료 정리는 WIKI PR11 병합을 확인했다. 설치 진행 표시와 내부 자료 정리 이슈17도 코드 PR18과 WIKI PR12의 병합 및 main 검사를 마쳤다. 현재는 [상세 WIKI 생성과 보강 이슈19](https://github.com/OnePLoom/oneploom/issues/19)를 진행한다. [사용자 설치와 팀 공유의 경계](../design/runtime/install.md#사용자-설치와-팀-공유의-경계)는 유지한다.
+2026-12-14 현재 이슈13의 프로젝트 최초 준비와 하네스 이식, 이슈15의 개발 CI, WIKI PR11의 검증 자료 정리, 이슈17의 설치 화면과 내부 자료 정리는 병합을 마쳤다. [상세 WIKI 복원 이슈19](https://github.com/OnePLoom/oneploom/issues/19)와 [Windows 검사 분산 이슈21](https://github.com/OnePLoom/oneploom/issues/21)도 병합했다. [사용자 설치와 팀 공유의 경계](../design/runtime/install.md#사용자-설치와-팀-공유의-경계)를 유지한다.
 
 [프로젝트별 WIKI 연결과 Codex 시작 이슈](https://github.com/OnePLoom/oneploom/issues/8)는 코드 PR9와 WIKI PR6의 병합을 확인해 완료했다. [사용자별 명령 설치와 관리 이슈11](https://github.com/OnePLoom/oneploom/issues/11)도 두 PR과 최종 main CI를 확인해 완료했다. [프로젝트 최초 준비와 조건부 하네스 이식 이슈13](https://github.com/OnePLoom/oneploom/issues/13)도 병합 후 마감했다. 앞선 단위의 완료 범위는 다음과 같다.
 
@@ -72,11 +72,11 @@
 
 명령 설치 PR 검토 중 추가한 제안은 [확장 순서와 설계 조건](../discussions/development/improvement-sequence.md)에 연결한다. 당시 이슈11에는 늘어난 검사의 CI 시간 상한을 보완했다. 별도 CI 개선은 이슈15에서 측정/분류/필수 결과의 검증과 병합을 마쳤고, 내부 WIKI 신규/기존 자료 연결은 아래 기존 v1 설치/복원 단위에서 검증한다. 기여자 공통 자산은 별도 개발 환경 작업, 새 예방 훅은 v1 기준을 보존한 P1 비교, 병렬 작업 지원은 P2로 구분한다.
 
-2026-12-12에 [첫 배포 기준](../design/module.md#첫-배포의-하네스-동작-기준)을 보완했다. 이슈19는 요구 검토, 기능별 상세, 공통 계약과 누락 대조, 보존과 재실행을 맡는다. 다음 v1 개발 단위는 일반 작업에서의 WIKI 탐색과 확정 단위 갱신, 수동 변경과 중단 후 누락 확인이다. 복원한 자료를 실제로 사용하는 과정까지 시험하고 [남은 출시 조건](release-readiness.md)을 이어간다. 첫 선택 문서 확장, 개발 중 복구, 제품 PR 연계와 최종 배포 검증도 유지한다. 구조별 성능 비교는 [출시 후 우선 작업](backlog.md#출시-후-우선-개선)에 둔다.
+[일반 개발 중 WIKI 탐색과 반영 이슈23](https://github.com/OnePLoom/oneploom/issues/23)은 [첫 배포의 하네스 동작 기준](../design/module.md#첫-배포의-하네스-동작-기준)에 따라 복원한 문서를 사용하는 단계다. [선택한 범위의 대조와 실제 반영](../evidence/experiments/knowledge/2026-12-14-document-reviews.md)을 확인했다. [출시 준비 점검](release-readiness.md)에서 남은 개발 중 복구와 실패 재검증, 선택 문서 확장, 제품 PR 연계와 최종 배포 검증을 구분한다. 구조별 성능 비교는 [출시 후 우선 작업](backlog.md#출시-후-우선-개선)에 둔다.
 
 제품 연결 확장의 선행 작업인 [개발 검증 CI](ci.md#main-병합과-검사)는 2026-11-28 양쪽 main 반영과 병합 후 검사까지 완료했다. 코드 69개, WIKI 27개와 전체 내부 링크 검사가 통과했고, 양쪽 main의 필수 검사도 유지되고 있다. 기존 실패와 수정 근거는 CI 기록에 보존한다. 개발 CI의 완료를 제품의 조건부 검증/원격 연계 기능 완료로 계산하지 않는다.
 
-공개 검증 자료는 결과·실패·재현 근거를 유지하며 정리한다. [설치 진행 표시](../design/runtime/install.md#설치와-이식의-진행-표시)와 [용도 종료 자료의 정리](../design/workflow/maintenance.md#자동-정리와-보존의-경계)는 이슈17에서 병합을 마쳤다. 현재 상세 WIKI 복원에서는 근거 있는 후보 생성과 기존 문서 보존, 검토 후 반영 및 재실행을 연결한다. 나머지는 [출시 준비 점검](release-readiness.md)의 의존 관계에 따라 범위와 완료 조건을 정한다. 기존 발견 결과를 실행 허가로 보거나 기기 파일/PATH의 기록·복구를 생략하지 않는다. 상세 입력은 [실행 설계](../design/runtime/entry.md), [개발 대응](migration.md), [수용 기준](../verification/acceptance.md)을 따른다.
+공개 검증 기록은 재현에 필요한 조건, 실패, 관측 결과와 한계를 남긴다. 남은 항목은 [실행 설계](../design/runtime/entry.md), [개발 대응](migration.md), [수용 기준](../verification/acceptance.md)을 함께 대조한다. 기존 발견 결과를 실행 허가로 보거나 기기 파일과 PATH의 기록·복구를 생략하지 않는다.
 
 ## 후속 범위
 
