@@ -72,7 +72,9 @@
 
 명령 설치 PR 검토 중 추가한 제안은 [확장 순서와 설계 조건](../discussions/development/improvement-sequence.md)에 연결한다. 당시 이슈11에는 늘어난 검사의 CI 시간 상한을 보완했다. 별도 CI 개선은 이슈15에서 측정/분류/필수 결과의 검증과 병합을 마쳤고, 내부 WIKI 신규/기존 자료 연결은 아래 기존 v1 설치/복원 단위에서 검증한다. 기여자 공통 자산은 별도 개발 환경 작업, 새 예방 훅은 v1 기준을 보존한 P1 비교, 병렬 작업 지원은 P2로 구분한다.
 
-[일반 개발 중 WIKI 탐색과 반영 이슈23](https://github.com/OnePLoom/oneploom/issues/23)은 [첫 배포의 하네스 동작 기준](../design/module.md#첫-배포의-하네스-동작-기준)에 따라 복원한 문서를 사용하는 단계다. [선택한 범위의 대조와 실제 반영](../evidence/experiments/knowledge/2026-12-14-document-reviews.md)을 확인했다. [출시 준비 점검](release-readiness.md)에서 남은 개발 중 복구와 실패 재검증, 선택 문서 확장, 제품 PR 연계와 최종 배포 검증을 구분한다. 구조별 성능 비교는 [출시 후 우선 작업](backlog.md#출시-후-우선-개선)에 둔다.
+[일반 개발 중 WIKI 탐색과 반영 이슈23](https://github.com/OnePLoom/oneploom/issues/23)은 [첫 배포의 하네스 동작 기준](../design/module.md#첫-배포의-하네스-동작-기준)에 따라 복원한 문서를 사용하는 단계다. [선택한 범위의 대조와 실제 반영](../evidence/experiments/knowledge/2026-12-14-document-reviews.md)을 확인했다.
+
+[이슈25](https://github.com/OnePLoom/oneploom/issues/25)에서는 같은 개발 대화에서 필요한 테스트만 보강하고 중단된 검사를 이어간다. [검증 재개와 반복 문제 대응](../evidence/experiments/runtime/2026-12-14-verification-recovery.md)에서 실제 실행과 모의 중단을 구분한다. [출시 준비 점검](release-readiness.md)에서 대표 프로젝트의 연속 작업과 압축, 선택 문서 확장, 제품 PR 연계와 최종 배포 검증을 확인한다. 구조별 성능 비교는 [출시 후 우선 작업](backlog.md#출시-후-우선-개선)에 둔다.
 
 제품 연결 확장의 선행 작업인 [개발 검증 CI](ci.md#main-병합과-검사)는 2026-11-28 양쪽 main 반영과 병합 후 검사까지 완료했다. 코드 69개, WIKI 27개와 전체 내부 링크 검사가 통과했고, 양쪽 main의 필수 검사도 유지되고 있다. 기존 실패와 수정 근거는 CI 기록에 보존한다. 개발 CI의 완료를 제품의 조건부 검증/원격 연계 기능 완료로 계산하지 않는다.
 

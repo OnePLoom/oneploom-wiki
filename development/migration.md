@@ -44,6 +44,8 @@
 
 ### 검증과 실패 처리
 
+2026-12-14에는 팀이 쓰던 검사 명령에 누락 사례 검토와 [실패한 검사의 재개](../evidence/experiments/runtime/2026-12-14-verification-recovery.md)를 연결했다. 작성은 `oneploom-write-tests`, 실행은 `oneploom-verify`가 맡고 같은 메인이 실패, 반복 문제와 인계가 필요할 때만 해당 절차를 선택한다.
+
 기존 구현의 관측은 [기준 구현의 관측 (config)](../discussions/architecture/baseline-audit.md), [기준 구현의 관측 (scripts)](../discussions/architecture/baseline-audit.md), [기준 구현의 관측 (skills)](../discussions/architecture/baseline-audit.md)에 있다. 아래 변경 방향의 원본은 [검증 계약 — 「채택 원칙과 남은 명세」](../design/workflow/verification.md)이다.
 
 | 현행 파일 | 현재 역할과 결합 | 변경 후 책임과 함께 맞출 대상 |
@@ -100,7 +102,7 @@
 | 설치, 최초 선택과 후속 추가, 갱신/복원 | 추린 진입 규칙, skill, script, config, 템플릿 | [설치](../design/runtime/install.md), [갱신](../design/runtime/update.md). 외부 설치 도구를 제거한 뒤 프로젝트 내 실행, 기존 편집/추적 정책과 부분 완료 보존 |
 | 프로젝트와 WIKI의 역할별 위치 연결 | 문서 라우터, 문서 작업 절차, 검사 대상 | [위치표](../design/knowledge/map.md). 기존 자료/빈 WIKI, 다른 이름/경로, 내부/외부 WIKI에서 필요한 자료 발견 |
 | 상세 WIKI 생성과 보강 | 기존 요구/검토/ADR 형식과 문서 검증 | [분석 실행](../discussions/knowledge/reconstruction.md). 범위/근거/후보를 구분하고 단일 반영. 모델 목록과 범위 선택은 AI 본문 생성 전에 처리. [완료 뒤 재실행 — 「완료 후 다시 실행하는 흐름」](../discussions/knowledge/reconstruction.md)은 유효 결과 재사용과 새 보완/검토를 구분 |
-| 조건부 테스트 작성 skill | 개발 진입, 기존 테스트와 검증 절차 | [작성 절차 — 「절차를 둘 위치」](../design/workflow/verification.md). 동일 메인이 필요한 사례를 보강하고 공통 검증으로 인계. 별도 실행기/DB 추가 금지 |
+| 조건부 테스트 작성 skill | 개발 진입, 기존 테스트와 검증 절차 | [작성 절차 — 「절차를 둘 위치」](../design/workflow/verification.md). 기본 설치 자산에 반영했다. 별도 실행기나 작성 전용 DB를 두지 않는다 |
 | 계획과 시도 기록, 조건부 재개, 보존/정리 | gate 결과, active, hook, 재시도 | [저장 수단 — 「저장 수단과 자료의 소유」](../design/workflow/recovery.md). SQLite의 기계 기록과 Markdown 의미 상태, 원문 파일을 연결. DB commit을 파일/PR 복원으로 해석하지 않음 |
 | 코드/WIKI 저장소의 최소 PR 연계 | 프로젝트 Git 상태와 WIKI 변경, 사람의 검토 | [작업 연계](../design/sync.md), ADR 0017. 생성/재사용/연결/상태 검사와 한쪽 실패 대조. 승인/병합은 사람 |
 | 설명/학습 문서의 선택 확장 | 기존 문서 분류와 라우팅 | [첫 선택 기능](../decisions/architecture/0007-release-scope.md). 최초/후속 추가 모두 연결하고 미설치 기능을 기본 검사에서 강제하지 않음 |
