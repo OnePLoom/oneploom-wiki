@@ -41,19 +41,20 @@ oneploom docs --role requirements --role contract --scope extra --json
 
 ## 일반 개발의 변경 대조
 
-Codex가 다음 관련 작업에서 직접 커밋한 부분을 놓쳤는지 확인하거나, 검토가 끝난 범위의 기준을 남길 때 사용한다. 사용자는 대화에서 기능과 원하는 결과를 말하면 된다. 에이전트는 같은 기능에 같은 역할과 코드 경로를 사용한다. 아래는 배포 스킬이 사용하는 호출 형식이다.
+사용자는 평소처럼 대화에서 설계나 개발을 요청한다. [메인의 작업 판단](wiki.md#작업-중-읽기와-갱신)에 따라 관련 원문과 코드 변경을 함께 찾는다. 다음은 에이전트가 같은 기능에 같은 역할·코드 경로를 선택하는 예다. 첫 줄은 처음 또는 중단 후의 대조, 두 번째 줄은 새 검토가 끝난 결과의 기록이다.
 
 ```text
-oneploom docs --role requirements --scope NAME --code-path PATH --changes --json
-oneploom docs --role requirements --scope NAME --code-path PATH --record TOKEN --json
+oneploom docs --role requirements --role contract --scope NAME --code-path PATH --json
+oneploom docs --role requirements --role contract --scope NAME --code-path PATH --record TOKEN --json
 ```
 
 - 한 번에 기능 하나를 선택한다. 생략하면 공통 범위다. 역할과 프로젝트 기준 상대 경로는 반복 가능하다. 공통 문서와 기능 문서를 함께 찾되 실제 짝과 절은 직접 확인한다. 내부 WIKI와 비공개 경로를 코드 경로에 포함하지 않는다.
-- `--changes`는 위치 조회에 `review`를 더한다. 기본 위치 조회와 달리 선택한 원문의 지문도 읽는다. `content_read: false`와 `not_checked`는 본문과 절의 의미를 직접 확인해야 한다는 뜻이다. 본문이나 커밋 메시지를 반환하지 않는다.
+- 코드 경로를 지정하면 별도의 `--changes` 없이 위치 조회에 `review`가 포함된다. 선택한 문서의 지문만 대조하므로 `content_read: false`와 `not_checked`는 원문과 절의 의미를 직접 확인해야 한다는 뜻이다. 본문이나 커밋 메시지를 반환하지 않는다.
+- `needs_review`가 거짓이면 같은 범위의 이전 검토와 같은 상태다. 관련 없는 커밋으로 HEAD만 바뀌거나 검토한 미커밋 편집이 그대로인 경우도 포함한다. 재검토와 기록을 생략한다. 참이면 해당 근거를 확인한다. 이 값만으로 문서 오류나 수정 필요가 확정되지는 않는다.
 - `comparable`이면 `since`와 `head` 사이에 남은 경로 차이(`committed`), 담아 놓은 변경(`staged`), 그 뒤 편집(`unstaged`), 추적 전 파일(`untracked`)을 구분한다. [Git status의 porcelain v2](https://git-scm.com/docs/git-status#_porcelain_format_version_2)와 [두 커밋의 diff](https://git-scm.com/docs/git-diff)를 함께 사용한다. 되돌린 변경의 과거 이력 전체를 재생하지 않는다.
 - `pending_changed`는 저장한 미커밋 상태와의 차이, `documents_changed`는 선택한 문서 파일과 역할·절 연결의 차이다. 한 파일의 다른 절을 고쳐도 재확인 신호가 올 수 있다. 원문 대조 없이 갱신을 결정하지 않는다.
 - `missing`은 동일한 선택의 기록이 없는 경우다. 연결과 브랜치가 바뀌거나 [이전 기준과의 조상 관계](https://git-scm.com/docs/git-merge-base)가 성립하지 않으면 `invalidated`다. 비교할 수 없는 목록과 판정은 `null`이다. 빈 목록처럼 처리하지 않고 선택한 원문과 코드부터 대조한다.
-- `--record`는 검토가 끝난 결과의 `review_token`을 같은 선택으로 전달한다. 이전 기준과 현재 관측을 다시 대조하고 [로컬 비교 기준](../workflow/records.md#일반-개발의-문서-검토-기준)만 저장한다. 조회 후 편집했다면 변경을 다시 확인한 뒤 기록한다. 원문이나 연결이 누락되면 기준을 갱신하지 않는다. `document_review_changed`이면 그사이 바뀐 내용을 검토한다.
+- `--record`는 검토가 끝난 결과의 `review_token`을 같은 선택으로 전달한다. 이전 기준과 현재 관측을 다시 대조하고 [로컬 비교 기준](../workflow/records.md#일반-개발의-문서-검토-기준)만 저장한다. 조회 후 편집했다면 변경을 다시 확인한 뒤 기록한다. 원문이나 연결이 누락되면 기준을 갱신하지 않는다. `document_review_changed`이면 그사이 바뀐 내용을 검토한다. 이미 검토한 상태가 그대로라면 쓰기 없이 `recorded: false`를 반환한다.
 
 일반 위치 조회와 변경 대조는 원문을 쓰거나 Git에 변경을 담지 않는다. 실제 반영 시점과 승인 범위는 [작업 중 읽기와 갱신](wiki.md#작업-중-읽기와-갱신)을 따른다.
 
