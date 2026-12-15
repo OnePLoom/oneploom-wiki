@@ -6,7 +6,7 @@
 
 [첫 구현](../../evidence/experiments/runtime/2026-11-25_16-13-58-project-discovery.md)의 조회와 대상 선택에 최초 등록, 추가·제거, 시작과 재개를 연결했다. [Windows 설치본 검증](../../evidence/experiments/runtime/2026-12-15-project-catalog.md)에는 실제 실행한 명령과 모의 입력, 확인하지 않은 범위를 구분했다.
 
-기기 명령 등록과 프로젝트 목록은 독립적이다. `command remove`는 시작 명령을, `projects remove`는 목록의 경로 한 개를 대상으로 한다. 이동한 작업 사본의 연결을 고치거나 프로젝트 파일을 지우는 기능은 목록 관리에 포함하지 않는다.
+기기 명령 등록과 프로젝트 목록은 독립적이다. `command remove`는 시작 명령을, `projects remove`는 목록의 경로 한 개를 대상으로 한다. 폴더를 옮겼다면 [이동한 작업 사본의 재연결](#이동한-작업-사본의-재연결)에서 이전 등록도 함께 확인한다. 어떤 명령도 프로젝트 파일을 직접 옮기지 않는다.
 
 ## 시작 대상과 명령 문법
 
@@ -18,6 +18,9 @@ oneploom start [--project PATH | --select] [--preview [--json]] [-- CODEX_ARGS..
 oneploom resume [SESSION] [--project PATH | --select] [--preview [--json]] [-- CODEX_ARGS...]
 oneploom projects list [--json]
 oneploom projects add --project PATH [--json]
+oneploom projects reconnect --project PATH [--wiki PATH] [--preview] [--json]
+oneploom projects reconnect --project PATH [--wiki PATH] --prepare --json
+oneploom projects reconnect --project PATH --apply --input - --json
 oneploom projects remove --project PATH [--json]
 ```
 
@@ -31,6 +34,7 @@ oneploom projects remove --project PATH [--json]
 | `projects list` | 등록 경로만 조회. Codex, WIKI, 작업 DB를 열거나 목록을 정리/갱신하지 않음 |
 | `projects add --project PATH` | 확인한 설치/기기 준비 대상 루트를 목록에 등록. 설치나 WIKI 연결을 자동 수행하지 않음 |
 | `projects remove --project PATH` | 그 경로의 목록 항목만 제거. 프로젝트, WIKI, `.oneploom/`, 기기 프로그램은 삭제하지 않음 |
+| `projects reconnect --project PATH` | 이동한 루트에서 같은 사본의 WIKI와 이전 등록을 확인한다. Codex는 열지 않는다. |
 
 옵션은 해당 하위 명령 뒤에 둔다. `oneploom --project ...`를 start로 추정하지 않는다. `oneploom --help`, `oneploom --version`과 각 하위 명령의 `--help`는 대상이나 목록 저장 없이 처리한다. `oneploom projects`만 주면 관리 명령 도움을 보여준다. 알 수 없는 명령/옵션, 빈 경로, `--project` 중복과 `--project`/`--select` 동시 지정은 쓰기나 실행 전에 거부한다.
 
@@ -82,9 +86,26 @@ oneploom projects remove --project PATH [--json]
 
 목록 제거는 기록된 루트를 대상으로 한다. 삭제된 프로젝트도 목록에서 지울 수 있어야 하므로 대상 폴더가 현재 존재할 것을 요구하지 않는다. 현재 존재하면 실제 위치를 대조하고, 없어졌다면 목록에 표시된 전체 경로와 저장 표기를 정확히 대조한다. 이름만 같거나 접두어가 같은 항목, 다른 clone을 함께 지우지 않는다. 없는 항목 제거는 변경 없음으로 끝나며 다른 항목은 보존한다.
 
-프로젝트를 이동했다면 새 위치의 기기 연결을 먼저 검사/준비하고 `projects add`로 등록한 뒤 옛 항목을 `projects remove`로 정리한다. 자동 추적/디스크 검색/같은 이름으로 재연결하지 않는다. 이 명령은 프로젝트 자체의 이동이나 WIKI 경로 변경을 수행하지 않는다.
+프로젝트를 옮겼다면 새 위치에서 시작한다. 이전 등록이 있으면 재연결을 확인할 때 목록도 함께 갱신한다. 등록을 일부러 해제했다면 다시 추가하지 않는다.
 
 최초 준비 기록의 `catalog_registered`는 그 시점의 등록 확인 결과다. 확인은 1, 미확인은 0, 등록을 요청하지 않은 작업은 NULL로 둔다. 이후 목록 변경으로 이 기록을 갱신하지 않는다. 등록만 확인하지 못하면 `init`은 준비 결과와 목록 오류를 함께 알리고 코드 1을 반환한다. 첫 시작은 경고 뒤 정상 연결로 계속할 수 있다. 목록을 확인한 뒤 필요한 경우 해당 프로젝트에서 `oneploom projects add --project .`으로 다시 등록한다. 기존 프로젝트와 WIKI를 초기화하지 않는다.
+
+## 이동한 작업 사본의 재연결
+
+폴더 이름을 변경했거나 같은 드라이브에서 폴더를 옮겼다면 새 위치에서 `oneploom`을 실행한다. 대화형으로 직접 시작하거나 재개할 때 위치만 달라졌다면 이전과 현재의 프로젝트 및 WIKI 경로를 한 번에 보여 준다. `y`로 확인하면 연결을 저장하고 이어서 시작한다. Enter, `n`, Ctrl+C로 취소하거나 입력이 끊기면 새 승인을 남기지 않는다. 목록을 조회하거나 기존 항목을 선택한 것만으로 다른 위치를 찾아 연결하지 않는다.
+
+| 이동한 대상 | 확인할 위치 |
+| --- | --- |
+| 내부 WIKI를 포함한 프로젝트 | 새 프로젝트 아래에서 기존 WIKI의 상대 위치를 사용한다. |
+| 외부 WIKI를 사용하는 프로젝트 | 프로젝트 위치만 바꾸고 기존 WIKI 폴더를 확인한다. |
+| 프로젝트와 WIKI를 각각 옮긴 경우 | 새 프로젝트 루트에서 `oneploom projects reconnect --project . --wiki PATH`로 같은 WIKI의 새 위치를 지정한다. 상대 입력은 새 프로젝트를 기준으로 한다. |
+| 복사본, 새 clone, 다른 볼륨이나 폴더 교체로 식별이 달라진 경우 | 원래 기록을 보존한다. 새로운 작업 사본은 개인 상태를 복사하지 않은 Git 폴더에서 별도로 준비한다. |
+
+Git 루트와 [작업 폴더 및 인계 기록](../workflow/storage.md#위치-변경의-저장)을 대조한다. 내부와 외부 사이의 전환, 다른 WIKI 선택, Git 작업 트리의 복구 및 Codex 세션 경로 이전은 수행하지 않는다. [Git에서 직접 옮긴 worktree를 복구하는 절차](https://git-scm.com/docs/git-worktree)는 Git 연결 자체가 깨진 경우에 해당한다.
+
+`--preview`와 단독 `--json`은 쓰지 않는다. 대화 도구에서는 `--prepare --json`으로 같은 비교와 `plan_ref`를 받고 실제 승인 후에만 `--apply --input - --json`으로 `plan_ref`, `decision` 값 `approved`와 `evidence`의 `channel` 및 `response`를 전달한다. 응답 근거에는 짧은 확인만 담는다. 확인을 기다리는 동안 DB 잠금을 유지하거나 원래 위치의 계획을 적용하지 않는다. 대상이 바뀌면 다시 준비한다.
+
+이전 등록이 남아 있으면 같은 목록에서 새 위치로 바꾼다. 이전 경로를 다른 폴더가 쓰고 있으면 그 항목도 보존한다. DB 반영 후 목록 교체가 끊긴 경우에는 새 위치에서 시작하거나 `projects reconnect`를 다시 실행해 남은 목록만 확인한다. 확인 직전 등록 해제와 무관한 항목의 동시 변경은 [검증 입력](../../verification/acceptance.md#이동한-작업-사본의-재연결-검증)과 [Windows 관측](../../evidence/experiments/runtime/2026-12-15_10-27-47-project-reconnect.md)에서 구분한다.
 
 ## 기록 중단과 동시 갱신
 
