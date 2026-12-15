@@ -63,4 +63,4 @@
 
 ## 현재 근거의 연결
 
-저장/인계/실제 사용의 대표 근거는 [첫 배포 준비 점검의 현재 PR 표](../../development/release-readiness.md#현재-pr에서-해결한-항목과-이번-보완)에 연결했다. 새 취소 진입은 [Windows 전체 재검증](../experiments/runtime/2026-12-06-pending-connection.md)을 따른다. 과거 이력에서 언급한 JSON/DB 개발 후보 이전은 첫 배포 의무가 아니며, 원본을 보존한 채 미지원으로 처리하는 현행 기준을 유지한다.
+저장/인계/실제 사용의 대표 근거는 [WIKI 연결부터 확인한 결함과 후속 검증](../../development/release-readiness.md#wiki-연결부터-확인한-결함과-후속-검증)에 연결했다. 새 취소 진입은 [Windows 전체 재검증](../experiments/runtime/2026-12-06-pending-connection.md)을 따른다. 과거 이력에서 언급한 JSON/DB 개발 후보 이전은 첫 배포 의무가 아니며, 원본을 보존한 채 미지원으로 처리하는 현행 기준을 유지한다.

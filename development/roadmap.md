@@ -2,7 +2,17 @@
 
 ## 현재 위치
 
-2026-12-14 현재 이슈13의 프로젝트 최초 준비와 하네스 이식, 이슈15의 개발 CI, WIKI PR11의 검증 자료 정리, 이슈17의 설치 화면과 내부 자료 정리는 병합을 마쳤다. [상세 WIKI 복원 이슈19](https://github.com/OnePLoom/oneploom/issues/19)와 [Windows 검사 분산 이슈21](https://github.com/OnePLoom/oneploom/issues/21)도 병합했다. [사용자 설치와 팀 공유의 경계](../design/runtime/install.md#사용자-설치와-팀-공유의-경계)를 유지한다.
+첫 배포 후보를 준비하고 있다. 사용자별 설치와 프로젝트 준비, WIKI 복원, 일반 개발의 문서·검증 연계, 선택 Git 작업, 프로젝트 목록과 이동·WIKI 전환을 개발본에 연결했다. **남은 작업의 순서는 [출시 조건](release-readiness.md)의 번호가 아니라 아래 선행 관계를 따른다.** [후속 개선](backlog.md)은 별도로 관리한다.
+
+| 이미 연결한 흐름 | 구현과 확인 범위 |
+| --- | --- |
+| 명령과 설치 | [프로젝트 발견](https://github.com/OnePLoom/oneploom/issues/1), [연결과 시작](https://github.com/OnePLoom/oneploom/issues/8), [사용자 명령](https://github.com/OnePLoom/oneploom/issues/11), [프로젝트 준비](https://github.com/OnePLoom/oneploom/issues/13), [진행 표시와 임시 자료 정리](https://github.com/OnePLoom/oneploom/issues/17) |
+| 복원과 일상 개발 | [요구와 상세 문서의 복원](https://github.com/OnePLoom/oneploom/issues/19), [수동·대화형 변경의 WIKI 대조](https://github.com/OnePLoom/oneploom/issues/23), [테스트 보강과 재개](https://github.com/OnePLoom/oneploom/issues/25) |
+| 선택 Git 작업 | [PR 연계](https://github.com/OnePLoom/oneploom/issues/27), [이슈·커밋·PR과 기존 Project](https://github.com/OnePLoom/oneploom/issues/29), [게시 전 보호와 중단 뒤 대조](https://github.com/OnePLoom/oneploom/issues/33) |
+| 작업 사본 | [목록 등록과 선택](https://github.com/OnePLoom/oneploom/issues/36), [이동 후 재연결](https://github.com/OnePLoom/oneploom/issues/38), [WIKI 변경과 기록 분리](https://github.com/OnePLoom/oneploom/issues/40) |
+| 개발 저장소 운영 | [변경별 검사와 시간 분산](ci.md), [기여자 공통 절차](https://github.com/OnePLoom/oneploom/issues/31), [검증 기록의 보존](https://github.com/OnePLoom/oneploom-wiki/pull/11). 배포 기능의 실행 증거와 구분한다. |
+
+### 연결과 첫 실행의 확인 범위
 
 [프로젝트별 WIKI 연결과 Codex 시작 이슈](https://github.com/OnePLoom/oneploom/issues/8)는 코드 PR9와 WIKI PR6의 병합을 확인해 완료했다. [사용자별 명령 설치와 관리 이슈11](https://github.com/OnePLoom/oneploom/issues/11)도 두 PR과 최종 main CI를 확인해 완료했다. [프로젝트 최초 준비와 조건부 하네스 이식 이슈13](https://github.com/OnePLoom/oneploom/issues/13)도 병합 후 마감했다. 앞선 단위의 완료 범위는 다음과 같다.
 
@@ -23,9 +33,9 @@
 
 ## 첫 배포와 후속 개선의 구분
 
-[출시 준비 점검](release-readiness.md)에 이번 이슈의 해결/보완과 v1 필수 미완료 조건을 모았다. 최초 설치와 조건부 사용/수동 압축 복구의 현재 구현은 위 관측을 따른다. 전체 갱신·해제·관리와 정리, 상세 WIKI 복원 및 원격 연계의 최종 지원 조합 검증이 남아 있다. [후속 개선 목록](backlog.md)은 MCP, 로컬 AI, 추가 환경과 측정 후 최적화를 별도로 관리한다. 과거 근거의 ‘후속’을 무조건 다음 버전으로 해석하지 않는다.
+[출시 준비 점검](release-readiness.md)에 기능별 검증 근거와 남은 필수 조건을 모았다. 최초 설치와 조건부 사용/수동 압축 복구의 현재 구현은 위 관측을 따른다. 전체 갱신·해제·관리와 정리, 상세 WIKI 복원 및 원격 연계의 최종 지원 조합 검증이 남아 있다. [후속 개선 목록](backlog.md)은 MCP, 로컬 AI, 추가 환경과 측정 후 최적화를 별도로 관리한다. 과거 근거의 ‘후속’을 무조건 다음 버전으로 해석하지 않는다.
 
-이슈11에서는 사용자별 등록/PATH와 관리 중단 복구에 이어 [사용자 지정 위치의 첫 연결](../evidence/experiments/runtime/2026-12-08-first-connection.md)을 연결했다. [설치된 명령의 사용자 흐름](../evidence/experiments/runtime/2026-12-08-installed-command-flow.md)에서 npm 시작과 native 재개, 외부 WIKI 편집 2회와 정상 종료를 확인했다. 최종 소스의 Windows 전체 1,291개 검사도 통과했다. 전체 프로젝트 이식, 최종 지원 조합과 외부 업데이트 전후 검증은 남아 있다. 이슈8의 완료나 이번 명령 관리의 성공을 전체 제품의 출시 완료로 계산하지 않는다.
+이슈11에서는 사용자별 등록/PATH와 관리 중단 복구에 이어 [당시 배치 후보의 첫 연결](../evidence/experiments/runtime/2026-12-08-first-connection.md)을 연결했다. [설치된 명령의 사용자 흐름](../evidence/experiments/runtime/2026-12-08-installed-command-flow.md)에서 npm 시작과 native 재개, 외부 WIKI 편집 2회와 정상 종료를 확인했다. 당시 제출 소스의 Windows 전체 1,291개 검사도 통과했다. 이후 [공통 프로그램의 배치](../evidence/experiments/runtime/2026-12-09-user-runtime.md)를 바꿨으므로 과거 설치 위치를 현재 사용법으로 안내하지 않는다. 이슈8의 완료나 이번 명령 관리의 성공을 전체 제품의 출시 완료로 계산하지 않는다.
 
 ## 기반 구현 이력
 
@@ -62,24 +72,26 @@
 | 개발 준비 | 두 저장소, 문서 범위와 Git 규칙, 첫 준비 커밋 | 초기 준비 커밋, MIT 적용과 원격 main 공유 완료 |
 | 첫 실행 | 입력/도움말, 프로젝트 발견, 설치본 식별, WIKI 연결과 현재 Codex로 시작 | WIKI 연결/실행 인계와 두 공식 설치의 실제 사용을 검증하고 main 반영 완료 |
 | 설치/관리 | 공식 자료, 계정별 명령 준비, 프로젝트 설치, 중단 후 인계와 정리, 실제 단계/처리량의 진행 표시 | 이슈11의 사용자 공통 wheel/관리 ZIP과 등록·복구·제거 완료. 이슈13의 프로젝트 최초 준비/중단 복구와 기존 규칙 통합을 main 반영 완료. 이슈17에서 설치 진행 표시와 용도가 끝난 명령/최초 인계 자료 정리를 구현하고 검증했다. 코드 PR18/WIKI PR12와 main 검사를 마쳤으며 전체 갱신/해제와 최종 배포 통합은 남음 |
-| 조건부 작업 | 필요한 지침/검사 선택, 원래 실패 재시도, 세션 문맥과 실행 재개 | 이슈13에서 이식과 실제 문서 기반 구현/수동 압축 재개를 확인. 기존 규칙 의미 통합을 보완하고 main 반영 완료. 자동 압축과 최종 지원 조합은 남음 |
+| 조건부 작업 | 평소 요청과 직접 작성한 변경에서 필요한 WIKI와 테스트를 확인한다. | [변경과 원문 대조](../evidence/experiments/knowledge/2026-12-14-document-reviews.md), [누락 보강과 재개](../evidence/experiments/runtime/2026-12-14-verification-recovery.md)까지 확인했다. 자동 압축과 대표 프로젝트의 연속 사용은 남았다. |
 | 지식 복원 | 코드/이력 분석, 상세 후보, 근거/관계, 재실행과 사용자 변경 보존 | [이슈 19](https://github.com/OnePLoom/oneploom/issues/19)에서 범위 선택부터 후보 검토, 승인 반영과 중단 재개까지 구현했다. [실제 분석](../evidence/experiments/knowledge/2026-12-11-reconstruction-preview.md#요구사항과-인용-범위-대조), [여러 문서 반영](../evidence/experiments/knowledge/2026-12-11-reconstruction-preview.md#여러-문서-반영과-누락-대조), [설정 대조와 분할 복원](../evidence/experiments/knowledge/2026-12-11-reconstruction-preview.md#설정-대조와-분할-복원의-완료-범위), [중단과 위치표 재점검](../evidence/experiments/knowledge/2026-12-11-reconstruction-preview.md#복원-중단과-위치표-재점검)으로 검증했다. 대규모 실사용에서의 누락과 비용은 별도로 평가한다 |
-| 원격 연계 | [이슈 27](https://github.com/OnePLoom/oneploom/issues/27)의 준비된 브랜치와 PR 연계를 병합했다. [이슈 29](https://github.com/OnePLoom/oneploom/issues/29)에서 [선택한 Git 작업](../design/sync.md#선택한-git-작업)을 확장했다. | [Windows와 GitHub 관측](../evidence/experiments/runtime/2026-12-15_01-34-13-git-workflow.md)과 최종 배포 조합의 검증 범위를 구별한다. |
+| 원격 연계 | 이슈·커밋·PR을 따로 또는 이어서 맡기고 제출본과 실제 병합을 확인한다. | [실제 원격과 모의 응답](../evidence/experiments/runtime/2026-12-15_01-34-13-git-workflow.md), [중단 뒤 확인](../evidence/experiments/runtime/2026-12-15-git-recovery.md)과 최종 조합의 검증 범위를 구별한다. |
 | 이식/배포 | 실제 Windows 설치/사용, 기본/선택 기능, 갱신/복구, README와 라이선스 | 개발 패키지와 대표 실제 사용 확인. 공식 릴리스, 전체 관리/선택 기능과 최종 지원 조합은 미완료 |
 
 최소 실행 경계가 생기면 이름과 구조가 다른 사례에 조기 적용한다. 전체 구현이 끝날 때까지 이식 시험을 미루지 않는다. 문서가 풍부한 사례의 연결과 빈 문서의 역공학을 별도로 검증한다.
 
 ## 다음 구현 단위
 
-명령 설치 PR 검토 중 추가한 제안은 [확장 순서와 설계 조건](../discussions/development/improvement-sequence.md)에 연결한다. 당시 이슈11에는 늘어난 검사의 CI 시간 상한을 보완했다. 별도 CI 개선은 이슈15에서 측정/분류/필수 결과의 검증과 병합을 마쳤고, 내부 WIKI 신규/기존 자료 연결은 아래 기존 v1 설치/복원 단위에서 검증한다. 기여자 공통 자산은 별도 개발 환경 작업, 새 예방 훅은 v1 기준을 보존한 P1 비교, 병렬 작업 지원은 P2로 구분한다.
+다음은 **아직 닫히지 않은 조건의 의존 순서**다. 이미 통과한 단위는 그 전제가 달라졌거나 목표 환경에서 다시 확인해야 할 때만 반복한다.
 
-[일반 개발 중 WIKI 탐색과 반영 이슈23](https://github.com/OnePLoom/oneploom/issues/23)은 [첫 배포의 하네스 동작 기준](../design/module.md#첫-배포의-하네스-동작-기준)에 따라 복원한 문서를 사용하는 단계다. [선택한 범위의 대조와 실제 반영](../evidence/experiments/knowledge/2026-12-14-document-reviews.md)을 확인했다.
+| 순서 | 남은 일 | 끝났다고 판단할 근거 |
+| --- | --- | --- |
+| 먼저 대조할 사용 경로 | V1-04의 [열린 대화에서 WIKI 등록·변경](../design/runtime/entry.md). 기존 연결 명령이 있어도 대화에서 요청을 넘기는 경로와 권한별 후속 동작은 별도 확인한다. | 준비된 권한에서 현재 대화로 등록·변경 후 새 WIKI를 읽는다. 취소·실패 시 기존 연결을 보존하고 권한을 넓히지 않는다. |
+| 1. 기존 프로젝트의 변경과 보존 | V1-02. [갱신](../design/runtime/update.md)에서 배포 기준·현재 사용자 편집·새 후보를 대조하고, 부분 실패 뒤 재시도와 이전 구성 전체 복원을 확인한다. 프로젝트 적용 해제와 사용자 명령 제거를 분리한다. | 보존할 변경과 충돌을 구별하고, 되돌린 뒤에도 기존 지침·설정·연결로 실제 작업을 재개한다. 복원에 필요한 자료의 보존 조건을 먼저 확정한다. |
+| 2. 같은 변경에서 필요한 복구와 정리 | V1-05. [보존과 정리](../design/workflow/maintenance.md)의 미완료 진단, 복원 가능성 확인, 보관 범위를 줄이는 명시적 정리를 대조한다. | 중단·손상·사용 중인 자료를 구별하고, 사용자가 포기할 수 있는 복원 범위를 알고 선택한다. 필요한 사본을 지우거나 없어진 근거를 다시 쓰지 않는다. |
+| 3. 사용 흐름을 하나로 검증 | V1-01·04·06·07·08·09·09b. 실제 후보에서 신규·기존 하네스, 내부·외부 WIKI, 이동·전환, 직접 작성과 대화형 변경, 압축·재개와 선택 기능을 잇는다. | 독립 시험에서 확인하지 못한 연결, 보류와 원본 보존, 원격 작업의 부분 실패를 [수용 입력](../verification/acceptance.md)에 따라 판정한다. |
+| 4. 배포본을 고정해 검증 | V1-03·10. 깨끗한 Windows에서 설치부터 사용까지 재현하고, 같은 배포본을 유지한 외부 도구 갱신 전후를 확인한다. | 지원표, 실제 포함 자산과 고지, 보안 검사, 대표 사용 비용과 오류 시 다음 행동을 확인한다. 최종 안내만 보고 처음부터 따라갈 수 있어야 한다. |
 
-[이슈25](https://github.com/OnePLoom/oneploom/issues/25)에서는 같은 개발 대화에서 필요한 테스트만 보강하고 중단된 검사를 이어간다. [검증 재개와 반복 문제 대응](../evidence/experiments/runtime/2026-12-14-verification-recovery.md)에서 실제 실행과 모의 중단을 구분한다. [출시 준비 점검](release-readiness.md)에서 대표 프로젝트의 연속 작업과 압축, 선택 문서 확장, 제품 PR 연계와 최종 배포 검증을 확인한다. 구조별 성능 비교는 [출시 후 우선 작업](backlog.md#출시-후-우선-개선)에 둔다.
-
-제품 연결 확장의 선행 작업인 [개발 검증 CI](ci.md#main-병합과-검사)는 2026-11-28 양쪽 main 반영과 병합 후 검사까지 완료했다. 코드 69개, WIKI 27개와 전체 내부 링크 검사가 통과했고, 양쪽 main의 필수 검사도 유지되고 있다. 기존 실패와 수정 근거는 CI 기록에 보존한다. 개발 CI의 완료를 제품의 조건부 검증/원격 연계 기능 완료로 계산하지 않는다.
-
-공개 검증 기록은 재현에 필요한 조건, 실패, 관측 결과와 한계를 남긴다. 남은 항목은 [실행 설계](../design/runtime/entry.md), [개발 대응](migration.md), [수용 기준](../verification/acceptance.md)을 함께 대조한다. 기존 발견 결과를 실행 허가로 보거나 기기 파일과 PATH의 기록·복구를 생략하지 않는다.
+앞 단계에서 실패하면 그 입력과 영향을 받은 경로부터 해결한다. 명령 설치·정리나 별도 사본 검사만으로 사용자 편집을 보존하는 전체 업데이트를 통과 처리하지 않는다. [출시 준비 점검](release-readiness.md)이 항목별 판정의 원본이다.
 
 ## 후속 범위
 
@@ -87,4 +99,4 @@ MCP, 로컬 AI, 다른 플랫폼/호스트, WSL/Linux 제품 지원은 후속 �
 
 ### 백업 유실 복구의 기록 기반
 
-같은 DB에 복구 준비와 후보 관측을 보존하고, 검증한 동일 내용의 출처가 있을 때 유실 백업을 복구한다. [복구 실행과 중단 재개](../evidence/experiments/recovery/2026-12-06_00-31-51-backup-repair-execution.md)에 이어 [최초 인계의 수신과 활성화](../evidence/experiments/recovery/2026-12-06_05-39-07-handoff-execution.md), [사용자 연결 명령](../evidence/experiments/runtime/2026-12-06_05-56-52-connection-command.md)까지 연결했다. 출처까지 유실된 자료의 복원, 일반 사용자 파일의 모든 보안 속성 보존과 전체 설치기는 완료 범위에 포함하지 않는다. 현재 기능 상태는 위 「현재 위치」를 따른다.
+최초 설치 인계에서는 같은 DB에 복구 준비와 후보 관측을 보존하고, 검증한 동일 내용의 출처가 있을 때 유실 백업을 복구한다. [복구 실행과 중단 재개](../evidence/experiments/recovery/2026-12-06_00-31-51-backup-repair-execution.md)에 이어 [최초 인계의 수신과 활성화](../evidence/experiments/recovery/2026-12-06_05-39-07-handoff-execution.md), [사용자 연결 명령](../evidence/experiments/runtime/2026-12-06_05-56-52-connection-command.md)까지 연결했다. 출처까지 유실된 자료의 복원, 일반 사용자 파일의 모든 보안 속성 보존과 전체 설치기는 완료 범위에 포함하지 않는다. 현재 기능 상태는 위 「현재 위치」를 따른다.
