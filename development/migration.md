@@ -18,7 +18,7 @@
 | 세션 재개 | `oneploom-followup`, `SessionStart`·`PreCompact`·`PostCompact`와 후속 처리기 | 단일 active와 현재 파일을 대조한다. 설치 사실과 호스트의 실제 호출 성공을 구분한다. |
 | 상세 복원 | `oneploom-reconstruct` | 문서 복원을 맡긴 범위만 분석한다. 일반 개발의 변경 대조와 구분한다. |
 | 선택 기능 | `oneploom-explain`과 Git 역할 `oneploom-issue`·`oneploom-commit`·`oneploom-pr` | 선택한 역할만 추가한다. [기여자용 자산](../evidence/experiments/development/2026-12-15-contributor-skills.md)은 제품에 포함하지 않는다. |
-| 기존 대화에서 연결 변경 | [열린 세션의 연결 요구](../design/runtime/entry.md)와 공통 연결 처리 | 터미널 명령과 설정 저장만으로 대화에서 변경하고 계속 사용하는 조건을 닫지 않는다. |
+| 열린 대화에서 WIKI 등록·변경 | `oneploom-connect`와 [공통 연결 절차](../design/runtime/entry.md#일반-codex에서-연결하기) | 요청할 때만 실행한다. 경로 저장, 실제 원문 접근과 권한 부족을 구분한다. |
 
 이식 전 비교 기준은 기존 시험 프로젝트의 커밋 `f6e33dd56baa2a651a70d7d0b2cc3ebde6575153`이다. 해당 HEAD와 작업 트리의 추적 변경 없음을 확인한 뒤 AGENTS, `.codex` 추적 파일 25개, 직접 연결된 문서 규칙과 템플릿, Git 제외, CI를 읽었다. 모든 제품 문서의 본문을 감사하거나 현재 Windows 동작을 재시험한 것은 아니다. 과거 실행 결과는 [구조 감사](../discussions/architecture/baseline-audit.md)와 [근거](../evidence/README.md)에 남겨 둔다.
 

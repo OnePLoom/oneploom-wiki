@@ -9,7 +9,7 @@
 | 명령과 설치 | [프로젝트 발견](https://github.com/OnePLoom/oneploom/issues/1), [연결과 시작](https://github.com/OnePLoom/oneploom/issues/8), [사용자 명령](https://github.com/OnePLoom/oneploom/issues/11), [프로젝트 준비](https://github.com/OnePLoom/oneploom/issues/13), [진행 표시와 임시 자료 정리](https://github.com/OnePLoom/oneploom/issues/17) |
 | 복원과 일상 개발 | [요구와 상세 문서의 복원](https://github.com/OnePLoom/oneploom/issues/19), [수동·대화형 변경의 WIKI 대조](https://github.com/OnePLoom/oneploom/issues/23), [테스트 보강과 재개](https://github.com/OnePLoom/oneploom/issues/25) |
 | 선택 Git 작업 | [PR 연계](https://github.com/OnePLoom/oneploom/issues/27), [이슈·커밋·PR과 기존 Project](https://github.com/OnePLoom/oneploom/issues/29), [게시 전 보호와 중단 뒤 대조](https://github.com/OnePLoom/oneploom/issues/33) |
-| 작업 사본 | [목록 등록과 선택](https://github.com/OnePLoom/oneploom/issues/36), [이동 후 재연결](https://github.com/OnePLoom/oneploom/issues/38), [WIKI 변경과 기록 분리](https://github.com/OnePLoom/oneploom/issues/40) |
+| 작업 사본 | [목록 등록과 선택](https://github.com/OnePLoom/oneploom/issues/36), [이동 후 재연결](https://github.com/OnePLoom/oneploom/issues/38), [WIKI 변경과 기록 분리](https://github.com/OnePLoom/oneploom/issues/40), [열린 대화에서 등록·변경](https://github.com/OnePLoom/oneploom/issues/44) |
 | 개발 저장소 운영 | [변경별 검사와 시간 분산](ci.md), [기여자 공통 절차](https://github.com/OnePLoom/oneploom/issues/31), [검증 기록의 보존](https://github.com/OnePLoom/oneploom-wiki/pull/11). 배포 기능의 실행 증거와 구분한다. |
 
 ### 연결과 첫 실행의 확인 범위
@@ -20,6 +20,7 @@
 | --- | --- | --- |
 | 사용자별 프로젝트 등록과 선택 | [최초 등록, 목록 관리와 두 실행의 독립성](../evidence/experiments/runtime/2026-12-15-project-catalog.md), [이동 후 재연결](../evidence/experiments/runtime/2026-12-15_10-27-47-project-reconnect.md) | 최종 지원 환경별 확인 |
 | 내부/외부 WIKI 연결 | [외부 연결](../evidence/experiments/runtime/2026-12-06_05-56-52-connection-command.md), [내부 첫 준비](../evidence/experiments/runtime/2026-12-06_07-13-00-internal-wiki-setup.md), [양방향 전환과 이전 기록 분리](../evidence/experiments/runtime/2026-12-15_11-25-42-wiki-switch.md) | 연결 변경은 개인 작업 사본에 적용. 기존 문서의 이동과 복사는 포함하지 않음 |
+| 열린 Codex 대화 | [사본별 첫 등록과 변경, 취소와 접근 제한](../evidence/experiments/runtime/2026-12-15_14-47-13-chat-connect.md) | 배포 후보에서 실제 승인 화면과 권한별 재개 확인 |
 | 최초 기록 인계와 재개 | [전체 인계](../evidence/experiments/recovery/2026-12-06_05-39-07-handoff-execution.md) | 사용자 파일의 모든 보안 속성 보존이나 전체 설치 완료를 뜻하지 않음 |
 | Codex 발견/시작/재개 인계 | [실행 검증](../evidence/experiments/runtime/2026-12-06_06-19-12-codex-launch.md) | [현재 설정 상속](../evidence/experiments/runtime/2026-12-06_08-03-10-codex-settings.md)과 [실제 읽기/수정/재개](../evidence/experiments/runtime/2026-12-06_09-03-24-wiki-user-flow.md) 확인. 전체 설치기/다른 환경은 별도 |
 
@@ -85,7 +86,6 @@
 
 | 순서 | 남은 일 | 끝났다고 판단할 근거 |
 | --- | --- | --- |
-| 먼저 대조할 사용 경로 | V1-04의 [열린 대화에서 WIKI 등록·변경](../design/runtime/entry.md). 기존 연결 명령이 있어도 대화에서 요청을 넘기는 경로와 권한별 후속 동작은 별도 확인한다. | 준비된 권한에서 현재 대화로 등록·변경 후 새 WIKI를 읽는다. 취소·실패 시 기존 연결을 보존하고 권한을 넓히지 않는다. |
 | 1. 기존 프로젝트의 변경과 보존 | V1-02. [갱신](../design/runtime/update.md)에서 배포 기준·현재 사용자 편집·새 후보를 대조하고, 부분 실패 뒤 재시도와 이전 구성 전체 복원을 확인한다. 프로젝트 적용 해제와 사용자 명령 제거를 분리한다. | 보존할 변경과 충돌을 구별하고, 되돌린 뒤에도 기존 지침·설정·연결로 실제 작업을 재개한다. 복원에 필요한 자료의 보존 조건을 먼저 확정한다. |
 | 2. 같은 변경에서 필요한 복구와 정리 | V1-05. [보존과 정리](../design/workflow/maintenance.md)의 미완료 진단, 복원 가능성 확인, 보관 범위를 줄이는 명시적 정리를 대조한다. | 중단·손상·사용 중인 자료를 구별하고, 사용자가 포기할 수 있는 복원 범위를 알고 선택한다. 필요한 사본을 지우거나 없어진 근거를 다시 쓰지 않는다. |
 | 3. 사용 흐름을 하나로 검증 | V1-01·04·06·07·08·09·09b. 실제 후보에서 신규·기존 하네스, 내부·외부 WIKI, 이동·전환, 직접 작성과 대화형 변경, 압축·재개와 선택 기능을 잇는다. | 독립 시험에서 확인하지 못한 연결, 보류와 원본 보존, 원격 작업의 부분 실패를 [수용 입력](../verification/acceptance.md)에 따라 판정한다. |
