@@ -1,7 +1,7 @@
 # ADR 0023: 사용자별 표준 명령 등록
 
 - 설계 상태: `accepted` — 2026-12-09 사용자 설치와 팀 공유 경계 보완
-- 구현 및 검증: 공통 런타임과 개인 연결은 [Windows 검증](../../evidence/experiments/runtime/2026-12-09-user-runtime.md) 완료. 전체 조건부 하네스 이식과 공식 릴리스는 후속 v1 범위다.
+- 구현 및 검증: [사용자별 프로그램](../../evidence/experiments/runtime/2026-12-09-user-runtime.md)과 [설치·복구·제거 후 정리](../../evidence/experiments/runtime/2026-12-11-install-cleanup.md)를 확인했다. 공식 릴리스 검증은 남았다.
 
 ## 현재 결정
 

@@ -3,6 +3,8 @@
 - 날짜: 2026-11-18
 - 설계 상태: `accepted` — 전용 시작 명령/직접 접근 우선. 11/22 실제 비교 후 MCP 첫 제공은 후속 검토로 전환. Codex의 npm/공식 Windows 설치를 첫 지원 범위로 채택
 - 이전 관측: 11/18의 제품 구현 전 시험이다. [Windows 인자/실제 설치본 도움말 비교](../../evidence/experiments/runtime/2026-11-18_13-54-14-launch-arguments.md)와 시험용 시작 파일의 자동 검사 완료. [실제 터미널 첫 시작](../../evidence/experiments/runtime/2026-11-18_14-23-43-terminal-start.md)은 권한 오류로 종료됐고, 명시적 권한 선택 뒤 [로그인 후 WIKI 읽기와 수정 표본](../../evidence/experiments/runtime/2026-11-18_14-49-24-terminal-io.md)을 확인했다. 상태 한 줄 외의 바이트 보존과 같은 세션 재개 뒤 프로젝트/WIKI 권한, 대화/파일 보존을 확인했다. 최초 선택 저장/재사용과 전체 사용자 옵션/중단은 미검증. [선택 MCP 부분 시험](../../evidence/experiments/wiki-access/2026-11-18_15-21-34-mcp-read.md)은 SDK 통신과 A의 실제 Codex 읽기/검색까지 확인. [후속 MCP 시험](../../evidence/experiments/wiki-access/2026-11-18_15-50-14-mcp-projects.md)에서 B 사용, A 재개와 하위 경로 보정 후 실제 읽기 확인. 이후 [실제 세 방식 비교](../../evidence/experiments/wiki-access/2026-11-22_20-01-18-mcp-cursor-run.md)를 완료. 단건/조회량 차이와 품질 미충족을 보존하며 제품 설치, 최초 선택 재사용과 MCP 쓰기/전체 지원은 미검증
+
+- 제품 관측: [외부 WIKI의 실제 편집과 재개](../../evidence/experiments/runtime/2026-12-06_09-03-24-wiki-user-flow.md), [공개 실행 등록과 옵션 전달](../../evidence/experiments/runtime/2026-12-08-codex-entry.md)을 확인했다. 호스트가 실제 권한을 결정한다.
 - 범위: [ADR 0010](0010-distribution.md)의 설치 후 기본 진입 보완. Git/Python 배포, 프로젝트 내 설치와 기존 사용자 자산 보존은 유지
 
 ## 문제와 변경 이유

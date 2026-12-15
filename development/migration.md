@@ -6,9 +6,21 @@
 
 ## 대조 범위와 표의 의미
 
-2026-12-09 구현 대응: 아래 조건부 진입과 다섯 skill, Windows 복구 이벤트의 연결을 [최초 하네스 준비 후보](../evidence/experiments/runtime/2026-12-09-harness-initialization.md)에 반영했다. 파일 준비/보존/설치 exe와 실제 모델의 조건부 분기/복구 관측을 구분했다. 네 요청과 수동 compact에서 문서 연결, 필요한 구현/검사와 재개를 확인했으며, 이 범위로 전체 대응표나 자동 압축을 완료 처리하지 않는다. 프로젝트별 검사 명령을 고정된 Gradle 명령으로 복제하지 않고 실제 빌드/검사 지침을 사용한다.
+2026-12-09 구현 대응: 당시 조건부 진입과 다섯 skill, Windows 복구 이벤트의 연결을 [최초 하네스 준비 후보](../evidence/experiments/runtime/2026-12-09-harness-initialization.md)에 반영했다. 파일 준비/보존/설치 exe와 실제 모델의 조건부 분기/복구 관측을 구분했다. 네 요청과 수동 compact에서 문서 연결, 필요한 구현/검사와 재개를 확인했으며, 이 범위로 전체 대응표나 자동 압축을 완료 처리하지 않는다. 프로젝트별 검사 명령을 고정된 Gradle 명령으로 복제하지 않고 실제 빌드/검사 지침을 사용한다.
 
-현행 기준은 기존 시험 프로젝트의 커밋 `f6e33dd56baa2a651a70d7d0b2cc3ebde6575153`이다. 해당 HEAD와 작업 트리의 추적 변경 없음을 확인한 뒤 AGENTS, `.codex` 추적 파일 25개, 직접 연결된 문서 규칙과 템플릿, Git 제외, CI를 읽었다. 모든 제품 문서의 본문을 감사하거나 현재 Windows 동작을 재시험한 것은 아니다. 과거 실행 결과는 [구조 감사](../discussions/architecture/baseline-audit.md)와 [근거](../evidence/README.md)에 남겨 둔다.
+### 현재 배포 구성과 대조하기
+
+[설치 자산 목록](https://github.com/OnePLoom/oneploom/blob/main/oneploom/harness/bundle.py)과 [시작 지침](https://github.com/OnePLoom/oneploom/blob/main/oneploom/harness/templates/instructions.md)을 함께 확인한다. 아래 초기 이식표의 파일명과 수량은 원래 역할을 설명한다.
+
+| 작업 | 제공하는 연결 | 확인할 경계 |
+| --- | --- | --- |
+| 일반 개발 | `oneploom-docs`, `oneploom-write-tests`, `oneploom-verify`, `oneploom-retry`, `oneploom-runbook` | 사용자 요청과 변경에 필요한 역할만 호출한다. 단순 질문에는 전체 절차를 적용하지 않는다. |
+| 세션 재개 | `oneploom-followup`, `SessionStart`·`PreCompact`·`PostCompact`와 후속 처리기 | 단일 active와 현재 파일을 대조한다. 설치 사실과 호스트의 실제 호출 성공을 구분한다. |
+| 상세 복원 | `oneploom-reconstruct` | 문서 복원을 맡긴 범위만 분석한다. 일반 개발의 변경 대조와 구분한다. |
+| 선택 기능 | `oneploom-explain`과 Git 역할 `oneploom-issue`·`oneploom-commit`·`oneploom-pr` | 선택한 역할만 추가한다. [기여자용 자산](../evidence/experiments/development/2026-12-15-contributor-skills.md)은 제품에 포함하지 않는다. |
+| 기존 대화에서 연결 변경 | [열린 세션의 연결 요구](../design/runtime/entry.md)와 공통 연결 처리 | 터미널 명령과 설정 저장만으로 대화에서 변경하고 계속 사용하는 조건을 닫지 않는다. |
+
+이식 전 비교 기준은 기존 시험 프로젝트의 커밋 `f6e33dd56baa2a651a70d7d0b2cc3ebde6575153`이다. 해당 HEAD와 작업 트리의 추적 변경 없음을 확인한 뒤 AGENTS, `.codex` 추적 파일 25개, 직접 연결된 문서 규칙과 템플릿, Git 제외, CI를 읽었다. 모든 제품 문서의 본문을 감사하거나 현재 Windows 동작을 재시험한 것은 아니다. 과거 실행 결과는 [구조 감사](../discussions/architecture/baseline-audit.md)와 [근거](../evidence/README.md)에 남겨 둔다.
 
 표의 현행 파일은 위 커밋의 이름이다. 「변경 후」는 현재 채택한 책임에 따른 대응 방향이며 새 파일명을 확정한 목록이 아니다.
 
@@ -21,7 +33,7 @@
 | 분리 | 공통 절차와 프로젝트 값, 도구 연결, 로컬 상태의 소유를 구분한다. 책임마다 별도 파일이나 계층을 강제하지 않음 |
 | 통합 | 같은 정보나 실행 결과를 한 소유 위치에서 관리한다. 관련 문서를 거대 파일 하나로 합치는 뜻은 아님 |
 | 제외 | 공통 배포본이나 기본 설치 대상에서 뺀다. 사용자의 기존 파일 삭제와는 다름 |
-| 신규 | 필요한 책임을 제공하는 제품 구현이 아직 없다. 개인 실험 도구의 존재로 완료 처리하지 않음 |
+| 신규 | 필요한 책임을 제공하는 제품 구현이 이식 전 기준에 없었다. 개인 실험 도구의 존재로 완료 처리하지 않음 |
 
 공통 절차와 실행 코드는 공식 모듈에서 관리하고 필요한 적용본을 프로젝트 안에 설치한다. 검사 명령과 문서 위치는 프로젝트가, 기기 경로와 인증 참조는 호스트가, 진행 기록은 해당 로컬 작업이 소유한다. [책임 경계 — 「무엇을 누가 소유하는가」](../design/architecture.md), [설치 결과의 소유 — 「설치 결과의 소유와 공유」](../design/runtime/install.md)를 따른다.
 
@@ -95,7 +107,7 @@
 
 ## 새로 구현해야 할 책임
 
-기존 설계로 채택한 기능 중 현행 파일에 완성된 제품 구현이 없는 항목이다. 아래 행마다 새 서비스나 실행기를 하나씩 만든다는 뜻은 아니다.
+초기 자산과 비교해 제품에서 새로 맡아야 했던 책임이다. 아래 표는 설계와 수용 조건을 찾는 대응표다. 실제 구현과 남은 일은 [출시 점검](release-readiness.md)에 따른다.
 
 | 책임 | 연결할 기존 자산 | 소유 설계와 완료 확인 |
 | --- | --- | --- |
@@ -152,9 +164,9 @@
 | 계획 확인, 중단 기록과 실제 효과 | [확인 기록 — 「변경 계획의 확인 기록」](../design/workflow/storage.md), [등록 효과 — 「기기 등록 효과의 저장 경계」](../design/workflow/storage.md) | 기존 DB 관계의 구현, 파일/PATH 대조와 재개. 기존 SQL의 파일용 제약만으로 기기 효과를 완료 처리하지 않음 |
 | 직접 WIKI와 현재 Codex 연결 | [진입](../design/runtime/entry.md), [수용 입력 — 「전용 시작 명령의 검증 입력」](../verification/acceptance.md) | 두 공식 설치 형태, 현재 설정 상속과 실제 읽기/수정, 원문 및 사용자 설정 보존 |
 
-11/23 전체 정리로 공식 Release의 사용자별 명령 준비와 프로젝트 Git의 wheel 기본 제외를 채택했다. `command install`은 새 팀원/새 계정의 명령만 준비하고, 프로젝트 `install`은 필요한 등록을 같은 과정에서 처리한다. `connect`는 자기 작업 사본의 WIKI 연결을 담당하며 설치/전체 복원을 반복하지 않는다.
+11월 23일 검토한 통합 설치 흐름과 [현재 관리 명령](../design/runtime/management.md)을 구분한다. 사용자 계정에 `command install`로 공통 실행 환경을 준비한다. 프로젝트의 첫 대화형 시작 또는 `init`에서 팀의 기존 하네스와 개인 연결을 확인한다.
 
-다음은 이 책임표를 [5단계 개발 준비안](workspace.md)의 저장소/브랜치/개발 단위에 연결하는 것이다. 기능별 명세와 수용 입력이 작성된 것과 제품 구현 완료는 구별한다. 상세 WIKI 복원/검증/복구/최소 PR 연계는 이후 필수 단위로 유지하며 첫 실행기만 완성했다고 배포 전체를 완료 처리하지 않는다. 기존 상세 경과는 [관측 기록 (정리 전 대응표)](../evidence/experiments/design/2026-11-23_07-38-22-wiki-reconcile.md)에 보존했다.
+[개발 공간](workspace.md)에서 두 저장소의 책임을 구분한다. 실제 사용은 [구현 이력](roadmap.md)과 해당 관측을 대조한다.
 
 ## 다음 명세와 완료 조건
 
@@ -167,4 +179,4 @@
 3. 검증의 계획/실행 구별, 원래 실패, 결과 불명, 사용자 편집/기존 자료 보존 조건이 파일별 명세에서도 유지된다.
 4. [수용 기준](../verification/acceptance.md)의 해당 사례와 명세를 대응하고, 모의 검사와 실제 Windows/AI/PR 시험의 범위를 구별한다.
 
-현재 `.codex/skills`가 이 세션에 제공되는 사실만으로 배포 사용자의 발견 경로를 확정하지 않는다. 정확한 도구 경로, hook 호출, 지원 버전은 실제 배포 조건으로 확인해야 한다. 새 중요한 선택이 생기면 해당 부분만 협의하며, 이미 채택한 프로젝트 내 설치와 Git 릴리스 + Python 방향은 다시 선택하지 않는다.
+이식 전 `.codex/skills`의 발견 결과와 현재 배포 후보가 준비하는 `.agents/skills`를 구분한다. [기존 규칙 통합](../evidence/experiments/runtime/2026-12-09-rule-integration.md)과 [실제 프로젝트 준비](../evidence/experiments/runtime/2026-12-09-harness-initialization.md)의 관측을 사용하고, 지원 조합별 실제 발견·호출은 최종 후보에서 확인한다.

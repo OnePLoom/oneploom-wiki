@@ -3,7 +3,7 @@
 - 날짜: 2026-10-27
 - 채택: 2026-10-29, 사용자 확인
 - 설계 상태: `accepted` — B의 최소 역할, 프로젝트별 연결 원칙
-- 구현 및 검증: 구현과 검증 모두 미완료
+- 구현 및 검증: [기존 문서 연결](../../evidence/experiments/knowledge/2026-12-09-document-routing.md)과 [선택한 범위의 복원](../../evidence/experiments/knowledge/2026-12-11-reconstruction-preview.md)을 확인했다. 모든 문서 역할을 프로젝트마다 생성하는 조건은 없다.
 - 상세: [모듈 경계 검토](../../design/README.md)
 
 ## 문제와 근거

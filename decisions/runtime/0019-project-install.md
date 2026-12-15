@@ -1,7 +1,7 @@
 # ADR 0019: 프로젝트가 소유하는 하네스 자산
 
 - 설계 상태: `accepted` — 2026-12-09 사용자 설치와 팀 공유 경계 보완
-- 구현 및 검증: 공통 런타임과 개인 연결은 [Windows 검증](../../evidence/experiments/runtime/2026-12-09-user-runtime.md) 완료. 전체 조건부 하네스 이식과 공식 릴리스는 후속 v1 범위다.
+- 구현 및 검증: [팀 자산의 준비](../../evidence/experiments/runtime/2026-12-09-harness-initialization.md)와 [기존 규칙의 재사용·충돌 처리](../../evidence/experiments/runtime/2026-12-09-rule-integration.md)를 확인했다. 모든 구성의 의미 호환성을 보장하지 않는다.
 
 ## 현재 결정
 

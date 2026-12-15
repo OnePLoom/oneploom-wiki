@@ -1,8 +1,8 @@
 # ADR 0014: 필수 기반과 선택 기능
 
 - 날짜: 2026-10-29
-- 설계 상태: `accepted` — 조건부 하네스와 WIKI 활용/상세 복원을 필수 기반으로 둔다. 2026-11-09 내용 구성, 범위별 복원과 단일 반영 경계, 11/11 설명/학습 확장의 첫 제공을 채택했다. 구체 파일/호출과 실행 검증은 별도다.
-- 구현 및 검증: 현행 계약, 공식 자료 읽기와 설계 사례 대조만. 새 구성, 설치, native 동작, 토큰 효과 미검증
+- 설계 상태: `accepted` — 조건부 하네스와 WIKI 활용/상세 복원을 필수 기반으로 둔다. 2026-11-09 내용 구성, 범위별 복원과 단일 반영 경계, 11/11 설명/학습 확장의 첫 제공을 채택했다. 12월 14일 [ADR 0007](../architecture/0007-release-scope.md)에서 선택 Git 자동화를 이슈·커밋·PR까지 확장했다. 실행 검증은 별도다.
+- 구현 및 검증: [조건부 실행](../../evidence/experiments/runtime/2026-12-09-harness-initialization.md), [선택한 Git 작업](../../evidence/experiments/runtime/2026-12-15_01-34-13-git-workflow.md)과 [설명 확장](../../evidence/experiments/knowledge/2026-12-11-reconstruction-preview.md)의 확인 범위를 구분한다. 필수·선택 조합의 최종 배포 검증은 남아 있다.
 - 확정 입력: 최소 역할, 프로젝트별 연결, 최초 선택과 이후 사용자 요청에 따른 기능 추가. 현재 제품 환경은 [ADR 0020](../runtime/0020-windows.md)의 Windows 우선이며 이전 WSL 기준을 대체
 - 상세 소유: [모듈의 기능 선택과 추가](../../design/module.md)
 
