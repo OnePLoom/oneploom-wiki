@@ -1,6 +1,6 @@
 # 상세 설계 안내
 
-필요한 주제에서 상세 본문으로 이동한다. 현재 정책은 관련 ADR과 함께 확인하고 과거 제안과 미실행 조건을 구분한다.
+[요구사항](../REQUIREMENTS.md)에서 기대 동작을 확인한 뒤 아래 해당 절과 연결된 결정을 읽는다. [출시 준비 점검](../development/release-readiness.md)은 구현과 검증의 차이를, [개발 순서](../development/roadmap.md)는 남은 일의 선행 조건을 설명한다. 결정 번호와 출시 항목 번호는 우선순위가 아니다.
 
 | 문서 | 위치 |
 | --- | --- |
@@ -27,4 +27,14 @@
 
 ## 주제별 읽기
 
-위 목록에서 필요한 주제의 상세 본문을 읽고 연결된 ADR과 수용 조건을 함께 확인한다.
+| 확인하려는 상황 | 먼저 볼 설계 | 함께 대조할 근거 |
+| --- | --- | --- |
+| 새 계정에서 명령을 설치한 뒤 처음 실행한다 | [명령 관리](runtime/management.md) → [프로젝트 준비](runtime/install.md) → [사용자 공통 프로그램](runtime/project-entry.md) | [팀 자산](../decisions/runtime/0019-project-install.md)과 [개인 명령](../decisions/runtime/0023-command-registration.md)의 구분 |
+| 창마다 다른 프로젝트를 열거나 경로를 바꾼다 | [목록과 이동](runtime/project-selection.md) → [연결과 인계](runtime/entry.md) | [대상 선택](../decisions/runtime/0024-project-selection.md)과 [WIKI 원본](../decisions/knowledge/0016-storage.md) |
+| 평소 대화에서 구현하거나 직접 작성한 코드를 검토한다 | [조건부 실행](architecture.md) → [원문과 변경 대조](knowledge/map.md) → [검증과 재시도](workflow/verification.md) | [문서 반영](../evidence/experiments/knowledge/2026-12-14-document-reviews.md)과 [검사 재개](../evidence/experiments/runtime/2026-12-14-verification-recovery.md) |
+| 빠진 지식을 복원하거나 보류한 답을 전달한다 | [문서별 소유](knowledge/documents.md) → [복원과 재개](knowledge/wiki.md) → [기록](workflow/records.md) | [복원 결정](../decisions/knowledge/0018-reconstruction.md)과 [실행 한계](../evidence/experiments/knowledge/2026-12-11-reconstruction-preview.md) |
+| 대화가 끊기거나 파일 반영 도중 중단됐다 | [세션 복구](workflow/recovery.md)와 [DB](workflow/storage.md)에서 중단된 동작을 먼저 구분 | [저장 결정](../decisions/workflow/0021-recovery-storage.md)과 [보존·정리](workflow/maintenance.md) |
+| 업데이트 실패 뒤 기존 작업으로 돌아간다 | [갱신과 복원](runtime/update.md) → [사용자 변경 보존](../decisions/runtime/0011-preservation.md) | [수용 입력](../verification/acceptance.md)과 이미 확인한 첫 설치의 범위 |
+| 선택한 Git 작업을 맡긴다 | [기능 선택](module.md) → [코드와 WIKI 연결](sync.md) | [원격 연계 결정](../decisions/integration/0017-work-sync.md)과 [실제·모의 구분](../evidence/experiments/runtime/2026-12-15_01-34-13-git-workflow.md) |
+
+[로컬 AI](integration/local-ai.md)와 [MCP](integration/mcp.md)는 비교·검토 자료다. 첫 배포의 기본 사용을 위해 별도 서비스를 설치할 필요는 없다.

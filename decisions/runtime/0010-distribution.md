@@ -4,7 +4,8 @@
 
 - 날짜: 2026-10-28
 - 설계 상태: `accepted` — 2026-11-11 Git 릴리스 + Python 설치와 갱신 도구 채택. 실행 배치는 ADR 0019, 보존 상세, 명령, 지원 버전은 후속 명세
-- 구현 및 검증: 제품 미구현. 11/09 C의 같은 ID, 공유 상태 버전 유지 기준 실패 관측. 11/10 B Git/Python 14개 검사와 Codex 0.167.0 app-server의 부분 연결을 관측. 11/18 Windows 로컬 설정/명시적 sandbox/합성 Git 제외를 부분 확인. 일반 CLI의 제품 실사용, 실제 AI 사용, 원격 배포는 미검증이며 앞선 중첩 sandbox 제한은 별도 보존
+- 구현 및 검증: [명령 설치와 관리](../../evidence/experiments/runtime/2026-12-08-command-management.md), [프로젝트 준비](../../evidence/experiments/runtime/2026-12-09-harness-initialization.md)를 확인했다. [갱신과 전체 복원](../../design/runtime/update.md)은 별도 검증이 필요하다.
+- 당시 관측: 11/09 C의 같은 ID, 공유 상태 버전 유지 기준 실패 관측. 11/10 B Git/Python 14개 검사와 Codex 0.167.0 app-server의 부분 연결을 관측. 11/18 Windows 로컬 설정/명시적 sandbox/합성 Git 제외를 부분 확인. 일반 CLI의 제품 실사용, 실제 AI 사용, 원격 배포는 미검증이며 앞선 중첩 sandbox 제한은 별도 보존
 - 상세: [모듈, 설치](../../design/README.md)
 
 현재 실행 배치는 **프로젝트 내 설치로 채택한 [ADR 0019](0019-project-install.md)**를 따른다. 이 ADR에서 11/09 부분 채택한 외부 공통 실행본 배치만 대체하며 설치 수단, 보존의 나머지 판단까지 폐기하지 않는다. 11/10 재검토 이유와 11/11 결정은 [배치 재검토 — 「실행 구성의 배치 재검토」](../../discussions/history/install.md)에 연결한다. 아래 날짜별 외부 실행본 설명, 시험은 당시 판단의 이력이다.

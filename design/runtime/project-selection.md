@@ -4,7 +4,7 @@
 
 ## 현재 구현 범위
 
-[첫 구현](../../evidence/experiments/runtime/2026-11-25_16-13-58-project-discovery.md)의 조회와 대상 선택에 최초 등록, 추가·제거, 시작과 재개를 연결했다. [Windows 설치본 검증](../../evidence/experiments/runtime/2026-12-15-project-catalog.md)에는 실제 실행한 명령과 모의 입력, 확인하지 않은 범위를 구분했다.
+[첫 구현](../../evidence/experiments/runtime/2026-11-25_16-13-58-project-discovery.md)의 조회와 대상 선택에 최초 등록, 추가·제거, 시작과 재개를 연결했다. [Windows 설치본 검증](../../evidence/experiments/runtime/2026-12-15-project-catalog.md)에는 실제 실행한 명령과 모의 입력, 확인하지 않은 범위를 구분했다. [같은 사본의 이동](../../evidence/experiments/runtime/2026-12-15_10-27-47-project-reconnect.md)은 등록과 연결을 함께 대조한다. [다른 WIKI로 전환](../../evidence/experiments/runtime/2026-12-15_11-25-42-wiki-switch.md)할 때에는 같은 경로라도 폴더의 동일성을 다시 확인한다.
 
 기기 명령 등록과 프로젝트 목록은 독립적이다. `command remove`는 시작 명령을, `projects remove`는 목록의 경로 한 개를 대상으로 한다. 폴더를 옮겼다면 [이동한 작업 사본의 재연결](#이동한-작업-사본의-재연결)에서 이전 등록도 함께 확인한다. 어떤 명령도 프로젝트 파일을 직접 옮기지 않는다.
 

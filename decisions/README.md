@@ -13,7 +13,7 @@
 | 부분 채택 | [0004](architecture/0004-portability.md) | 문서 역할/위치 연결은 채택. 자동 탐지, 보정과 초기화의 상세 처리 방식은 더 구체화해야 함 |
 | 도입 판단 보류 | [0006](integration/0006-local-assist.md) | 로컬 AI의 품질, 재검토/재시도를 포함한 전체 비용을 비교한 뒤 채택 여부 결정. 첫 배포 필수 기능 아님 |
 | 후속 결정으로 대체 | [0013](runtime/0013-platform-history.md) | 초기 WSL 우선안의 이력. 현재 환경은 [0020 Windows 우선](runtime/0020-windows.md) |
-| 채택 후 구현/검증 대기 | 나머지 채택 결정 | 방향은 정해졌지만 각 ADR에 적힌 제품 구현, 실제 환경 검사와 세부 계약 작업은 별도로 남음 |
+| 채택된 원칙 | 나머지 채택 결정 | 구현·검증 수준은 서로 다르다. [출시 조건과 남은 검증](../development/release-readiness.md) 및 각 결정의 근거를 확인한다. |
 
 구현 중 새로운 정책 선택이나 기존 결정의 변경이 필요하면 근거와 영향 범위를 확인해 다시 결정한다. 구현 전이라는 이유만으로 채택된 방향 전체를 `proposed`로 표시하지 않는다.
 
@@ -45,11 +45,11 @@ architecture는 구조와 이식, development는 개발 운영, integration은 �
 | 0016 | [ADR 0016: WIKI 저장과 편집](knowledge/0016-storage.md) | `accepted` |
 | 0017 | [ADR 0017: 앱과 WIKI의 작업별 버전 연결](integration/0017-work-sync.md) | `accepted` |
 | 0018 | [ADR 0018: WIKI 분석의 실행 방식](knowledge/0018-reconstruction.md) | `accepted` |
-| 0019 | [ADR 0019: 하네스 실행 구성의 프로젝트 내 설치](runtime/0019-project-install.md) | `accepted` |
+| 0019 | [ADR 0019: 프로젝트가 소유하는 하네스 자산](runtime/0019-project-install.md) | `accepted` |
 | 0020 | [ADR 0020: Windows 직접 실행 우선](runtime/0020-windows.md) | `accepted` |
 | 0021 | [ADR 0021: 복구 기록의 저장 수단](workflow/0021-recovery-storage.md) | `accepted` |
 | 0022 | [ADR 0022: WIKI 연결의 기본 진입](runtime/0022-wiki-entry.md) | `accepted` |
-| 0023 | [ADR 0023: Python 표준 규격을 이용한 기기 명령 등록](runtime/0023-command-registration.md) | `accepted` |
+| 0023 | [ADR 0023: 사용자별 표준 명령 등록](runtime/0023-command-registration.md) | `accepted` |
 | 0024 | [ADR 0024: 현재 프로젝트 우선과 실행별 프로젝트 선택](runtime/0024-project-selection.md) | `accepted` |
 | 0025 | [ADR 0025: 코드와 개발 WIKI의 MIT 라이선스](development/0025-license.md) | `accepted` |
 | 0026 | [ADR 0026: 기능별 실행 패키지와 공통 기반](architecture/0026-package-layout.md) | `accepted` |

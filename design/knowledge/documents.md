@@ -423,7 +423,7 @@ DTO의 클래스명, 내부 필드와 실제 JSON은 직렬화 설정 등에 따
 5. 로컬, 상용, 혼합 분석은 같은 내용, 보존, 읽기 계약을 사용한다. 모델에 맞춰 WIKI 깊이나 필수 검사를 낮추지 않는다. 품질과 비용의 판단은 [비교 기준 — 「품질 비교 방법」](../../discussions/knowledge/reconstruction.md)을 따른다.
 6. 여러 도메인을 거치는 흐름에서 필수 공통 계약을 찾고, 요구, 명세, 실제 직렬화, fixture의 역할과 기준점을 구별한다. 예시 한 건이나 생성 명세만으로 계약 전체, 검증 완료, 과거 합의를 확정하지 않는다.
 
-모두 미실행 조건이다. [위치 연결 — 「역할별 위치 연결」](wiki.md)과 [범위별 완료 판정](wiki.md)을 함께 검토한 뒤 실제 입력, 설치/분석/검증 설계에 연결한다.
+[문서 위치 조회](../../evidence/experiments/knowledge/2026-12-09-document-routing.md), [기존·신규 문서와 보류 항목 복원](../../evidence/experiments/knowledge/2026-12-11-reconstruction-preview.md), [일반 개발 중 변경 대조](../../evidence/experiments/knowledge/2026-12-14-document-reviews.md)는 각각 관측한 범위에서만 근거로 사용한다. 대표 규모의 여러 기능을 잇는 계약과 변경 후 누락은 [수용 기준](../../verification/acceptance.md)으로 확인한다. 로컬·혼합 분석 비교는 후속이다.
 
 ## 근거와 남은 선택
 

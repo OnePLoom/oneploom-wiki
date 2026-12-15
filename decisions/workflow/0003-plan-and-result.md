@@ -4,7 +4,7 @@
 - 설계 상태: `accepted` — 2026-11-11 B의 판정 원칙 채택
 - 채택: **B**
 - 채택 근거: 사용자가 ADR 0001, 0003의 B를 함께 선택했다. 계획과 실행 근거를 구분하고, 계획 준비, 비활성, 일부 성공을 전체 테스트 PASS로 소비하지 않는다. 정확한 상태 이름, 필드, 저장과 ADR 0002의 재사용 정책은 별도다.
-- 구현 및 검증: 후속 [기록 명세](../../design/workflow/records.md)와 [저장 후보](../../design/workflow/storage.md)를 작성하고 일부 SQL 제약을 검사했다. 제품 결과 소비/실행은 미완료이며 실제 오판 발생률은 미측정이다.
+- 구현 및 검증: [중단된 검증의 재개](../../evidence/experiments/runtime/2026-12-14-verification-recovery.md)와 [저장 책임](../../design/workflow/records.md)을 구분한다. 일반 개발의 모든 시도를 DB에 적재하지 않는다.
 
 ## 현재 문제
 

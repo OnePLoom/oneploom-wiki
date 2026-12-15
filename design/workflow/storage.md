@@ -14,11 +14,22 @@ DB 저장 기반의 존재와 기능별 적용 시점은 구분한다. v1의 설
 
 현재 `state/database.py`는 DB 식별, 실행 조건과 트랜잭션 수명을 맡는다. `state/initialization.py`는 이를 이용해 제품 SQL과 첫 작업/계획을 함께 생성한다. Windows의 새 파일 확보는 `platforms/windows/files.py`에 두며 DB 기반은 계획 저장이나 초기화 모듈을 역으로 불러오지 않는다. 현용 프로젝트 연결 조회는 `projects/store.py`가 받은 트랜잭션에서 수행하며 `projects/config.py`의 값 검사를 재사용한다. 이 조회 모듈은 실제 WIKI 확인이나 DB 초기화를 호출하지 않는다. 분리 전 `storage.py`와 `connection_store.py`의 기록은 당시 구현 위치다.
 
-최초 생성기는 `state/initialization.py`에 명시한 제품 패키지의 `state/sql/` 파일을 읽는다. [Python 표준 패키지 리소스 API](https://docs.python.org/3.13/library/importlib.resources.html)를 사용하며 현재 작업 폴더나 사용자 입력을 SQL 탐색 기준으로 삼지 않는다. 지정 파일을 모두 읽고 해독한 뒤 새 DB를 확보하므로 누락/접근/UTF-8 오류가 빈 DB를 남기지 않는다. 패키지에 SQL이 실제 포함되는지는 후속 빌드/설치 검사에서 별도로 확인한다.
+최초 생성기는 `state/initialization.py`에 명시한 제품 패키지의 `state/sql/` 파일을 읽는다. [Python 표준 패키지 리소스 API](https://docs.python.org/3.13/library/importlib.resources.html)를 사용하며 현재 작업 폴더나 사용자 입력을 SQL 탐색 기준으로 삼지 않는다. 지정 파일을 모두 읽고 해독한 뒤 새 DB를 확보하므로 누락/접근/UTF-8 오류가 빈 DB를 남기지 않는다. [개발 패키지의 설치 관측](../../evidence/experiments/runtime/2026-12-08-command-management.md)과 최종 배포본에서 자산 누락을 검사하는 조건을 구분한다.
 
 다른 기능의 기존 DB 접근은 `state.database.transaction`, 최초 생성은 `state.initialization.initialize_database`를 사용한다. `_state_path`, `_check_identity`, `_check_runtime`, `_check_request`, `_open_transaction`은 state 내부 조합용이며 일반 저장에서 앞선 확인을 건너뛰는 대체 진입점으로 사용하지 않는다. [내부 함수의 호출 경계](../../discussions/development/package-layout.md#호출%20경계와%20내부%20함수%20이름)를 따른다.
 
 파일과 책임을 나눠도 DB는 하나이며 구조, metadata와 첫 작업/계획은 같은 트랜잭션에서 저장한다. 파일 보호의 공유 범위, 기존 DB의 조회/쓰기와 실패/중단 계약도 유지한다. [DB 책임 분리 검증](../../evidence/experiments/recovery/2026-12-01_08-16-18-state-boundary.md)에서 기존 301개를 포함한 Windows 전체 304개와 SQL 정의 보존을 확인했다. 실제 CLI 연결 저장이나 이전/복구 전체의 완료는 아니다.
+
+생성 순서와 포함 여부는 코드 저장소의 [최초 생성기](https://github.com/OnePLoom/oneploom/blob/main/oneploom/state/initialization.py)와 [기능별 SQL](https://github.com/OnePLoom/oneploom/tree/main/oneploom/state/sql)이 소유한다. 역할별로 파일을 나누되 작업 사본마다 운영 DB 하나를 쓴다.
+
+| 찾아볼 대상 | 확인할 SQL |
+| --- | --- |
+| 공통 작업·계획·실행과 승인 근거 | `schema.sql`, `plan_decisions.sql` |
+| 연결, 최초 인계 정리와 유실 사본 복구 | `connection.sql`, `handoff_cleanup.sql`, `repair.sql` |
+| 명령 등록, 기존 파일 편집과 하네스 준비 | `registration.sql`, `file_edits.sql`, `harness.sql` |
+| 복원 진행과 일반 개발의 검토 기준 | `reconstruction.sql`, `document_reviews.sql` |
+
+2026-12-15에 [코드 9edb6ec](https://github.com/OnePLoom/oneploom/tree/9edb6ec97f6f46974fe66307cc91788c689bfa5a/oneploom/state)에서 생성기가 읽는 SQL 10개를 순서대로 빈 메모리 DB에 적용했다. 사용자 테이블 53개를 확인했고 외래 키 위반이 없었으며 무결성 검사가 통과했다. 이 수치는 해당 시점의 대조 결과다. 다른 버전의 DB를 열 수 있는지는 테이블 수로 판단하지 않는다. Windows 파일 보호나 중단 복구의 실행 결과는 별도 근거를 따른다.
 
 ### Windows DB와 journal 경로
 
@@ -261,7 +272,7 @@ DB 잠금 대기는 실제 AI/검사 명령의 실행 제한이 아니다. BUSY�
 
 `state.initialization.initialize_database(path, db_id, task, prepare=None)`는 허용된 새 상태 위치를 입력받는 내부 함수다. Python/SQLite, 입력과 배포 SQL 읽기를 먼저 확인하고 파일을 확보한 뒤, 공통 트랜잭션 안에서 구조와 metadata, 첫 tasks/plans를 저장한다. 기존 DB 조회/쓰기와 같은 외래키, DELETE/EXTRA와 명시적 COMMIT/ROLLBACK/close 계약을 재사용한다. 외래키를 검사하고 COMMIT한 뒤 같은 DB에 재연결해 첫 기록을 대조한다.
 
-현재 제품 구조는 연결 관측을 포함한 33개 테이블이며 `SCHEMA_VERSION`은 2다. 과거 초기화 실험의 32개/형식1은 당시 입력이다. 내부 형식 번호는 릴리스 태그와 다르다. 생성 SQL을 기존 사용자 DB에 실행하거나 누락 테이블만 자동 보충하지 않는다. 형식 이전은 별도의 백업/검증 경로가 필요하다.
+연결 관측을 추가하던 개발 단계의 33개 테이블과 형식 2, 그 전 실험의 32개 테이블과 형식 1은 당시 입력이다. 현행 형식은 [DB 코드](https://github.com/OnePLoom/oneploom/blob/main/oneploom/state/database.py)의 `SCHEMA_VERSION`과 이 문서의 첫 배포 기준을 따른다. 기존 DB에 생성 SQL을 실행하거나 누락 테이블만 자동 보충하지 않는다. 배포 후 형식 이전은 별도 백업과 복원 검증이 필요하다.
 
 `plans.models.TaskPlan`은 작업/계획 식별자, 대상과 원래 요청, 계획 이유/문맥/상세를 받는다. `plans.validation`이 입력을 검사하고 `plans.store.task_record`가 DB 저장과 재전달 대조에 쓰는 행을 만든다. 자료형 자체가 검증/저장 구현을 불러오지 않는다. `prepare_task`는 같은 트랜잭션에서 작업과 change 계획 초안을 저장한다. 같은 식별자/내용의 재전달은 기존 생성 시각과 현재 참조, 승인/취소를 그대로 유지한다. 다른 내용/소유 또는 일부 기록만 있으면 `task_conflict`로 거부한다.
 
@@ -300,7 +311,7 @@ DDL 또는 첫 기록 저장 중 오류는 같은 트랜잭션에서 취소한�
 - 외래키 활성화를 재조회한다. 쓰기 연결은 기존 DELETE 방식을 확인하고 EXTRA를 설정/재조회한다. 다른 journal 방식을 자동 변환하지 않는다.
 - 조회는 `BEGIN`, 쓰기는 `BEGIN IMMEDIATE`로 시작하고 같은 트랜잭션에서 metadata 한 행의 DB 식별/형식을 확인한다. 그 뒤 호출자의 SQL을 처리하고 명시적 `COMMIT` 또는 `ROLLBACK`, 연결 종료를 수행한다.
 - 잠금 대기는 현재 구현에서 0초다. 다른 작업의 잠금을 즉시 알리고 명령 내부에서 반복하지 않는다. 자동 재시도나 최적 대기 시간은 아직 정하지 않았다. 이 값은 SQLite 잠금에만 적용하며 AI/호스트 실행 시간 제한이 아니다.
-- commit이나 연결 종료 실패는 같은 작업 식별자로 실제 기록을 확인하도록 안내한다. 오류 응답만 보고 파일 작업이나 저장을 다시 실행하지 않는다. 그 조회/재개 소비자는 아직 구현 전이다.
+- 커밋이나 연결 종료 실패 시 오류 응답만 보고 파일 작업이나 저장을 반복하지 않는다. 해당 작업 식별자로 실제 기록과 대상 상태를 대조한다. [연결 재개](../runtime/project-entry.md)와 [문서 복원 재개](../knowledge/wiki.md)는 각각의 저장 경계를 따르며, 모든 개발 작업의 자동 재실행으로 확대하지 않는다.
 
 호출 본문에는 내부 코드의 바인딩된 SQL만 두고 사용자 대기, AI 호출, 파일 변경, ATTACH와 별도의 트랜잭션 제어를 넣지 않는다. 이 연결은 외부 사용자가 SQL을 자유롭게 실행하는 API나 악성 DB에 대한 보안 경계가 아니다. metadata 일치만으로 프로젝트 소유, 전체 스키마의 정상성, 작업 승인이나 Windows 경로 교체 경쟁까지 증명하지 않는다. 보호된 상태 루트와 실제 파일 소유를 확인하는 상위 절차를 연결해야 한다.
 
