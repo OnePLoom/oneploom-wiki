@@ -2,7 +2,7 @@
 
 - 날짜: 2026-10-28
 - 설계 상태: `accepted` — 2026-11-11 기본 보존/복구 원칙 채택. 11/16 업데이트 재시도 또는 이전 구성 사용 선택 추가 채택.
-- 구현 및 검증: [최초 설치](../../design/runtime/install.md#구성별-검증-상태)와 [설치한 하네스의 갱신·복원](../../evidence/experiments/runtime/2026-12-15_16-02-16-project-update.md)에서 사용자 변경 보존과 중단 후 재개를 확인했다. [프로젝트 해제](../../evidence/experiments/runtime/2026-12-15_23-05-47-project-detach.md)에서도 보존과 복원을 확인했다. 추가 파일 경합 등 남은 조건은 [출시 준비](../../development/release-readiness.md)에서 추적한다.
+- 구현 및 검증: [최초 설치](../../design/runtime/install.md#구성별-검증-상태)와 [설치한 하네스의 갱신·복원](../../evidence/experiments/runtime/2026-12-15_16-02-16-project-update.md)에서 사용자 변경 보존과 중단 후 재개를 확인했다. [프로젝트 해제](../../evidence/experiments/runtime/2026-12-15_23-05-47-project-detach.md)에서도 보존과 복원을 확인했다. [저장 중 하드 링크 검증](../../evidence/experiments/recovery/2026-12-16_00-32-52-file-preservation.md)에서는 확인한 본문만 복원했다. 경합의 한계와 남은 조건은 [출시 준비](../../development/release-readiness.md)에서 추적한다.
 - 사용자 확정 조건: 처음부터 쌓인 WIKI, ADR를 도입 과정에서 비의도적으로 변경, 유실하지 않는다.
 
 11/12 보강: 필요한 준비물을 안내하고 중단한 뒤 사용자가 조치, 재실행하면 [같은 계획의 유효한 완료부터 이어간다 — 「의존성 준비와 설치 재개」](../../design/runtime/install.md). 이는 기존 독립 완료 보존의 구체화다. 입력/산출물 변경이나 불확실한 효과를 무시하는 생략, 전체 자동 롤백, 실패한 검사의 PASS 전환은 허용하지 않는다.
