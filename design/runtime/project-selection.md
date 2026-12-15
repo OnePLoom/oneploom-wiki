@@ -101,7 +101,7 @@ oneploom projects remove --project PATH [--json]
 | 프로젝트와 WIKI를 각각 옮긴 경우 | 새 프로젝트 루트에서 `oneploom projects reconnect --project . --wiki PATH`로 같은 WIKI의 새 위치를 지정한다. 상대 입력은 새 프로젝트를 기준으로 한다. |
 | 복사본, 새 clone, 다른 볼륨이나 폴더 교체로 식별이 달라진 경우 | 원래 기록을 보존한다. 새로운 작업 사본은 개인 상태를 복사하지 않은 Git 폴더에서 별도로 준비한다. |
 
-Git 루트와 [작업 폴더 및 인계 기록](../workflow/storage.md#위치-변경의-저장)을 대조한다. 내부와 외부 사이의 전환, 다른 WIKI 선택, Git 작업 트리의 복구 및 Codex 세션 경로 이전은 수행하지 않는다. [Git에서 직접 옮긴 worktree를 복구하는 절차](https://git-scm.com/docs/git-worktree)는 Git 연결 자체가 깨진 경우에 해당한다.
+Git 루트와 [작업 폴더 및 인계 기록](../workflow/storage.md#위치-변경의-저장)을 대조한다. 이동 확인은 기존 WIKI를 유지한다. 다른 WIKI 선택이나 내부·외부 전환은 [연결 변경](project-entry.md#wiki-변경과-기존-기록)에서 처리한다. Git 작업 트리 복구와 Codex 세션 경로 이전은 수행하지 않는다. [Git에서 직접 옮긴 worktree를 복구하는 절차](https://git-scm.com/docs/git-worktree)는 Git 연결 자체가 깨진 경우에 해당한다.
 
 `--preview`와 단독 `--json`은 쓰지 않는다. 대화 도구에서는 `--prepare --json`으로 같은 비교와 `plan_ref`를 받고 실제 승인 후에만 `--apply --input - --json`으로 `plan_ref`, `decision` 값 `approved`와 `evidence`의 `channel` 및 `response`를 전달한다. 응답 근거에는 짧은 확인만 담는다. 확인을 기다리는 동안 DB 잠금을 유지하거나 원래 위치의 계획을 적용하지 않는다. 대상이 바뀌면 다시 준비한다.
 
