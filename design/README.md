@@ -34,7 +34,7 @@
 | 평소 대화에서 구현하거나 직접 작성한 코드를 검토한다 | [조건부 실행](architecture.md) → [원문과 변경 대조](knowledge/map.md) → [검증과 재시도](workflow/verification.md) | [문서 반영](../evidence/experiments/knowledge/2026-12-14-document-reviews.md)과 [검사 재개](../evidence/experiments/runtime/2026-12-14-verification-recovery.md) |
 | 빠진 지식을 복원하거나 보류한 답을 전달한다 | [문서별 소유](knowledge/documents.md) → [복원과 재개](knowledge/wiki.md) → [기록](workflow/records.md) | [복원 결정](../decisions/knowledge/0018-reconstruction.md)과 [실행 한계](../evidence/experiments/knowledge/2026-12-11-reconstruction-preview.md) |
 | 대화가 끊기거나 파일 반영 도중 중단됐다 | [세션 복구](workflow/recovery.md)와 [DB](workflow/storage.md)에서 중단된 동작을 먼저 구분 | [저장 결정](../decisions/workflow/0021-recovery-storage.md)과 [보존·정리](workflow/maintenance.md) |
-| 업데이트 실패 뒤 기존 작업으로 돌아간다 | [갱신과 복원](runtime/update.md) → [사용자 변경 보존](../decisions/runtime/0011-preservation.md) | [수용 입력](../verification/acceptance.md)과 이미 확인한 첫 설치의 범위 |
+| 업데이트 실패 뒤 기존 작업으로 돌아간다 | [갱신과 복원](runtime/update.md) → [사용자 변경 보존](../decisions/runtime/0011-preservation.md) | [수용 입력](../verification/acceptance.md)과 [갱신 및 전체 복원 관측](../evidence/experiments/runtime/2026-12-15_16-02-16-project-update.md) |
 | 선택한 Git 작업을 맡긴다 | [기능 선택](module.md) → [코드와 WIKI 연결](sync.md) | [원격 연계 결정](../decisions/integration/0017-work-sync.md)과 [실제·모의 구분](../evidence/experiments/runtime/2026-12-15_01-34-13-git-workflow.md) |
 
 [로컬 AI](integration/local-ai.md)와 [MCP](integration/mcp.md)는 비교·검토 자료다. 첫 배포의 기본 사용을 위해 별도 서비스를 설치할 필요는 없다.
