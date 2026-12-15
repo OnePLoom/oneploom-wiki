@@ -8,7 +8,7 @@
 
 | 기능 | 현재 근거 | 남은 경계 |
 | --- | --- | --- |
-| 사용자별 프로젝트 등록과 선택 | [최초 등록, 목록 관리와 두 실행의 독립성](../evidence/experiments/runtime/2026-12-15-project-catalog.md) | 작업 사본의 이동과 재연결, 최종 지원 환경별 확인 |
+| 사용자별 프로젝트 등록과 선택 | [최초 등록, 목록 관리와 두 실행의 독립성](../evidence/experiments/runtime/2026-12-15-project-catalog.md), [이동 후 재연결](../evidence/experiments/runtime/2026-12-15_10-27-47-project-reconnect.md) | 최종 지원 환경별 확인 |
 | 내부/외부 WIKI 연결 | [외부 연결](../evidence/experiments/runtime/2026-12-06_05-56-52-connection-command.md), [내부 첫 준비](../evidence/experiments/runtime/2026-12-06_07-13-00-internal-wiki-setup.md) | 내부/외부 방식 전환과 전체 설치기는 별도 기능 |
 | 최초 기록 인계와 재개 | [전체 인계](../evidence/experiments/recovery/2026-12-06_05-39-07-handoff-execution.md) | 사용자 파일의 모든 보안 속성 보존이나 전체 설치 완료를 뜻하지 않음 |
 | Codex 발견/시작/재개 인계 | [실행 검증](../evidence/experiments/runtime/2026-12-06_06-19-12-codex-launch.md) | [현재 설정 상속](../evidence/experiments/runtime/2026-12-06_08-03-10-codex-settings.md)과 [실제 읽기/수정/재개](../evidence/experiments/runtime/2026-12-06_09-03-24-wiki-user-flow.md) 확인. 전체 설치기/다른 환경은 별도 |
