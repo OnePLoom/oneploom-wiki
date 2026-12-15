@@ -21,10 +21,10 @@ Git 릴리스의 관리 도구 진입 파일을 `oneploom.py`로 명세한다. �
 py -3 "<배포 폴더>\oneploom.py" command install [--preview [--json]]
 py -3 "<배포 폴더>\oneploom.py" command repair [--preview [--json]]
 py -3 "<배포 폴더>\oneploom.py" command remove [--preview [--json]]
-py -3 "<배포 폴더>\oneploom.py" update --project <프로젝트경로> [--check] [--retry | --restore]
+py -3 "<배포 폴더>\oneploom.py" update [--project PATH] [--check] [--retry | --restore]
 ```
 
-`py -3`은 Windows의 실행 예다. 지원 Python과 실제 선택을 먼저 확인한다. 관리 도구의 위치와 새 셸의 명령 등록을 구분한다. 프로젝트 대상은 등록한 명령에서 [선택 규칙](project-selection.md)을 따른다.
+`py -3`은 Windows의 실행 예다. 지원 Python과 실제 선택을 먼저 확인한다. 등록한 시작 명령은 [프로젝트 선택 규칙](project-selection.md)을 따른다. 외부 관리 도구의 [하네스 갱신](update.md#버전-확인과-실행-도구)은 명시한 경로나 명령을 실행한 폴더에서만 대상을 찾는다.
 
 관리 도구의 무인자 실행은 도움말만 표시한다. `--help`, `--version`도 도움/배포본 정보만 반환하고 프로젝트, WIKI, DB, 권한 변경이나 AI 호출을 시작하지 않는다. 오타, 축약 옵션, 중복 대상과 미지원 명령을 추정 실행하지 않는다. 하위 명령 뒤의 옵션 배치와 오류 안내는 [기존 명령 규약 — 「명령과 설정의 표준 적용」](entry.md)을 사용한다.
 
