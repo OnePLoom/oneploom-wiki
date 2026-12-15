@@ -236,7 +236,7 @@ DB와 active, 산출물, 적용 전 사본은 아래 [복구 자료의 대응](r
 
 [SQLite Backup API](https://www.sqlite.org/backup.html)와 [Python backup](https://docs.python.org/3.13/library/sqlite3.html#sqlite3.Connection.backup)은 일관된 DB 사본을 만드는 수단이다. 외부 파일의 같은 시점 사본까지 만들지는 않으며, SQLite는 [실행 중 파일을 임의 복사/교체하거나 journal을 잘못 대응시키는 경우](https://www.sqlite.org/howtocorrupt.html#_backup_or_restore_while_a_transaction_is_active)의 손상 위험을 설명한다. 따라서 DB 파일 하나를 복사한 뒤 백업 완료로 표시하는 방식을 쓰지 않는다.
 
-권장 처리 초안은 다음과 같다. [파일별 명세 — 「파일 구성과 보장 범위」](maintenance.md)에 백업 묶음, 완성 목록과 후보 전환을 연결했다. 정확한 저장 필드와 Windows 전환 수단은 후속 검증 대상이다.
+[프로젝트 백업과 별도 복원 검사](maintenance.md#프로젝트-복구-자료의-백업과-복원-검사)는 현재 작업 사본의 등록 기록을 사용한다. 아래 절차 중 현용 DB 교체와 저장 형식 전환에는 별도의 확인이 필요하다. 백업 검사에 성공해도 현재 작업을 되돌릴 권한이 생기지 않는다.
 
 1. **범위와 경계 확인:** 백업 대상 작업과 그 복구에 필요한 기록, active, 참조 자료를 정한다. 새 반영/기록을 잠시 멈출 수 있는 경계에서 같은 기준을 확보한다. 긴 AI 실행 중 쓰이는 로그를 완성된 결과처럼 복사하지 않는다.
 2. **사본 준비:** 기존 유효 백업을 유지한 채 별도 후보에 DB 사본과 필요한 파일을 담는다. 대상, 계획 기준, 자료 목록/내용 대응, 미해결 실행을 함께 확인할 정보를 남긴다. 이 정보는 백업의 설명이며 두 번째 수정 가능한 실행 원본이 아니다.
