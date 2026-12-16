@@ -2,12 +2,12 @@
 
 ## 현재 위치
 
-첫 배포를 준비하고 있다. 개발본에서 [기존 훅의 누락과 중복을 보완했다](../evidence/experiments/runtime/2026-12-16_12-59-25-harness-conflicts.md). 신뢰한 프로젝트에서 Codex 대화 재개와 WIKI 저장을 확인했다. 실제 계정의 대화 화면과 압축 후 중복 작업 여부는 출시 전에 검증한다. [첫 WIKI 연결](../evidence/experiments/runtime/2026-12-16_19-57-46-wiki-location.md)에서 위치 제안과 승인 후 생성, 중단 뒤 재개를 확인했다. **다음 구현은 팀이 쓰는 포맷터로 이번에 바꾼 코드만 정렬하는 작업이다.** [남은 작업](#다음-구현-단위)과 [출시 조건](release-readiness.md)의 번호는 서로 다르다.
+첫 배포를 준비하고 있다. 개발본에서 [기존 훅의 누락과 중복을 보완했다](../evidence/experiments/runtime/2026-12-16_12-59-25-harness-conflicts.md). 신뢰한 프로젝트에서 Codex 대화 재개와 WIKI 저장을 확인했다. 실제 계정의 대화 화면과 압축 후 중복 작업 여부는 출시 전에 검증한다. [첫 WIKI 연결](../evidence/experiments/runtime/2026-12-16_19-57-46-wiki-location.md)에서 위치 제안과 승인 후 생성, 중단 뒤 재개를 확인했다. 일반 대화에서는 [팀 포맷터로 변경한 파일 전체를 정렬하는 과정](../evidence/experiments/runtime/2026-12-16_23-01-53-format-changes.md)을 확인했다. **다음 구현은 사용자가 읽는 안내와 작업 기록을 다듬는 일이다.** [남은 작업](#다음-구현-단위)과 [출시 조건](release-readiness.md)의 번호는 서로 다르다.
 
 | 이미 연결한 흐름 | 구현과 확인 범위 |
 | --- | --- |
 | 명령과 설치 | [프로젝트 발견](https://github.com/OnePLoom/oneploom/issues/1), [연결과 시작](https://github.com/OnePLoom/oneploom/issues/8), [사용자 명령](https://github.com/OnePLoom/oneploom/issues/11), [프로젝트 준비](https://github.com/OnePLoom/oneploom/issues/13), [진행 표시와 임시 자료 정리](https://github.com/OnePLoom/oneploom/issues/17) |
-| 복원과 일상 개발 | [요구와 상세 문서의 복원](https://github.com/OnePLoom/oneploom/issues/19), [수동·대화형 변경의 WIKI 대조](https://github.com/OnePLoom/oneploom/issues/23), [테스트 보강과 재개](https://github.com/OnePLoom/oneploom/issues/25) |
+| 복원과 일상 개발 | [요구와 상세 문서의 복원](https://github.com/OnePLoom/oneploom/issues/19), [수동·대화형 변경의 WIKI 대조](https://github.com/OnePLoom/oneploom/issues/23), [테스트 보강과 재개](https://github.com/OnePLoom/oneploom/issues/25), [팀 포맷터 적용](https://github.com/OnePLoom/oneploom/issues/62) |
 | 선택 Git 작업 | [PR 연계](https://github.com/OnePLoom/oneploom/issues/27), [이슈·커밋·PR과 기존 Project](https://github.com/OnePLoom/oneploom/issues/29), [게시 전 보호와 중단 뒤 대조](https://github.com/OnePLoom/oneploom/issues/33) |
 | 작업 사본 | [목록 등록과 선택](https://github.com/OnePLoom/oneploom/issues/36), [이동 후 재연결](https://github.com/OnePLoom/oneploom/issues/38), [WIKI 변경과 기록 분리](https://github.com/OnePLoom/oneploom/issues/40), [열린 대화에서 등록·변경](https://github.com/OnePLoom/oneploom/issues/44) |
 | 설치 후 관리 | [프로젝트 갱신·복원](https://github.com/OnePLoom/oneploom/issues/46), [공식 배포본 설치와 계정 갱신](https://github.com/OnePLoom/oneploom/issues/48), [하네스 해제·재적용](https://github.com/OnePLoom/oneploom/issues/50), [저장 중 원본 보호](https://github.com/OnePLoom/oneploom/issues/52) |
@@ -89,10 +89,9 @@
 
 | 순서 | 남은 일 | 끝났다고 판단할 근거 |
 | --- | --- | --- |
-| 1. 평소 개발에서 코드 정렬 | V1-06. [프로젝트의 기존 포맷터](../design/workflow/verification.md#기존-포맷터로-변경한-코드-정렬) 재사용 | 구현 마무리에 안전하게 분리할 수 있는 변경만 정렬한다. 팀 기준, 사용자 편집과 부분 스테이징이 유지된다. |
-| 2. 읽기 쉬운 작업 안내 | V1-06·09b·10. [공통 지침 한 곳](../design/architecture.md#사람이-읽는-안내와-작업-기록)과 기존 양식의 연동 | 대화와 Git 작업에서 사용자가 바꾼 규칙을 지킨다. 기여자용 양식 확인은 별도로 진행한다. |
-| 3. 실제 사용 흐름 연결 | V1-01·02·04~09b. 새 팀원과 기존 사용자의 설치·개발·복원·갱신·해제, 선택 기능과 정리 확인 | 내부·외부 WIKI, 이동·전환, 직접 작성과 대화형 변경, [같은 이벤트의 팀 훅과 복구 훅](../verification/acceptance.md#기존-하네스와의-공존), 자동 압축·재개, 권한 제한과 중단, 상세 복원과 원격 연계를 확인한다. 복구 중 필요한 자료가 남아 있어야 한다. |
-| 4. 배포 후보 고정과 최종 확인 | V1-01·03·10. 실제 자산과 고지, 지원표, 설치·버전 안내, README와 기여 안내 마무리 | 깨끗한 Windows에서 실제 배포 절차를 따른다. 같은 배포본으로 외부 도구 갱신 전후를 비교한다. 보안 검사, 대표 사용 비용과 실패 시 다음 행동을 확인한다. |
+| 1. 읽기 쉬운 작업 안내 | V1-06·09b·10. [공통 지침 한 곳](../design/architecture.md#사람이-읽는-안내와-작업-기록)과 기존 양식의 연동 | 대화와 Git 작업에서 사용자가 바꾼 규칙을 지킨다. 기여자용 양식 확인은 별도로 진행한다. |
+| 2. 실제 사용 흐름 연결 | V1-01·02·04~09b. 새 팀원과 기존 사용자의 설치·개발·복원·갱신·해제, 선택 기능과 정리 확인 | 내부·외부 WIKI, 이동·전환, 직접 작성과 대화형 변경, [같은 이벤트의 팀 훅과 복구 훅](../verification/acceptance.md#기존-하네스와의-공존), 자동 압축·재개, 권한 제한과 중단, 상세 복원과 원격 연계를 확인한다. 복구 중 필요한 자료가 남아 있어야 한다. |
+| 3. 배포 후보 고정과 최종 확인 | V1-01·03·10. 실제 자산과 고지, 지원표, 설치·버전 안내, README와 기여 안내 마무리 | 깨끗한 Windows에서 실제 배포 절차를 따른다. 같은 배포본으로 외부 도구 갱신 전후를 비교한다. 보안 검사, 대표 사용 비용과 실패 시 다음 행동을 확인한다. |
 
 앞 단계에서 실패하면 그 입력과 영향을 받은 경로부터 해결한다. 명령 설치·정리나 별도 사본 검사만으로 사용자 편집을 보존하는 전체 업데이트를 통과 처리하지 않는다. [출시 준비 점검](release-readiness.md)이 항목별 판정의 원본이다.
 
