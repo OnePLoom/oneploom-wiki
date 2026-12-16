@@ -29,6 +29,19 @@
 
 계정 갱신과 현재 프로젝트 적용은 별도로 끝난다. 현재 사본의 갱신이 보류되거나 거절되어도 확인을 마친 계정 등록과 다른 프로젝트는 그대로 둔다. 하네스가 중단됐으면 현재 프로젝트에서 `oneploom update --retry` 또는 `oneploom update --restore`를 사용한다. 프로젝트에 기록된 같은 배포본을 찾아 하네스만 재시도하거나 직전 상태로 복원한다. 원격에서 찾을 수 없다면 당시에 썼던 ZIP으로 진행한다. 평소 시작·재개·연결은 릴리스를 조회하지 않는다.
 
+### 설치 위치와 실행 중인 버전
+
+공식 설치 명령과 직접 받은 ZIP의 `command install`은 같은 계정에 시작 명령을 등록한다. ZIP을 푼 위치는 프로그램의 설치 위치를 정하지 않는다.
+
+| 확인하려는 대상 | 확인 방법 |
+| --- | --- |
+| 계정의 시작 명령 | [Windows 사용자 프로그램 폴더](https://learn.microsoft.com/en-us/windows/win32/shell/knownfolderid)의 `OnepLoom\bin\oneploom.exe`. `FOLDERID_UserProgramFiles`의 기본값은 `%LOCALAPPDATA%\Programs`다. 실제 등록한 경로를 설치 결과에 표시한다. |
+| 등록된 프로젝트 목록과 프로젝트별 상태 | 기본 목록은 `%LOCALAPPDATA%\OnepLoom\projects.json`, 각 작업 사본의 DB는 `.oneploom/state/state.db`다. 프로그램 교체와 구분한다. |
+| 터미널이 실행한 명령의 버전 | `oneploom --version` |
+| 압축을 푼 배포본의 버전 | 해당 폴더에서 `py -3 -B .\oneploom.py --version` |
+
+두 버전 조회는 해당 실행본의 버전만 표시한다. 프로젝트 선택, WIKI·DB 준비나 AI 호출, 네트워크 조회가 필요 없다. 최신 호환 버전을 찾는 `oneploom update --check`와 현재 프로젝트에 적용한 하네스의 버전은 별도로 확인한다.
+
 ## 진입과 사용자가 할 일
 
 Git 릴리스의 관리 도구 진입 파일을 `oneploom.py`로 명세한다. 내려받은 배포 폴더에 두고 절대 경로로 호출하며 이 파일 자체를 PATH에 올리지 않는다. 평소의 `oneploom`은 이미 등록한 시작 명령이고, 인자 없이 `start`를 수행한다. 설치기와 시작 명령이 이름 일부를 공유해도 무인자 동작을 합치지 않는다.
@@ -128,7 +141,7 @@ oneploom.py command remove --apply --input FILE|- [--json]
 | 입력 | 의미 |
 | --- | --- |
 | `project_root` | 대상 경로. CLI의 `--project`와 같은 역할. 둘 다 없으면 기존 현재 위치 규칙을 따름 |
-| `wiki_root` | 외부 WIKI의 확인할 로컬 위치. 내부/저장 연결로 해결되면 재입력 불필요. 미해결 상태를 빈 경로로 대신하지 않음 |
+| `wiki_root` | 내부 또는 외부 WIKI로 확인할 위치. 기존 연결은 재사용한다. [첫 연결](project-entry.md#첫-wiki의-경로와-폴더-생성)에서 미지정이나 빈 값을 새 폴더 생성 동의로 해석하지 않는다. |
 | `features` | 릴리스가 제공하는 선택 기능 ID의 목록. 필수 기능은 자동 포함. 명시한 빈 목록은 선택 확장 없음이며 미지원/중복 ID를 거부 |
 | `register_command` | 기기 명령 등록의 boolean 선택. 유효한 기존 등록은 재사용. false를 기존 명령 제거 요청으로 해석하지 않음 |
 
