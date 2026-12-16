@@ -2,7 +2,7 @@
 
 ## 현재 위치
 
-첫 배포를 준비하고 있다. 개발본에는 설치부터 프로젝트 갱신·해제와 복구 자료 정리까지 들어갔다. **다음 작업은 사용자가 편집한 지침·스킬·훅·설정을 설치 전후에 지키는 일이다.** 그 뒤 [첫 WIKI 연결과 일상 개발](#다음-구현-단위)을 보완한다. [출시 조건](release-readiness.md)의 번호는 작업 순서와 별개다.
+첫 배포를 준비하고 있다. 개발본에서 [기존 훅의 누락과 중복을 보완했다](../evidence/experiments/runtime/2026-12-16_12-59-25-harness-conflicts.md). 사용자가 신뢰를 승인한 뒤 실제 대화에서 몇 번 실행되는지는 별도로 확인한다. **다음 구현은 처음 연결할 WIKI의 위치 제안과 폴더 생성이다.** [남은 작업](#다음-구현-단위)과 [출시 조건](release-readiness.md)의 번호는 서로 다르다.
 
 | 이미 연결한 흐름 | 구현과 확인 범위 |
 | --- | --- |
@@ -11,6 +11,7 @@
 | 선택 Git 작업 | [PR 연계](https://github.com/OnePLoom/oneploom/issues/27), [이슈·커밋·PR과 기존 Project](https://github.com/OnePLoom/oneploom/issues/29), [게시 전 보호와 중단 뒤 대조](https://github.com/OnePLoom/oneploom/issues/33) |
 | 작업 사본 | [목록 등록과 선택](https://github.com/OnePLoom/oneploom/issues/36), [이동 후 재연결](https://github.com/OnePLoom/oneploom/issues/38), [WIKI 변경과 기록 분리](https://github.com/OnePLoom/oneploom/issues/40), [열린 대화에서 등록·변경](https://github.com/OnePLoom/oneploom/issues/44) |
 | 설치 후 관리 | [프로젝트 갱신·복원](https://github.com/OnePLoom/oneploom/issues/46), [공식 배포본 설치와 계정 갱신](https://github.com/OnePLoom/oneploom/issues/48), [하네스 해제·재적용](https://github.com/OnePLoom/oneploom/issues/50), [저장 중 원본 보호](https://github.com/OnePLoom/oneploom/issues/52) |
+| 기존 하네스 | [사용자 편집과 세션 복구의 공존](https://github.com/OnePLoom/oneploom/issues/58). 설치·갱신·해제와 별도 WIKI 분석의 조건을 구분한다. |
 | 복구 자료 | [요청한 백업과 복원 확인](https://github.com/OnePLoom/oneploom/issues/42), [등록 백업의 선택 정리](https://github.com/OnePLoom/oneploom/issues/54), [저장 후 자동 정리와 과거 사본 보호](https://github.com/OnePLoom/oneploom/issues/56) |
 | 개발 저장소 운영 | [변경별 검사와 시간 분산](ci.md), [기여자 공통 절차](https://github.com/OnePLoom/oneploom/issues/31), [검증 기록의 보존](https://github.com/OnePLoom/oneploom-wiki/pull/11). 배포 기능의 실행 증거와 구분한다. |
 
@@ -88,12 +89,11 @@
 
 | 순서 | 남은 일 | 끝났다고 판단할 근거 |
 | --- | --- | --- |
-| 1. 기존 하네스와 함께 사용 | V1-02·06·07·08. [기존 편집과 훅을 보존](../design/runtime/install.md#기존-지침과-훅을-함께-쓰는-기준)하고 별도 WIKI 분석에 미치는 영향 확인 | 설치·갱신·해제 뒤 사용자 작업이 유지된다. 필요한 복구가 각 상황에서 한 번씩 실행되고 정책을 우회하지 않는다. |
-| 2. 첫 WIKI 연결 | V1-01·04. [첫 위치 제안과 승인한 폴더 생성](../design/runtime/project-entry.md#첫-wiki의-경로와-폴더-생성)을 터미널과 대화에 적용 | 기존 WIKI를 찾지 못한 경우와 처음 만드는 경우를 구분한다. 취소·중단 후에도 다른 위치를 연결하지 않는다. |
-| 3. 평소 개발에서 코드 정렬 | V1-06. [프로젝트의 기존 포맷터](../design/workflow/verification.md#기존-포맷터로-변경한-코드-정렬) 재사용 | 구현 마무리에 안전하게 분리할 수 있는 변경만 정렬한다. 팀 기준, 사용자 편집과 부분 스테이징이 유지된다. |
-| 4. 읽기 쉬운 작업 안내 | V1-06·09b·10. [공통 지침 한 곳](../design/architecture.md#사람이-읽는-안내와-작업-기록)과 기존 양식의 연동 | 대화와 Git 작업에서 사용자가 바꾼 규칙을 지킨다. 기여자용 양식 확인은 별도로 진행한다. |
-| 5. 실제 사용 흐름 연결 | V1-01·02·04~09b. 새 팀원과 기존 사용자의 설치·개발·복원·갱신·해제, 선택 기능과 정리 확인 | 내부·외부 WIKI, 이동·전환, 직접 작성과 대화형 변경, 자동 압축·재개, 권한 제한과 중단, 상세 복원과 원격 연계를 확인한다. 복구 중 필요한 자료가 남아 있어야 한다. |
-| 6. 배포 후보 고정과 최종 확인 | V1-01·03·10. 실제 자산과 고지, 지원표, 설치·버전 안내, README와 기여 안내 마무리 | 깨끗한 Windows에서 실제 배포 절차를 따른다. 같은 배포본으로 외부 도구 갱신 전후를 비교한다. 보안 검사, 대표 사용 비용과 실패 시 다음 행동을 확인한다. |
+| 1. 첫 WIKI 연결 | V1-01·04. [첫 위치 제안과 승인한 폴더 생성](../design/runtime/project-entry.md#첫-wiki의-경로와-폴더-생성)을 터미널과 대화에 적용 | 기존 WIKI를 찾지 못한 경우와 처음 만드는 경우를 구분한다. 취소·중단 후에도 다른 위치를 연결하지 않는다. |
+| 2. 평소 개발에서 코드 정렬 | V1-06. [프로젝트의 기존 포맷터](../design/workflow/verification.md#기존-포맷터로-변경한-코드-정렬) 재사용 | 구현 마무리에 안전하게 분리할 수 있는 변경만 정렬한다. 팀 기준, 사용자 편집과 부분 스테이징이 유지된다. |
+| 3. 읽기 쉬운 작업 안내 | V1-06·09b·10. [공통 지침 한 곳](../design/architecture.md#사람이-읽는-안내와-작업-기록)과 기존 양식의 연동 | 대화와 Git 작업에서 사용자가 바꾼 규칙을 지킨다. 기여자용 양식 확인은 별도로 진행한다. |
+| 4. 실제 사용 흐름 연결 | V1-01·02·04~09b. 새 팀원과 기존 사용자의 설치·개발·복원·갱신·해제, 선택 기능과 정리 확인 | 내부·외부 WIKI, 이동·전환, 직접 작성과 대화형 변경, [같은 이벤트의 팀 훅과 복구 훅](../verification/acceptance.md#기존-하네스와의-공존), 자동 압축·재개, 권한 제한과 중단, 상세 복원과 원격 연계를 확인한다. 복구 중 필요한 자료가 남아 있어야 한다. |
+| 5. 배포 후보 고정과 최종 확인 | V1-01·03·10. 실제 자산과 고지, 지원표, 설치·버전 안내, README와 기여 안내 마무리 | 깨끗한 Windows에서 실제 배포 절차를 따른다. 같은 배포본으로 외부 도구 갱신 전후를 비교한다. 보안 검사, 대표 사용 비용과 실패 시 다음 행동을 확인한다. |
 
 앞 단계에서 실패하면 그 입력과 영향을 받은 경로부터 해결한다. 명령 설치·정리나 별도 사본 검사만으로 사용자 편집을 보존하는 전체 업데이트를 통과 처리하지 않는다. [출시 준비 점검](release-readiness.md)이 항목별 판정의 원본이다.
 
