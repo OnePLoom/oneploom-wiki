@@ -2,9 +2,9 @@
 
 ## 현재 위치
 
-첫 배포를 준비하고 있다. 개발본에서 [기존 훅의 누락과 중복을 보완했다](../evidence/experiments/runtime/2026-12-16_12-59-25-harness-conflicts.md). 신뢰한 프로젝트에서 Codex 대화 재개와 WIKI 저장을 확인했다. 실제 계정의 대화 화면과 압축 후 중복 작업 여부는 출시 전에 검증한다. [첫 WIKI 연결](../evidence/experiments/runtime/2026-12-16_19-57-46-wiki-location.md)에서 위치 제안과 승인 후 생성, 중단 뒤 재개를 확인했다. 일반 대화에서는 [팀 포맷터로 변경한 파일 전체를 정렬하는 과정](../evidence/experiments/runtime/2026-12-16_23-01-53-format-changes.md)을 확인했다. [Codex 답변과 Git 초안](../evidence/experiments/runtime/2026-12-17_04-17-28-writing-guide.md)에서는 팀이 정한 언어와 양식을 유지했다.
+첫 배포를 준비하고 있다. 개발본에서 [기존 훅의 누락과 중복을 보완했다](../evidence/experiments/runtime/2026-12-16_12-59-25-harness-conflicts.md). 신뢰한 프로젝트에서 Codex 대화 재개와 WIKI 저장을 확인했다. [대화 중단과 재개](../evidence/experiments/runtime/2026-12-17_05-54-36-project-flow.md) 시험에서는 그사이 편집한 코드를 보존하고, 압축 뒤 파일 조회가 반복되던 문제와 계정이 달라 수정 전 사본을 열 수 없던 문제를 고쳤다. [첫 WIKI 연결](../evidence/experiments/runtime/2026-12-16_19-57-46-wiki-location.md)에서 위치 제안과 승인 후 생성, 중단 뒤 재개를 확인했다. 일반 대화에서는 [팀 포맷터로 변경한 파일 전체를 정렬하는 과정](../evidence/experiments/runtime/2026-12-16_23-01-53-format-changes.md)을 확인했다. [Codex 답변과 Git 초안](../evidence/experiments/runtime/2026-12-17_04-17-28-writing-guide.md)에서는 팀이 정한 언어와 양식을 유지했다.
 
-**다음은 같은 프로젝트에서 설치부터 일상 개발과 갱신까지 이어서 확인하는 일이다.** [남은 작업](#다음-구현-단위)과 [출시 조건](release-readiness.md)의 번호는 서로 다르다.
+**다음은 개발과 문서 복원을 마친 프로젝트에서 이동·WIKI 전환, 갱신과 해제를 이어서 확인하는 일이다.** [남은 작업](#다음-구현-단위)과 [출시 조건](release-readiness.md)의 번호는 서로 다르다.
 
 | 이미 연결한 흐름 | 구현과 확인 범위 |
 | --- | --- |
