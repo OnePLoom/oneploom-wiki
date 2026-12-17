@@ -40,6 +40,14 @@
 
 선택 범위의 상세를 보존하면서 일상 작업에서는 관련 절만 읽는 구조다. 모든 세부사항을 상위 문서에 복제하거나 전체 이력을 매 요청마다 읽을 필요는 없다. 실제 비용 개선 폭은 후속 측정 전에는 알 수 없다.
 
+### 테스트를 어디까지 문서에 남길까
+
+2026-12-17에 실제로 저장한 기능 문서를 다시 읽었다. 조건을 요구사항에 적고 구현 절과 테스트 설명에서 같은 결과를 되풀이한 사례가 있었다. 이대로라면 기준 하나를 바꿀 때 여러 문장을 고쳐야 한다. 반대로 검사를 분석에서 빼면 경계와 예외를 찾을 단서도 잃는다.
+
+[영국 정부의 사용자 스토리 지침](https://www.gov.uk/service-manual/agile-delivery/writing-user-stories)은 사용자가 필요로 하는 결과로 수용 조건을 설명한다. [SQLite](https://sqlite.org/qmplan.html)는 문서의 요구와 그 요구를 검사하는 테스트를 연결하고, [Azure Test Plans](https://learn.microsoft.com/en-us/azure/devops/test/test-objects-overview?view=azure-devops)는 요구에 연결된 테스트와 실행 결과를 구분한다. [Kubernetes의 기능 제안서](https://github.com/kubernetes/enhancements/blob/master/keps/sig-node/753-sidecar-containers/README.md#test-plan)처럼 같은 파일 안에서도 검증 계획을 구별할 수 있다.
+
+OnepLoom은 조건을 설명하는 데 필요한 근거를 연결하고, 본문에는 독자의 판단을 바꾸는 차이만 더한다. 예를 들어 한 번에 25개까지 처리한다면 **26번째 항목은 다음 묶음으로 넘어간다**는 경계를 설명한다. 그 값을 넣는 테스트가 있다는 문장까지 덧붙일 필요는 없다. 반면 팀에서 해당 검사의 통과를 배포 조건으로 정했다면 그 의무는 보존한다. [작성 기준](../../design/knowledge/documents.md#요구사항과-검사-근거의-구분)을 따른다.
+
 ## 어느 정도까지 구체화하는가
 
 ### 공개 명세에서 확인한 깊이
