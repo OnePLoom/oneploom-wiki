@@ -10,5 +10,6 @@
 - [문서 역할 조회](knowledge/2026-12-09-document-routing.md)
 - [일반 개발의 WIKI 대조와 갱신](knowledge/2026-12-14-document-reviews.md)
 - [상세 WIKI 복원의 준비 조회](knowledge/2026-12-11-reconstruction-preview.md)
+- [공개 소스에서 복원한 조건과 누락](knowledge/2026-12-17_09-12-22-wiki-recovery.md)
 - [커밋 단위 조사 자료](development/2026-11-26-commit-boundaries.json)
 - [기여자 스킬과 제품 배포 경계](development/2026-12-15-contributor-skills.md)
