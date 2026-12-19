@@ -6,7 +6,7 @@
 
 [기존 두 사본을 옮겨 WIKI를 바꾼 뒤 갱신과 해제를 확인했다](../evidence/experiments/runtime/2026-12-17_08-21-29-project-lifecycle.md). [공개 소스 표본](../evidence/experiments/knowledge/2026-12-17_09-12-22-wiki-recovery.md)에서 요구와 상세 문서를 복원하고, 빠진 조건과 잘못된 근거를 대조했다. 일반 입력의 잘못된 보류를 고치고 [기능별 저장과 재조회](../evidence/experiments/knowledge/2026-12-17_09-12-22-wiki-recovery.md#빈-wiki에서-기능별로-찾아보기)를 별도 사본에서 확인했다.
 
-[복원한 문서를 실제로 저장하고 다시 조회했다](../evidence/experiments/knowledge/2026-12-19_15-27-44-wiki-recovery.md). 프로그램이 전송할 범위와 저장할 대상을 확인하고, Codex가 원문과 변경 이력을 해석해 원고를 작성하고 검토한다. 공개 소스 두 곳에서 선택한 자료와 여러 형태의 기존 WIKI에서 시험했다. 파일이 저장된 뒤에도 정책을 결정할 질문과 확인할 수 없는 내용은 남을 수 있다.
+[복원한 문서를 실제로 저장하고 다시 조회했다](../evidence/experiments/knowledge/2026-12-19_15-27-44-wiki-recovery.md). 프로그램이 전송할 범위와 저장할 대상을 확인하고, Codex가 원문과 변경 이력을 해석해 원고를 작성하고 검토한다. 이후 [현재 대화가 직접 복원하는 방식](../evidence/experiments/knowledge/2026-12-20_04-54-31-wiki-conversation.md)으로 공개 사본 아홉 곳의 선택 범위와 여러 형태의 기존 WIKI를 확인했다. 파일이 저장된 뒤에도 정책을 결정할 질문과 확인할 수 없는 내용은 남을 수 있다.
 
 | 이미 연결한 흐름 | 구현과 확인 범위 |
 | --- | --- |
