@@ -228,7 +228,7 @@ ADR은 Architecture Decision Record를 뜻한다. 역할 이름, 문서 유형, 
 
 위치표가 올바른 문서를 찾아도 본문은 다른 파일을 가리킬 수 있다. 저장할 원고와 유지할 선택 구간의 [Markdown 링크](https://spec.commonmark.org/0.31.2/#links)를 문서 자체의 상대 위치에서 대조한다. 새로 만들거나 정정할 문서도 함께 본다. 승인할 변경안, 반영한 결과와 같은 기록을 다시 연 결과에 같은 기준을 적용한다.
 
-- 문단 안에서 이어 쓴 링크와 이름을 따로 정의한 참조 링크에서 `.md`, `.markdown` 경로를 대조한다. 이미지와 코드 예시는 건너뛴다. 문서 안의 제목과 다른 문서의 제목은 허용된 본문으로 확인한다. 제목은 [GitHub의 일반적인 제목 링크](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#section-links)를 참고한다. 파일명과 절 제목은 위치표에 기록한 원문을 유지한다.
+- 문단 안에서 이어 쓴 링크와 이름을 따로 정의한 참조 링크에서 `.md`, `.markdown` 경로를 대조한다. [참조 정의](https://spec.commonmark.org/0.31.2/#link-reference-definitions)의 주소가 다음 줄에 있어도 독자가 링크를 누르는 줄을 알려 준다. 이미지와 코드 예시는 건너뛴다. 문서 안의 제목과 다른 문서의 제목은 허용된 본문으로 확인한다. 제목은 [GitHub의 일반적인 제목 링크](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#section-links)를 참고한다. 파일명과 절 제목은 위치표에 기록한 원문을 유지한다.
 - 이미 허용한 자료 목록과 원고를 메모리에서 대조한다. 링크를 이유로 다른 파일을 열거나 외부 주소에 접속하지 않는다. 문서나 제목을 확인하지 못하면 출발 문서와 줄을 알린다. 확인이 필요한 부분이 남아도 무관한 변경은 승인해 저장할 수 있다.
 - 원문과 실제로 필요한 설명이 일치하는지, 편집기 전용 링크나 복잡한 서식이 어디로 이어지는지는 Codex가 검토한다. 제목이나 파일명이 비슷하다는 이유로 원고를 자동 교체하지 않는다.
 
