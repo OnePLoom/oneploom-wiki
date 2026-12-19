@@ -12,5 +12,7 @@
 - [상세 WIKI 복원의 준비 조회](knowledge/2026-12-11-reconstruction-preview.md)
 - [공개 소스에서 복원한 조건과 누락](knowledge/2026-12-17_09-12-22-wiki-recovery.md)
 - [기능별 문장에 잘못 연결된 근거와 반복 설명](knowledge/2026-12-17_21-44-24-wiki-links.md)
+- [Codex가 작성한 원고의 검토와 답변 후 재개](knowledge/2026-12-19_10-42-00-wiki-manuscript.md)
+- [현재 코드와 변경 이력으로 복원한 WIKI의 저장·재조회](knowledge/2026-12-19_15-27-44-wiki-recovery.md)
 - [커밋 단위 조사 자료](development/2026-11-26-commit-boundaries.json)
 - [기여자 스킬과 제품 배포 경계](development/2026-12-15-contributor-skills.md)
