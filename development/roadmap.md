@@ -6,7 +6,7 @@
 
 [기존 두 사본을 옮겨 WIKI를 바꾼 뒤 갱신과 해제를 확인했다](../evidence/experiments/runtime/2026-12-17_08-21-29-project-lifecycle.md). [공개 소스 표본](../evidence/experiments/knowledge/2026-12-17_09-12-22-wiki-recovery.md)에서 요구와 상세 문서를 복원하고, 빠진 조건과 잘못된 근거를 대조했다. 일반 입력의 잘못된 보류를 고치고 [기능별 저장과 재조회](../evidence/experiments/knowledge/2026-12-17_09-12-22-wiki-recovery.md#빈-wiki에서-기능별로-찾아보기)를 별도 사본에서 확인했다.
 
-**다음 작업은 [복원한 문장이 잘못된 기능에 들어가는 문제](../evidence/experiments/knowledge/2026-12-17_21-44-24-wiki-links.md)를 해결하는 것이다.** 먼저 [문장을 반영할 기준](../design/knowledge/wiki.md#문장을-반영하기-전의-대조)을 적용해야 사용자가 보류한 질문에 답했을 때 올바른 문서까지 이어지는지 확인할 수 있다.
+**먼저 Codex가 WIKI 복원의 분석부터 최종 문서 검토까지 맡도록 한다.** [잘못된 기능 연결](../evidence/experiments/knowledge/2026-12-17_21-44-24-wiki-links.md)과 정정 누락을 함께 다룬다. [여러 기능과 기존 문서를 포함한 사본](../verification/acceptance.md#요구와-근거를-올바른-문서에-반영하는-검사)에서 질문에 답하고 다시 열어 보는 과정까지 확인한 뒤 배포 후보를 평가한다.
 
 | 이미 연결한 흐름 | 구현과 확인 범위 |
 | --- | --- |
