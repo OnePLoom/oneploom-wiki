@@ -670,8 +670,8 @@ v1은 한 프로젝트의 적용본 한 벌을 설치하고 재사용한다. 이
 
 | 위치 | 역할 |
 | --- | --- |
-| 기존 유효 AGENTS/override/설정 대체 파일의 필요한 구간 | Direct/Scoped/Harness 판단, 조건별 게이트와 최소 라우팅. 동등한 기존 규칙은 재사용하며 승인한 구간만 수정. 실제 선택 중인 지침에만 합의한 변경을 적용하며 새 우선 파일로 기존 지침을 가리지 않음 |
-| `.agents/skills/oneploom-{docs,verify,retry,runbook,followup}/SKILL.md` | 필요한 조건에서만 세부 절차 읽기. 사용자 수정과 무관한 개인 skill 보존 |
+| 기존 유효 AGENTS/override/설정 대체 파일의 필요한 구간 | Direct/Scoped/Harness 판단, 조건별 게이트와 최소 라우팅. 동등한 기존 규칙은 재사용하며 승인한 구간만 수정. 실제 선택 중인 지침에만 합의한 변경을 적용하며 새 우선 파일로 기존 지침을 가리지 않음. 복원 시에는 일반 경로 확인보다 [자료를 열기 전의 안내](../knowledge/wiki.md#복원-준비의-조회-명령)가 먼저 적용되어야 함 |
+| `.agents/skills/oneploom-{connect,docs,write-tests,verify,retry,runbook,followup,reconstruct}/SKILL.md` | 필요한 조건에서만 세부 절차 읽기. 사용자 수정과 무관한 개인 skill 보존 |
 | `.codex/hooks.json`의 세 이벤트 | SessionStart, PreCompact, PostCompact에서 `oneploom followup` 호출. 기존 JSON/TOML 등록과 다른 hook 보존 |
 | `oneploom/followup.py` | 프로젝트가 편집할 복구 처리기. 설치된 공통 프로그램이 현재 작업 사본에서 호출 |
 | `.oneploom/followup/` | 단일 active, 필요한 범위의 scope와 관측/확인 표시. Git 제외. 설치 시 대화나 active 본문을 생성하지 않음 |
