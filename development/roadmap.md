@@ -6,7 +6,9 @@
 
 [기존 두 사본을 옮겨 WIKI를 바꾼 뒤 갱신과 해제를 확인했다](../evidence/experiments/runtime/2026-12-17_08-21-29-project-lifecycle.md). [공개 소스 표본](../evidence/experiments/knowledge/2026-12-17_09-12-22-wiki-recovery.md)에서 요구와 상세 문서를 복원하고, 빠진 조건과 잘못된 근거를 대조했다. 일반 입력의 잘못된 보류를 고치고 [기능별 저장과 재조회](../evidence/experiments/knowledge/2026-12-17_09-12-22-wiki-recovery.md#빈-wiki에서-기능별로-찾아보기)를 별도 사본에서 확인했다.
 
-[복원한 문서를 실제로 저장하고 다시 조회했다](../evidence/experiments/knowledge/2026-12-19_15-27-44-wiki-recovery.md). 프로그램이 전송할 범위와 저장할 대상을 확인하고, Codex가 원문과 변경 이력을 해석해 원고를 작성하고 검토한다. 이후 [현재 대화가 직접 복원하는 방식](../evidence/experiments/knowledge/2026-12-20_04-54-31-wiki-conversation.md)으로 공개 사본 아홉 곳의 선택 범위와 여러 형태의 기존 WIKI를 확인했다. 파일이 저장된 뒤에도 정책을 결정할 질문과 확인할 수 없는 내용은 남을 수 있다.
+**[Codex 대화에서 직접 복원하는 절차](../evidence/experiments/knowledge/2026-12-20_13-29-16-wiki-direct.md)를 개발본에서 확인했다.** 같은 입력인데 첫 위치표로는 문서를 찾을 수 없었다. 계약과 요구사항을 연결하는 안내를 고친 뒤 같은 공개 사본으로 복원과 조회를 다시 확인했다. 다음 검증에서는 지원 환경의 설치부터 대화 재개까지 이어서 확인하고, 배포 후보에서 전체 범위를 독립 평가한다.
+
+이전 개발본에서 [복원한 문서를 실제로 저장하고 다시 조회했다](../evidence/experiments/knowledge/2026-12-19_15-27-44-wiki-recovery.md). 당시 프로그램이 전송할 범위와 저장할 대상을 확인하고, Codex가 원문과 변경 이력을 해석해 원고를 작성하고 검토했다. 이후 [현재 대화와 별도 저장 명령을 함께 쓰는 방식](../evidence/experiments/knowledge/2026-12-20_04-54-31-wiki-conversation.md)으로 공개 사본 아홉 곳의 선택 범위와 여러 형태의 기존 WIKI를 확인했다. 파일이 저장된 뒤에도 정책을 결정할 질문과 확인할 수 없는 내용은 남을 수 있다.
 
 | 이미 연결한 흐름 | 구현과 확인 범위 |
 | --- | --- |
@@ -81,7 +83,7 @@
 | 첫 실행 | 입력/도움말, 프로젝트 발견, 설치본 식별, WIKI 연결과 현재 Codex로 시작 | WIKI 연결/실행 인계와 두 공식 설치의 실제 사용을 검증하고 main 반영 완료 |
 | 설치/관리 | 공식 자료, 계정별 명령 준비, 프로젝트 설치, 중단 후 인계와 정리, 실제 단계/처리량의 진행 표시 | 이슈11의 사용자 공통 wheel/관리 ZIP과 등록·복구·제거 완료. 이슈13의 프로젝트 최초 준비/중단 복구와 기존 규칙 통합을 main 반영 완료. 이슈17에서 설치 진행 표시와 용도가 끝난 명령/최초 인계 자료 정리를 구현하고 검증했다. [이슈 46](../evidence/experiments/runtime/2026-12-15_16-02-16-project-update.md)에서 승인한 하네스 갱신, 실패 후 재시도와 이전 구성 복원을 확인했다. [이슈 48](../evidence/experiments/runtime/2026-12-15_21-16-27-self-update.md)에서 첫 실행 도구, 직접 받은 ZIP, 계정 갱신과 현재 사본 선택을 확인했다. [이슈 50](../evidence/experiments/runtime/2026-12-15_23-05-47-project-detach.md)에서 한 사본의 해제와 재적용을 확인했다. 최종 배포 검증은 남음 |
 | 조건부 작업 | 평소 요청과 직접 작성한 변경에서 필요한 WIKI와 테스트를 확인한다. | [변경과 원문 대조](../evidence/experiments/knowledge/2026-12-14-document-reviews.md), [누락 보강과 재개](../evidence/experiments/runtime/2026-12-14-verification-recovery.md)까지 확인했다. 자동 압축과 대표 프로젝트의 연속 사용은 남았다. |
-| 지식 복원 | 코드/이력 분석, 상세 후보, 근거/관계, 재실행과 사용자 변경 보존 | [이슈 19](https://github.com/OnePLoom/oneploom/issues/19)에서 범위 선택부터 후보 검토, 승인 반영과 중단 재개까지 구현했다. [실제 분석](../evidence/experiments/knowledge/2026-12-11-reconstruction-preview.md#요구사항과-인용-범위-대조), [여러 문서 반영](../evidence/experiments/knowledge/2026-12-11-reconstruction-preview.md#여러-문서-반영과-누락-대조), [설정 대조와 분할 복원](../evidence/experiments/knowledge/2026-12-11-reconstruction-preview.md#설정-대조와-분할-복원의-완료-범위), [중단과 위치표 재점검](../evidence/experiments/knowledge/2026-12-11-reconstruction-preview.md#복원-중단과-위치표-재점검)으로 검증했다. 대규모 실사용에서의 누락과 비용은 별도로 평가한다 |
+| 지식 복원 | 원문·이력 대조, 문서 작성과 재개, 사용자 편집 보존 | [이슈 19](https://github.com/OnePLoom/oneploom/issues/19)에서 처음 구현한 범위 선택과 사용자 확인을 [이슈 72](https://github.com/OnePLoom/oneploom/issues/72)에서는 현재 대화가 직접 맡는다. [대화에서 원문을 읽고 승인한 문서를 저장한 시험](../evidence/experiments/knowledge/2026-12-20_13-29-16-wiki-direct.md)을 기준으로 다음 검증 범위를 정한다. |
 | 원격 연계 | 이슈·커밋·PR을 따로 또는 이어서 맡기고 제출본과 실제 병합을 확인한다. | [실제 원격과 모의 응답](../evidence/experiments/runtime/2026-12-15_01-34-13-git-workflow.md), [중단 뒤 확인](../evidence/experiments/runtime/2026-12-15-git-recovery.md)과 최종 조합의 검증 범위를 구별한다. |
 | 이식/배포 | 실제 Windows 설치/사용, 기본/선택 기능, 갱신/복구, README와 라이선스 | 개발 패키지와 대표 실제 사용 확인. 공식 릴리스, 전체 관리/선택 기능과 최종 지원 조합은 미완료 |
 
@@ -93,9 +95,9 @@
 
 WIKI 복원은 [출시 조건](release-readiness.md#v1-전에-남은-필수-작업) V1-08에 따라 진행한다.
 
-1. [요구와 검증 근거를 대조한다](../verification/acceptance.md#요구와-근거를-올바른-문서에-반영하는-검사). 잘못 연결된 설명과 명백한 중복을 걸러도 올바른 조건과 팀이 정한 검사 의무는 남아야 한다. [현재 파일과 과거 변경의 구분, 입력 보호, 분할 검토와 결정 문서 반영](../verification/acceptance.md#현재-작업-파일에서-저장된-문서까지-확인하는-검사)까지 확인한다.
-2. 기존 WIKI에서 일부 조건만 보류하고 저장한다. 중간에 사용자가 편집한 내용을 보존하면서 답변이 필요한 문서와 위치표까지 반영하고 다시 조회한다.
-3. 실제 Codex 대화에서 동의, 모델 변경, 중단과 재개를 확인한다. 이미 확인한 조건을 또 묻거나 같은 분석을 불필요하게 반복하는지도 본다.
+1. [요구와 검증 근거를 대조한다](../verification/acceptance.md#요구와-근거를-올바른-문서에-반영하는-검사). 잘못 연결된 설명과 명백한 중복을 걸러도 올바른 조건과 팀이 정한 검사 의무는 남아야 한다. [현재 파일과 과거 변경의 구분, 입력 보호, 분할 검토와 결정 문서 반영](../verification/acceptance.md#현재-작업-파일에서-저장된-문서까지-확인하는-검사)까지 배포 후보에서 다시 확인한다.
+2. 여러 팀 문서 양식과 기존 WIKI에서 일부 조건만 보류하고 저장한다. 중간에 사용자가 편집한 내용을 보존하면서 답변이 필요한 문서와 위치표까지 반영하고 다시 조회한다.
+3. Windows의 실제 Codex 대화에서 동의, 모델 변경, 중단과 재개를 한 흐름으로 시험한다. 이미 확인한 조건을 또 묻거나 같은 분석을 불필요하게 반복하는지도 본다.
 4. 배포 후보를 고정하면 [전체 범위 복원과 표본 채점](../verification/acceptance.md#wiki-문서-원본과-요구사항-작성의-검증)을 진행한다. 저장해 다시 찾은 문서를 기준으로 삼고, 다른 구조의 독립 사본에서도 확인한다.
 
 | 순서 | 남은 일 | 끝났다고 판단할 근거 |

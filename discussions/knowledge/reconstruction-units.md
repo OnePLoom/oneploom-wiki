@@ -1,6 +1,8 @@
 # 문서 단위 복원과 실행 범위
 
-2026-12-11의 제안을 12/12에 채택했다. REQUIREMENTS 검토 뒤에는 사용자가 정한 범위에 필요한 핵심 문서 전체를 기본 대상으로 삼고, 특정 문서만 요청한 경우 그 선택을 따른다. 실행 코드는 문서별 완료와 재개를 관리하며 AI의 분석 단위는 문맥에 맞춰 나눈다. 요구 검토는 사용자 전수 승인 단계가 아니다. 현재 구현과 남은 검증은 [개발 순서와 완료 상태](../../development/roadmap.md)에서 구분한다.
+> 2026-12-20 기준으로 아래 명령 예시와 실행 프로그램의 역할은 이전 논의다. 현재는 [ADR 0018](../../decisions/knowledge/0018-reconstruction.md#현재-실행-방식)에 따라 같은 Codex 대화가 자료 선택부터 저장과 재개까지 맡는다. [현재 진입 방법](../../design/knowledge/wiki.md#복원-준비의-조회-명령)과 [문서 구성](../../design/knowledge/documents.md)을 따른다.
+
+2026-12-11의 제안을 12/12에 채택했다. REQUIREMENTS 검토 뒤에는 사용자가 정한 범위에 필요한 핵심 문서 전체를 기본 대상으로 삼고, 특정 문서만 요청한 경우 그 선택을 따른다. 당시에는 실행 코드가 문서별 완료와 재개를 관리하며 AI의 분석 단위를 문맥에 맞춰 나누기로 했다. 요구 검토는 사용자 전수 승인 단계가 아니다. 현재 구현과 남은 검증은 [개발 순서와 완료 상태](../../development/roadmap.md)에서 구분한다.
 
 상위 기준은 [WIKI 분석의 실행 방식](../../decisions/knowledge/0018-reconstruction.md), [범위별 완료 판정](../../design/knowledge/wiki.md#범위별-완료-판정), [문서 구성](../../design/knowledge/documents.md)이다. REQUIREMENTS를 먼저 검토하는 이유와 작성 깊이는 [기존 조사](requirements-reconstruction.md)가 소유한다.
 
