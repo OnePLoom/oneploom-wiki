@@ -17,5 +17,6 @@
 - [현재 대화에서 작성한 WIKI와 답변 후 재개](knowledge/2026-12-20_04-54-31-wiki-conversation.md)
 - [복원 스크립트를 제거한 뒤 Codex 대화와 Windows에서 다시 확인한 결과](knowledge/2026-12-20_13-29-16-wiki-direct.md)
 - [복원 전에 열지 않은 자료와 저장 후 다시 찾은 조건](knowledge/2026-12-20_16-35-22-wiki-privacy.md)
+- [검토 중에 코드나 문서가 바뀌었을 때](knowledge/2026-12-20_18-19-54-wiki-revision.md)
 - [커밋 단위 조사 자료](development/2026-11-26-commit-boundaries.json)
 - [기여자 스킬과 제품 배포 경계](development/2026-12-15-contributor-skills.md)
