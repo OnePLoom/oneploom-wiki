@@ -6,7 +6,7 @@ OnepLoom의 개발 지식을 관리하는 독립 저장소다. 요구사항과 �
 
 [개발 현황](development/roadmap.md)에서 프로젝트 설치, WIKI 연결·이동, 일반 개발의 문서 갱신·검증, 선택 Git 작업과 그 근거를 확인한다. 실행 권한과 설정은 Codex가 관리한다. [첫 배포 점검](development/release-readiness.md)에서는 사용자 편집을 보존하는 갱신·복원과 최종 지원 환경에서 아직 확인할 부분을 구분한다.
 
-[WIKI 복원](design/knowledge/wiki.md#범위-안의-상세-문서-후보)은 명령과 Codex 대화에서 같은 절차를 쓴다. 선택한 범위에서 근거를 찾아 문서 변경을 제안하고 승인받은 내용만 저장한다. 개발본에서 [중단 후 재개](evidence/experiments/knowledge/2026-12-11-reconstruction-preview.md#복원-중단과-위치표-재점검)와 [기능별 저장과 조회](evidence/experiments/knowledge/2026-12-17_09-12-22-wiki-recovery.md#상위-요구와-하위-흐름)를 시험했다. [다른 기능의 설명이 변경안에 들어갈 수 있는 문제](evidence/issues.md#e-037--복원한-문장의-근거와-기능이-어긋나는-경우)는 출시 전에 해결해야 한다.
+[WIKI 복원](design/knowledge/wiki.md#복원-준비의-조회-명령)은 현재 Codex 대화에서 요청할 수 있다. 터미널은 이 대화를 연다. Codex는 모델에 전달해도 된다고 확인한 자료만 읽고, 사용자가 승인한 변경만 저장한다. [개발본 시험](evidence/experiments/knowledge/2026-12-20_13-29-16-wiki-direct.md)에서 기존 팀 규칙과 구현이 다를 때 질문하고, 답을 나눠 받아 저장한 뒤 다시 찾는 과정을 확인했다. [근거와 설명의 일치 여부](evidence/issues.md#e-037--복원한-문장의-근거와-기능이-어긋나는-경우)는 배포 후보에서도 독립적으로 평가한다.
 
 과거 예비 코드/SQL 검사와 실제 Codex 시험은 제품 구현 완료와 구분한다. 문서가 상세하다는 사실, 설계가 채택됐다는 사실, 구현과 검증이 끝났다는 사실은 서로 다르다.
 
