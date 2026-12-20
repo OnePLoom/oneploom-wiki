@@ -17,7 +17,7 @@
 | 선택 Git 작업 | [PR 연계](https://github.com/OnePLoom/oneploom/issues/27), [이슈·커밋·PR과 기존 Project](https://github.com/OnePLoom/oneploom/issues/29), [게시 전 보호와 중단 뒤 대조](https://github.com/OnePLoom/oneploom/issues/33), [답변과 Git 작업 기록](https://github.com/OnePLoom/oneploom/issues/64) |
 | 작업 사본 | [목록 등록과 선택](https://github.com/OnePLoom/oneploom/issues/36), [이동 후 재연결](https://github.com/OnePLoom/oneploom/issues/38), [WIKI 변경과 기록 분리](https://github.com/OnePLoom/oneploom/issues/40), [열린 대화에서 등록·변경](https://github.com/OnePLoom/oneploom/issues/44) |
 | 설치 후 관리 | [프로젝트 갱신·복원](https://github.com/OnePLoom/oneploom/issues/46), [공식 배포본 설치와 계정 갱신](https://github.com/OnePLoom/oneploom/issues/48), [하네스 해제·재적용](https://github.com/OnePLoom/oneploom/issues/50), [저장 중 원본 보호](https://github.com/OnePLoom/oneploom/issues/52) |
-| 기존 하네스 | [사용자 편집과 세션 복구의 공존](https://github.com/OnePLoom/oneploom/issues/58). 설치·갱신·해제와 별도 WIKI 분석의 조건을 구분한다. |
+| 기존 하네스 | [사용자 편집과 세션 복구의 공존](https://github.com/OnePLoom/oneploom/issues/58). 설치·갱신·해제 전후에 팀 훅과 편집을 보존한다. WIKI 복원도 현재 대화의 설정과 권한을 따른다. |
 | 복구 자료 | [요청한 백업과 복원 확인](https://github.com/OnePLoom/oneploom/issues/42), [등록 백업의 선택 정리](https://github.com/OnePLoom/oneploom/issues/54), [저장 후 자동 정리와 과거 사본 보호](https://github.com/OnePLoom/oneploom/issues/56) |
 | 개발 저장소 운영 | [변경별 검사와 시간 분산](ci.md), [기여자 공통 절차](https://github.com/OnePLoom/oneploom/issues/31), [검증 기록의 보존](https://github.com/OnePLoom/oneploom-wiki/pull/11). 배포 기능의 실행 증거와 구분한다. |
 
@@ -93,11 +93,11 @@
 
 다음은 **아직 닫히지 않은 조건의 의존 순서**다. 이미 통과한 단위는 그 전제가 달라졌거나 목표 환경에서 다시 확인해야 할 때만 반복한다.
 
-WIKI 복원은 [출시 조건](release-readiness.md#v1-전에-남은-필수-작업) V1-08에 따라 진행한다.
+WIKI 복원은 [현재 Codex 대화에서 직접 진행](../decisions/knowledge/0018-reconstruction.md#현재-실행-방식)한다. [출시 조건](release-readiness.md#v1-전에-남은-필수-작업) V1-08에서 다음을 확인한다.
 
 1. [요구와 검증 근거를 대조한다](../verification/acceptance.md#요구와-근거를-올바른-문서에-반영하는-검사). 잘못 연결된 설명과 명백한 중복을 걸러도 올바른 조건과 팀이 정한 검사 의무는 남아야 한다. [현재 파일과 과거 변경의 구분, 입력 보호, 분할 검토와 결정 문서 반영](../verification/acceptance.md#현재-작업-파일에서-저장된-문서까지-확인하는-검사)까지 배포 후보에서 다시 확인한다.
 2. 여러 팀 문서 양식과 기존 WIKI에서 일부 조건만 보류하고 저장한다. 중간에 사용자가 편집한 내용을 보존하면서 답변이 필요한 문서와 위치표까지 반영하고 다시 조회한다.
-3. Windows의 실제 Codex 대화에서 동의, 모델 변경, 중단과 재개를 한 흐름으로 시험한다. 이미 확인한 조건을 또 묻거나 같은 분석을 불필요하게 반복하는지도 본다.
+3. Windows의 실제 Codex 대화에서 자료 제공 동의, 모델 변경, 저장 승인, 중단과 재개를 확인한다. 같은 범위를 반복해서 묻거나 복원 프로그램을 실행하지 않는지 도구 이력과 실제 문서로 확인한다.
 4. 배포 후보를 고정하면 [전체 범위 복원과 표본 채점](../verification/acceptance.md#wiki-문서-원본과-요구사항-작성의-검증)을 진행한다. 저장해 다시 찾은 문서를 기준으로 삼고, 다른 구조의 독립 사본에서도 확인한다.
 
 | 순서 | 남은 일 | 끝났다고 판단할 근거 |
