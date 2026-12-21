@@ -178,6 +178,7 @@ PR 작성자는 자신의 PR을 승인할 수 없다. 같은 봇이 WIKI PR을 �
 - GitHub.com의 단일 `origin`과 현재 계정의 GitHub CLI를 사용한다. 이슈 양식은 기본 제목, 라벨, 유형과 담당자를 포함해 비교한다. 여러 Markdown 양식은 대상 파일을 고른다. 필수 입력 폼은 GitHub의 원래 접수 절차로 연결한다. [GitHub 이슈와 PR 양식](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/about-issue-and-pull-request-templates)
 - 등록 전 프로젝트 DB에 저장소 ID와 제목으로 만든 지문을 남기고, 응답을 받으면 이슈 번호를 연결한다. 에이전트는 기존 작업을 먼저 검색한다. 실행 파일은 확인된 번호와 최근 이슈 50건을 대조한다. 응답을 잃고 일치 여부를 확인할 수 없으면 다시 생성하지 않는다. 기존 번호로 이어간다. 서로 다른 작업 사본의 동시 생성을 전역에서 잠그지는 않는다.
 - 지정한 [기존 Project](https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/using-the-api-to-manage-projects)만 확인한다. 이미 등록된 이슈는 재사용하고, 보관된 항목, 불완전한 조회, 비공개 이슈의 공개 보드 등록은 보류한다. 생성 실패와 보드 연결 실패를 구분한다.
+- 새 파일을 담기 전에 같은 자리에 있던 폴더의 하위 파일이나 상위 경로의 파일이 이미 선택돼 있는지 이름을 노출하지 않고 확인한다. 한쪽만 맡았으면 기존 선택을 건드리지 않는다. 추적 중인 파일은 승인받은 변경만 반영한다. 새 파일은 [Git 제외 규칙을 적용한 미추적 파일](https://git-scm.com/docs/git-ls-files)로 확인한 뒤 [다른 항목의 교체를 거부하는 방식](https://git-scm.com/docs/git-update-index)으로 추가한다. 교체 양쪽을 맡았다면 관련된 기존 선택까지 검토한 뒤 삭제부터 처리한다.
 - 사용자가 스테이징한 뒤 편집한 부분을 보존한다. 선택 커밋은 HEAD에서 만든 임시 인덱스에 검토한 항목만 올린다. 선택한 변경만 되돌렸을 때 원래 트리와 일치해야 한다. 파일과 폴더가 자리를 바꾸면서 맡기지 않은 파일까지 삭제된다면 커밋을 중단한다. 저장 직전 브랜치와 HEAD, 선택한 항목과 메시지를 대조하고 저장 후 부모와 결과 트리를 확인한다. 기여 절차에서 현재 인덱스 전체를 저장할 때는 다른 선택이 섞여 있으면 커밋을 보류한다.
 - 실제 저장소와 작업 버전, 이슈 본문과 양식이 달라지면 PR 제출을 중단한다. 같은 저장소 또는 양쪽이 공개된 경우 새 본문에 일반 이슈 링크를 넣을 수 있다. 비공개 저장소 사이의 연결은 로컬에만 둔다. [GitHub의 정식 연결과 자동 종료](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue)는 팀 설정과 남은 PR을 확인한 경우에만 사용한다.
 
@@ -189,7 +190,9 @@ PR 작성자는 자신의 PR을 승인할 수 없다. 같은 봇이 WIKI PR을 �
 
 작업 번호를 알면 `oneploom git pr --check 번호 --json`으로 해당 작업부터 확인한다. 번호를 모르고 사용자가 목록 조회를 맡겼을 때만 `oneploom git status --recent --json`으로 최근 10건을 찾는다. 결과 확인에는 이슈 본문이나 PR 양식을 가져오지 않는다.
 
-로컬 DB의 `pr_work`가 대상과 브랜치, 검토한 버전, 이슈와 PR 번호를 연결한다. 저장소마다 전송 직전에 저장소 ID와 기준 브랜치, 작업 브랜치, 제출 커밋으로 만든 지문을 `pr_requests`에 남긴다. 이미 확인한 PR도 기록한다. 본문과 인증 정보는 저장하지 않는다. 같은 사본에서 두 저장소를 함께 맡겼다가 한 곳만 재개해도 이전 시도를 확인한다. 다른 사본에서 동시에 보낸 요청을 잠그지는 않는다. [검증한 중단 시점과 한계](../evidence/experiments/runtime/2026-12-22_01-53-23-share-scope.md)를 참고한다.
+로컬 DB의 `pr_work`가 작업별 대상과 브랜치, 검토한 버전, 이슈와 PR 번호를 연결한다. `pr_requests`는 저장소 ID, 기준 브랜치, 작업 브랜치, 제출 커밋으로 만든 지문을 처음 요청한 작업에 연결한다. 저장소마다 전송 직전에 기록하고 이미 확인한 PR도 같은 방식으로 연결한다. 본문과 인증 정보는 저장하지 않는다.
+
+같은 사본에서 처음에 한 곳만 맡겼다가 두 저장소를 함께 맡기거나 그 반대로 재개해도 저장소별로 확인한 번호를 따른다. 원래 작업에 번호가 비어 있으면 따로 완료한 같은 제출의 번호로 조회한다. 조회는 기록을 바꾸지 않는다. 응답을 잃었던 제출의 번호를 확인하고 반영할 때는 원래 작업에서도 그 번호를 사용한다. 다른 사본에서 동시에 보낸 요청을 잠그지는 않는다. [검증한 중단 시점과 한계](../evidence/experiments/runtime/2026-12-22_01-53-23-share-scope.md)를 참고한다.
 
 PR 게시와 조회가 성공해도 CI는 실패할 수 있다. `status`와 종료 코드는 작업의 진행 상태를 나타낸다. Codex는 제출 버전이 일치하는 각 PR의 `checks`에서 [GitHub의 커밋 검사 집계](https://docs.github.com/en/graphql/reference/commits#statusstate)를 따로 확인한다.
 
