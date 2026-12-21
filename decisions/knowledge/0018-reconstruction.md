@@ -12,6 +12,8 @@
 
 [Git은 커밋과 스테이징, 작업 파일을 따로 관리한다](https://git-scm.com/docs/git-diff). 편집 도중 저장한 파일이 문서에 섞이지 않도록 [복원 시작 시점의 커밋](../../design/knowledge/wiki.md#복원할-코드의-기준)을 기본으로 정했다. 이 선택은 [같은 판본을 다시 찾을 수 있게 한다](https://docs.github.com/en/repositories/working-with-files/using-files/getting-permanent-links-to-files). 커밋만으로 정책 채택이나 배포 사실까지 확인할 수는 없다.
 
+같은 구현에도 여러 이유가 있을 수 있고 같은 결정이 모든 사용처에 반영됐다는 보장도 없다. 그래서 [현재 동작과 과거 결정을 각각 확인한 뒤 연결](../../design/knowledge/wiki.md#선택한-변경과-결정-근거-보강)한다. [Microsoft의 Deep Wiki](https://github.com/microsoft/skills/blob/a50fc3f32c922763fef923d8ce4623fd5badbf73/.github/plugins/deep-wiki/commands/generate.md#L40-L53)에서 다룰 주제와 출처를 먼저 짚는 방식, [CodeWiki](https://github.com/FSoft-AI4Code/CodeWiki/blob/bfa95b6b201a12164e8713d4a802639a1c9a6dbe/guides/incremental-updates.md#L42-L56)에서 참조하는 쪽의 변화도 확인하는 방식을 참고했다. [기존 ADR의 이력 보존](https://docs.aws.amazon.com/prescriptive-guidance/latest/architectural-decision-records/best-practices.html)을 위해 대체된 기록과 후속 판단을 함께 찾는다. 상세 복원의 읽기 비용은 늘 수 있다. 대조하는 동안 이미 확인한 근거와 기존 원본을 재사용하며 중간 목록을 별도 산출물로 만들지 않는다.
+
 [Codex의 비동기 질문](https://github.com/openai/codex/blob/rust-v0.179.0/codex-rs/core/src/tools/handlers/request_user_input_async.rs#L131-L151)은 질문을 보낸 뒤 바로 돌아올 수 있다. 화면 표시나 대기 시간을 제품이 정하지 않는다. 응답 없이도 가능한 검토를 끝내고, 답이 필요한 부분은 대화의 마지막 안내에서 다시 찾을 수 있게 한다.
 
 이전 개발본은 로컬 프로그램이 자료를 가리고 인용 위치를 확인한 뒤 원고를 보관하고 저장했다. 정상 원문이나 표현도 규칙에 걸려 대화 안에서 정정할 길이 막혔다. 언어나 표현별 예외를 늘려도 인용이 실제 결론을 뒷받침하는지는 알 수 없다. 이 절차를 제거하고 확인이 필요한 부분만 사용자에게 묻는다.
