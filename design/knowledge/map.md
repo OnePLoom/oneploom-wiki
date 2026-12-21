@@ -46,11 +46,13 @@ oneploom docs --role requirements --role contract --scope extra --json
 사용자는 평소처럼 대화에서 설계나 개발을 요청한다. [메인의 작업 판단](wiki.md#작업-중-읽기와-갱신)에 따라 관련 원문과 코드 변경을 함께 찾는다. 다음은 에이전트가 같은 기능에 같은 역할·코드 경로를 선택하는 예다. 첫 줄은 처음 또는 중단 후의 대조, 두 번째 줄은 새 검토가 끝난 결과의 기록이다.
 
 ```text
-oneploom docs --role requirements --role contract --scope NAME --code-path PATH --json
-oneploom docs --role requirements --role contract --scope NAME --code-path PATH --record TOKEN --json
+oneploom docs --role requirements --role contract --scope NAME --code-file FILE --json
+oneploom docs --role requirements --role contract --scope NAME --code-file FILE --record TOKEN --json
 ```
 
 - 한 번에 기능 하나를 선택한다. 생략하면 공통 범위다. 역할과 프로젝트 기준 상대 경로는 반복 가능하다. 공통 문서와 기능 문서를 함께 찾되 실제 짝과 절은 직접 확인한다. 내부 WIKI와 비공개 경로를 코드 경로에 포함하지 않는다.
+- 파일 하나를 맡으면 두 명령 모두 `--code-file FILE`로 고정한다. 파일을 지우고 같은 자리에 폴더를 만들었다면 해당 파일의 삭제만 보인다. 폴더 전체를 맡으면 `--code-path PATH/`로 지정한다. 폴더를 지워도 그 아래에 있던 변경만 대조한다. 두 범위를 함께 맡으면 한쪽의 제외 조건이 다른 쪽을 가리지 않게 한다.
+- 끝에 `/`가 없는 `--code-path PATH`는 조회 당시 폴더이면 하위 전체, 그 외에는 해당 파일만 뜻한다. 파일과 폴더가 바뀌면 이전 기록을 재사용하지 않는다.
 - 코드 경로를 지정하면 별도의 `--changes` 없이 위치 조회에 `review`가 포함된다. 선택한 문서의 지문만 대조하므로 `content_read: false`와 `not_checked`는 원문과 절의 의미를 직접 확인해야 한다는 뜻이다. 본문이나 커밋 메시지를 반환하지 않는다.
 - `needs_review`가 거짓이면 같은 범위의 이전 검토와 같은 상태다. 관련 없는 커밋으로 HEAD만 바뀌거나 검토한 미커밋 편집이 그대로인 경우도 포함한다. 재검토와 기록을 생략한다. 참이면 해당 근거를 확인한다. 이 값만으로 문서 오류나 수정 필요가 확정되지는 않는다.
 - `comparable`이면 `since`와 `head` 사이에 남은 경로 차이(`committed`), 담아 놓은 변경(`staged`), 그 뒤 편집(`unstaged`), 추적 전 파일(`untracked`)을 구분한다. [Git status의 porcelain v2](https://git-scm.com/docs/git-status#_porcelain_format_version_2)와 [두 커밋의 diff](https://git-scm.com/docs/git-diff)를 함께 사용한다. 되돌린 변경의 과거 이력 전체를 재생하지 않는다.
@@ -60,7 +62,7 @@ oneploom docs --role requirements --role contract --scope NAME --code-path PATH 
 
 일반 위치 조회와 변경 대조는 원문을 쓰거나 Git에 변경을 담지 않는다. [제출할 변경을 검토할 때](wiki.md#마무리에-이미-사용하는-변경-목록) 이미 확인한 diff가 충분하면 필요한 원문 위치만 조회한다. 기능별 문서를 찾을 때는 등록한 기능을 지정한다. 범위를 생략하면 공통 문서만 검색한다.
 
-`--code-path`는 해당 경로의 현재 작업 파일과 스테이징, 미추적 상태까지 관측한다. 한 판본이나 한 절만 맡았으면 이 명령으로 범위를 넓히지 않는다. 제출할 버전이 현재 파일과 다르면 해당 버전의 차이와 원문을 직접 대조한다. 검토 전용 요청이나 제출본만 확인한 상태에서 현재 작업 사본 전체를 검토한 것으로 기록하지 않는다.
+변경 대조는 해당 경로의 현재 작업 파일과 스테이징, 미추적 상태까지 관측한다. 한 판본이나 한 절만 맡았으면 이 명령으로 범위를 넓히지 않는다. 제출할 버전이 현재 파일과 다르면 해당 버전의 차이와 원문을 직접 대조한다. 검토 전용 요청이나 제출본만 확인한 상태에서 현재 작업 사본 전체를 검토한 것으로 기록하지 않는다.
 
 ## 기능과 역할 대조
 
