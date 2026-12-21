@@ -26,7 +26,7 @@ DB 저장 기반의 존재와 기능별 적용 시점은 구분한다. v1의 설
 | --- | --- |
 | 공통 작업·계획·실행과 승인 근거 | `schema.sql`, `plan_decisions.sql` |
 | 연결, 최초 인계 정리와 유실 사본 복구 | `connection.sql`, `handoff_cleanup.sql`, `repair.sql` |
-| 명령 등록, 기존 파일 편집과 하네스 준비 | `registration.sql`, `file_edits.sql`, `harness.sql` |
+| 명령 등록, 기존 파일 편집, 하네스 준비와 [Git 제출 기록](../sync.md#이전-작업을-이어가기) | `registration.sql`, `file_edits.sql`, `harness.sql` |
 | 일반 개발의 문서 검토 기준 | `document_reviews.sql` |
 
 2026-12-15에 [코드 9edb6ec](https://github.com/OnePLoom/oneploom/tree/9edb6ec97f6f46974fe66307cc91788c689bfa5a/oneploom/state)에서 생성기가 읽는 SQL 10개를 순서대로 빈 메모리 DB에 적용했다. 사용자 테이블 53개를 확인했고 외래 키 위반이 없었으며 무결성 검사가 통과했다. 이 수치는 해당 시점의 대조 결과다. 다른 버전의 DB를 열 수 있는지는 테이블 수로 판단하지 않는다. Windows 파일 보호나 중단 복구의 실행 결과는 별도 근거를 따른다.
