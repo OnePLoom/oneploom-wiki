@@ -16,7 +16,7 @@
 | --- | --- | --- |
 | 일반 개발 | `oneploom-docs`, `oneploom-write-tests`, `oneploom-verify`, `oneploom-retry`, `oneploom-runbook` | 사용자 요청과 변경에 필요한 역할만 호출한다. 단순 질문에는 전체 절차를 적용하지 않는다. |
 | 세션 재개 | `oneploom-followup`, `SessionStart`·`PreCompact`·`PostCompact`와 후속 처리기 | 단일 active와 현재 파일을 대조한다. 설치 사실과 호스트의 실제 호출 성공을 구분한다. |
-| 상세 복원 | `oneploom-reconstruct` | 문서 복원을 맡긴 범위만 분석한다. 일반 개발의 변경 대조와 구분한다. |
+| 상세 복원 | `oneploom-reconstruct` | [현재 Codex 대화](../decisions/knowledge/0018-reconstruction.md#현재-실행-방식)에서 원문과 이력을 확인하고 승인한 WIKI만 편집한다. 설치나 평소 개발의 변경 대조와 구분한다. |
 | 선택 기능 | `oneploom-explain`과 Git 역할 `oneploom-issue`·`oneploom-commit`·`oneploom-pr` | 선택한 역할만 추가한다. [기여자용 자산](../evidence/experiments/development/2026-12-15-contributor-skills.md)은 제품에 포함하지 않는다. |
 | 열린 대화에서 WIKI 등록·변경 | `oneploom-connect`와 [공통 연결 절차](../design/runtime/entry.md#일반-codex에서-연결하기) | 요청할 때만 실행한다. 경로 저장, 실제 원문 접근과 권한 부족을 구분한다. |
 
@@ -139,7 +139,9 @@
 
 ## 직접 접근 실행기의 개발 준비
 
-11/23 WIKI 재실행 채택은 위 분석 기능의 구현 책임에 연결했다. [검증 입력 — 「완료 후 재실행의 검증 입력」](../verification/acceptance.md)을 실제 명령, 작업/시도 참조, 근거와 후보 보존, 반영 직전 대조와 완료 반환에 대응해야 한다. 검사 전용 필드를 의미가 다른 WIKI 처리 상태로 재사용하지 않는다. 이 상세 구현을 기본 실행기 등록의 선행 작업으로 끼워 넣거나 현재 완료로 표시하지 않는다.
+이미 복원한 범위를 다시 맡기면 [현재 대화와 실제 WIKI를 대조](../design/knowledge/wiki.md#같은-원문의-추가-검토)한다. 11월 초안에서 구상한 복원용 작업 번호와 후보 저장 절차는 폐기했다. [재실행 검증](../verification/acceptance.md#완료-후-재실행의-검증-입력)에서도 기존 근거가 유효한지, 사용자의 편집을 지키고 필요한 부분만 보완했는지 확인한다.
+
+> 이 절의 나머지는 첫 실행기를 준비할 때의 계획이다. 이후 [사용자 설치와 팀 공유의 경계](../design/runtime/install.md#사용자-설치와-팀-공유의-경계)가 바뀌었다. 계정에 등록한 명령을 사용하며 아래의 프로젝트 내부 실행기 배치를 요구하지 않는다.
 
 11/22 [ADR 0022 — 「11월 22일 첫 제공 범위」](../decisions/runtime/0022-wiki-entry.md)에 따라 MCP 첫 제공을 후속으로 미루고 기존 4단계로 복귀했다. 첫 실행기 단위의 목표는 **등록한 프로젝트/WIKI와 사용자 입력을 보존해 현재 설치된 Codex에 인계하는 것**이다. 설치/역공학/업데이트 전체를 이 명령 하나로 실행하는 것이 아니다. 현재 WSL 예비 도구를 이름만 바꿔 배포하지 않는다.
 
