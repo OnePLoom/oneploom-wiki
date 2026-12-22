@@ -785,7 +785,7 @@ Windows Obsidian, 다른 CLI, 동기화 도구가 모듈의 잠금 규칙을 지
 | 구성 | 지금 확보한 근거 | 실제 사용자 경로에서 남은 확인 |
 | --- | --- | --- |
 | 사용자 편집과 파일 복구 | 최초 설치의 같은 파일 저장, 후속 편집 보호와 중단 재개를 [실제 Windows에서 확인](../../evidence/experiments/recovery/2026-12-09-file-editing.md) | 전체 버전 갱신·제거와 이전 구성 복원은 출시 준비의 별도 조건 |
-| Codex 발견, hook 신뢰, 호출 | 일반 터미널에서 프로젝트 지침과 세 hook 연결, 문서 기반 구현, 수동 압축 후 재개와 단순 질문을 [확인](../../evidence/experiments/runtime/2026-12-09-harness-initialization.md) | 자동 compact와 최종 지원 조합의 검증. 현재 관측을 모든 모델의 규칙 준수로 확대하지 않음 |
+| Codex 발견, hook 신뢰, 호출 | 일반 터미널에서 프로젝트 지침과 세 hook 연결, 문서 기반 구현, 수동 압축 후 재개와 단순 질문을 [확인](../../evidence/experiments/runtime/2026-12-09-harness-initialization.md) | [Windows 설치본과 WSL의 Codex에서 자동 압축 확인](../../evidence/experiments/runtime/2026-12-22_19-57-09-session-resume.md). 최종 Windows 지원 조합은 별도 검증 |
 | 기존 지식, 설정 보존 | 대표 재사용/충돌 입력에서 원문 보존, 후보 승인 적용과 [유효 지침의 실제 로드](../../evidence/experiments/runtime/2026-12-09-rule-integration.md) 확인 | 모든 하네스 조합의 의미 호환성은 미검증. 현재 발견한 필수 결함은 출시 전에 해결 |
 | Windows 내부·외부 WIKI | 설치된 프로그램의 연결과 [실제 문서 수정·작업 재개](../../evidence/experiments/runtime/2026-12-09-harness-initialization.md) 확인 | 최종 배포본의 깨끗한 지원 환경, 프로젝트 이동과 외부 도구 업데이트 전후 검증 |
 | 신규 지식, 상세 복원, 선택 기능, 팀 공유 | 설계/일부 계약. 제품 실사용 근거 없음 | 「설치부터 평소 사용까지」의 흐름과 첫 배포 기능별 완료 조건을 실제 배포 후보로 검증 |
