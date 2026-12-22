@@ -20,5 +20,6 @@
 - [검토 중에 코드나 문서가 바뀌었을 때](knowledge/2026-12-20_18-19-54-wiki-revision.md)
 - [여러 기능에서 조회해도 승인한 대상에만 연결되는지 확인한 결과](knowledge/2026-12-20_20-33-49-wiki-approval.md)
 - [처음 요청한 내용과 실제로 저장한 문서를 대조한 결과](knowledge/2026-12-20_23-14-37-wiki-coverage.md)
+- [팀 WIKI를 복원하다가 대화가 끊겼을 때 다시 시작한 위치](knowledge/2026-12-23_03-27-48-wiki-resume.md)
 - [커밋 단위 조사 자료](development/2026-11-26-commit-boundaries.json)
 - [기여자 스킬과 제품 배포 경계](development/2026-12-15-contributor-skills.md)
