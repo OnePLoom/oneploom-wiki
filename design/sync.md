@@ -192,13 +192,17 @@ PR 작성자는 자신의 PR을 승인할 수 없다. 같은 봇이 WIKI PR을 �
 
 작업 번호를 알면 `oneploom git pr --check 번호 --json`으로 해당 작업부터 확인한다. 번호를 모르고 사용자가 목록 조회를 맡겼을 때만 `oneploom git status --recent --json`으로 최근 10건을 찾는다. 결과 확인에는 이슈 본문이나 PR 양식을 가져오지 않는다.
 
+**PR과 연결한 이슈는 각각 확인한다.** 두 PR을 병합한 뒤에도 팀이 이슈 기능을 끄면 이슈 마감 여부는 확인할 수 없다. 이때 각 PR의 병합과 검사 결과는 그대로 보여 주고, 전체 작업은 `incomplete`로 남긴다. PR 조회도 실패했다면 어느 쪽을 다시 확인해야 하는지 함께 알린다. 저장해 둔 이슈 주소만으로 현재 연결이 유효하다고 판단하지 않는다.
+
+GitHub가 조회 오류와 함께 일부 정보를 보냈더라도 요청한 저장소에서 [이슈 기능이 꺼진 사실](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/disabling-issues)을 확인할 수 있으면 그 설정을 안내한다. 확인할 수 없으면 원인을 추정하지 않는다. 불완전한 응답을 게시나 마감의 근거로 쓰거나 설정을 바꾸지 않는다.
+
 로컬 DB의 `pr_work`가 작업별 대상과 브랜치, 검토한 버전, 이슈와 PR 번호를 연결한다. `pr_requests`는 저장소 ID, 기준 브랜치, 작업 브랜치, 제출 커밋으로 만든 지문을 처음 요청한 작업에 연결한다. 저장소마다 전송 직전에 기록하고 이미 확인한 PR도 같은 방식으로 연결한다. 본문과 인증 정보는 저장하지 않는다.
 
 [개발 중 만든 DB](workflow/storage.md#db-형식의-첫-배포-기준)에 제출 기록을 구분할 표가 없으면 확인된 번호와 알 수 없는 상태를 구분해 안내한다. 요청 이력이 없다는 가정으로 새 PR을 보내지 않는다. 로컬 기록을 보존하고 실제 대상 저장소에서 제출 결과를 확인할 수 있도록 안내한다.
 
 같은 사본에서 처음에 한 곳만 맡겼다가 두 저장소를 함께 맡기거나 그 반대로 재개해도 저장소별로 확인한 번호를 따른다. 원래 작업에 번호가 비어 있으면 따로 완료한 같은 제출의 번호로 조회한다. 조회는 기록을 바꾸지 않는다. 응답을 잃었던 제출의 번호를 확인하고 반영할 때는 원래 작업에서도 그 번호를 사용한다. 다른 사본에서 동시에 보낸 요청을 잠그지는 않는다. [검증한 중단 시점과 한계](../evidence/experiments/runtime/2026-12-22_01-53-23-share-scope.md)를 참고한다.
 
-PR 게시와 조회가 성공해도 CI는 실패할 수 있다. `status`와 종료 코드는 작업의 진행 상태를 나타낸다. Codex는 제출 버전이 일치하는 각 PR의 `checks`에서 [GitHub의 커밋 검사 집계](https://docs.github.com/en/graphql/reference/commits#statusstate)를 따로 확인한다.
+PR 게시와 조회가 성공해도 CI는 실패할 수 있다. `status`와 종료 코드는 작업의 진행 상태를 나타낸다. Codex는 제출 버전이 일치하는 각 PR의 `checks`에서 [GitHub의 커밋 검사 집계](https://docs.github.com/en/graphql/reference/commits#statusstate)를 따로 확인한다. 버전이 달라지면 해당 PR의 번호와 변경 사실은 보여 주되, 다른 버전의 검사와 승인 결과는 안내와 JSON에서 제외한다.
 
 | 제출 커밋의 검사 결과 | 안내와 후속 처리 |
 | --- | --- |
