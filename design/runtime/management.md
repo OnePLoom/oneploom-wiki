@@ -112,20 +112,27 @@ py -3 "<배포 폴더>\oneploom.py" update [--project PATH] [--check] [--retry |
 
 ### 입력과 준비, 적용의 구분
 
-기존 기본 명령에 아래 동작을 연결한다. `command install/repair/remove`는 개발 배포 후보에 구현했고, 전체 프로젝트의 `install`은 후속 명세다. 파일 또는 표준 입력으로 데이터를 전달하는 옵션은 `--input FILE`과 `--input -`다. 표준 입력은 다른 프로그램이 내용을 넘기는 통로이며 일반 사용자의 정상 설치에는 JSON 작성을 요구하지 않는다.
+기존 기본 명령에 아래 동작을 연결한다. `command install/update/repair/remove`는 개발 배포 후보에 구현했고, 전체 프로젝트의 `install`은 후속 명세다. 파일 또는 표준 입력으로 데이터를 전달하는 옵션은 `--input FILE`과 `--input -`다. 표준 입력은 다른 프로그램이 내용을 넘기는 통로이며 일반 사용자의 정상 설치에는 JSON 작성을 요구하지 않는다.
 
 ```text
+# 프로젝트 일괄 설치 제안. 현재 배포 후보에서는 실행하지 않는다.
 oneploom.py install [--project PATH] [--input FILE|-] [--preview|--prepare] [--json]
 oneploom.py install --apply --input FILE|- [--project PATH] [--json]
+
+# 계정 명령 관리
 oneploom.py command install [--preview|--prepare] [--json]
 oneploom.py command install --apply --input FILE|- [--json]
+oneploom.py command update [--preview|--prepare] [--json]
+oneploom.py command update --apply --input FILE|- [--json]
 oneploom.py command repair [--preview|--prepare] [--json]
 oneploom.py command repair --apply --input FILE|- [--json]
 oneploom.py command remove [--preview|--prepare] [--json]
 oneploom.py command remove --apply --input FILE|- [--json]
 ```
 
-실제 외부 호출에는 앞 절의 Python과 배포 파일 경로를 붙인다. `--preview`, `--prepare`, `--apply`는 서로 함께 사용할 수 없다. 초기 입력을 새로 받는 준비와 이미 고정한 계획을 적용하는 입력도 섞지 않는다. `--apply`의 `--project`는 계획에 고정된 실제 대상을 대조하는 선택 옵션이며 대상을 바꾸지 않는다. 불일치하거나 새 기능/WIKI 경로를 함께 넘기면 입력 오류다. `--json`은 숨은 질문을 띄우지 않는다. 필요한 선택이 빠졌다면 `needs_input`과 `required_inputs`를 반환한다.
+실제 외부 호출에는 앞 절의 Python과 배포 파일 경로를 붙인다. `--preview`, `--prepare`, `--apply`는 서로 함께 사용할 수 없다. 초기 입력을 새로 받는 준비와 이미 고정한 계획을 적용하는 입력도 섞지 않는다. 계정 명령 관리에는 프로젝트 경로를 입력하지 않는다. `--json`은 질문을 띄우지 않는다. 등록에 확인이 필요하면 `needs_input`과 `registration_confirmation_required`를 반환한다. `changes`에 표시한 변경에 대한 실제 응답과 `plan_ref`를 전달해야 한다.
+
+프로젝트 일괄 설치 제안에서 `--apply`의 `--project`는 계획에 고정된 대상과 일치하는지 확인하는 용도다. 대상이 바뀌거나 새 기능이나 WIKI 경로가 함께 들어오면 입력 오류로 처리한다.
 
 | 동작 | 저장과 결과 |
 | --- | --- |
@@ -243,9 +250,9 @@ oneploom.py command remove --apply --input FILE|- [--json]
 
 `--preview`는 필요한 현재 상태를 읽어 계획과 미확인을 보여주고 변경하지 않는다. DB/등록 파일 생성, 환경 준비, PATH 변경, 자동 다운로드와 AI 호출도 하지 않는다. 미래에 수행할 검사를 미리보기의 PASS로 표시하지 않는다. `--json`은 미리보기와 준비/적용의 결과를 같은 형식으로 반환하며, 미완성 입력은 질문 없이 `needs_input`으로 반환한다. 준비에서만 보존한 plan_ref를 반환하고 미리보기에는 만들지 않는다. 해석할 수 없는 명령은 입력 오류와 해당 도움을 제공한다.
 
-반환은 [공통 형식 — 「명령 결과의 형식」](entry.md)을 확장한다. `operation`은 `install`, `command.install`, `command.repair`, `command.remove`, `stage`는 `plan` 또는 `apply`로 구별한다. `plan/ready`는 계획 확인을 위한 준비가 끝났다는 뜻이며 적용 허가/성공이 아니다. `apply/ready`는 그 작업의 필수 효과와 완료 검증까지 끝난 경우다. 계획/범위가 달라지면 옛 확인을 재사용하지 않는다. 내부 DB 테이블이나 상태 파일 전체를 출력 계약에 복제하지 않는다.
+반환은 [공통 형식 — 「명령 결과의 형식」](entry.md#명령-결과의-형식)을 확장한다. 계정 명령의 `operation`은 `command.install`, `command.update`, `command.repair`, `command.remove`, `stage`는 `plan` 또는 `apply`로 구별한다. `plan/ready`는 계획 확인을 위한 준비가 끝났다는 뜻이며 적용 허가/성공이 아니다. `apply/ready`는 그 작업의 필수 효과와 완료 검증까지 끝난 경우다. 계획/범위가 달라지면 옛 확인을 재사용하지 않는다. 내부 DB 테이블이나 상태 파일 전체를 출력 계약에 복제하지 않는다.
 
-기존 종료 코드 0~5와 `message`, `reason`, `next_action`을 사용한다. 새 입력/동의가 필요하면 3, 미지원이면 5, 실행 중 실패/결과 불명이면 1로 구별하며 인자 오류는 2다. 사용자가 보류/취소한 경우는 4이며 최초 필수 변경 전이면 변경하지 않는다. 설치 이후의 선택적 정리 취소는 앞선 설치 성공을 취소로 바꾸지 않는다. `command` 관리에 프로젝트/WIKI 경로를 임의로 채우지 않는다. 실패한 일부 단위가 있는데 전체를 성공으로 반환하지 않는다.
+개발본은 종료 코드 0~5와 `reason`으로 상태를 구분하고 `message`에서 다음 행동을 안내한다. 새 입력이나 사용자 조치가 필요하면 3, 미지원이면 5, 실행 중 실패/결과 불명이면 1로 구별하며 인자 오류는 2다. 사용자가 보류/취소한 경우는 4이며 최초 필수 변경 전이면 변경하지 않는다. 설치 이후의 선택적 정리 취소는 앞선 설치 성공을 취소로 바꾸지 않는다. `command` 관리에 프로젝트/WIKI 경로를 임의로 채우지 않는다. 실패한 일부 단위가 있는데 전체를 성공으로 반환하지 않는다.
 
 사용자 안내는 대상 → 수행 중인 작업 → 완료/미완료 → 필요한 다음 행동으로 구성한다. 긴 진행에는 현재 단계와 취소 방법을 보이고 원인이 필요한 경우만 상세 로그 위치를 연결한다. 오류 메시지에 내부 예외 추적만 보여주거나, 정상 완료 뒤 내부 파일 경로를 사용자가 기억해야 할 필수 정보로 나열하지 않는다. 오프라인에서도 즉시 필요한 조치를 알 수 있게 하고 비밀값은 안내/로그에 넣지 않는다.
 
@@ -264,6 +271,8 @@ oneploom.py command remove --apply --input FILE|- [--json]
 정상 시작에서는 사용자별 공통 CLI가 프로젝트의 연결 DB를 읽고 하네스를 준비한 뒤 Codex를 호출한다. 계정별 명령 설치 이력으로 WIKI를 선택하거나 프로젝트 안의 Python 실행기를 찾지 않는다. 현재 검증과 미실행은 [명령 관리 관측](../../evidence/experiments/runtime/2026-12-08-command-management.md)에 둔다.
 
 ### 같은 명령으로 재개할 때
+
+Python 실행 환경을 생성하다 멈췄는지, 그 안에 OnepLoom을 설치하다 멈췄는지 진행 화면과 오류 안내에 같은 단계 이름을 쓴다. 설치 위치 아래에 여러 단계의 폴더가 생긴다. Windows의 경로 길이 제한과 쓰기 권한, 디스크 공간, 지원 Python에서 venv와 pip를 쓸 수 있는지 확인한 뒤 같은 명령으로 재개한다. 하위 프로세스의 출력에서 원인을 추측하거나 그 출력을 그대로 표시하지 않는다. 시스템 정책과 설치 위치를 임의로 바꾸지 않는다.
 
 작업의 계획/승인과 파일/PATH의 변경 의도를 먼저 DB에 저장한다. 중단 후에는 실제 파일 식별과 내용을 다시 읽어 이미 실행한 변경을 반복하지 않는다. 미완성 후보는 남겨 두고 승인된 같은 본문을 다른 후보 이름에 다시 준비한다. 다른 파일이 들어선 최종 경로는 덮지 않는다. DB 완료 뒤 참조 해제만 남았으면 이전 설치/PATH 단계를 다시 실행하지 않는다.
 
