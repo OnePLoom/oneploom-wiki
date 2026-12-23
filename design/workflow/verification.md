@@ -30,7 +30,7 @@
 
 [IDE 파일 정렬](https://www.jetbrains.com/help/idea/mcp-server.html#formatting-tools)이나 [파일을 지정하는 팀 명령](https://prettier.io/docs/cli)은 파일을 그대로 넘길 수 있다. 함수별로 잘라서 정렬하면 파일의 다른 부분이 팀 설정과 다르게 남는다.
 
-[팀 명령을 사용한 실험](../../evidence/experiments/runtime/2026-12-16_23-01-53-format-changes.md)과 [IntelliJ 팀 프로필 비교](../../evidence/experiments/runtime/2026-12-23_05-33-44-ide-format.md)에서 파일 전체의 정렬과 기존 편집의 보존을 확인했다. 새 연결 방식을 검토할 때는 [같은 구현에서의 사용량](../../verification/acceptance.md#프로젝트-포맷터와-사용자-편집)도 확인한다. 선택 정렬을 위해 모델 호출을 늘리는 방식을 기본 절차로 추가하지 않는다.
+[팀 명령](../../evidence/experiments/runtime/2026-12-16_23-01-53-format-changes.md)과 [IntelliJ 팀 프로필](../../evidence/experiments/runtime/2026-12-23_05-33-44-ide-format.md)을 사용한 사본에서 파일 전체의 정렬과 기존 편집의 보존을 확인했다. [추가 비용](../../evidence/experiments/runtime/2026-12-23_08-39-41-format-cost.md)을 확인할 때는 팀 명령에서 정렬을 켜는 경우와 검증 지침이 바뀌는 경우를 [따로 비교한다](../../verification/acceptance.md#프로젝트-포맷터와-사용자-편집). 선택 정렬을 위해 모델 호출을 늘리는 방식을 기본 절차로 추가하지 않는다.
 
 
 ## 이식성을 위한 공통 제약
