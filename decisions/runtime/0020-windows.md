@@ -3,7 +3,7 @@
 - 날짜와 채택: 2026-11-11
 - 설계 상태: `accepted` — Windows 직접 실행을 첫 배포 기준으로, WSL/Linux 정식 지원은 후속으로 둔다.
 - 대체: [ADR 0013](0013-platform-history.md)의 첫 제품 실행, 코드 저장 범위. 개인 WIKI 이전과 당시 검증 근거는 보존한다.
-- 구현 및 검증: Windows에서 [설치된 명령으로 실제 WIKI 사용](../../evidence/experiments/runtime/2026-12-08-installed-command-flow.md)을 확인했다. 최소 지원 조합과 최종 배포본의 설치·갱신·복원 검증은 남았다.
+- 구현 및 검증: Windows에서 [설치된 명령으로 실제 WIKI 사용](../../evidence/experiments/runtime/2026-12-08-installed-command-flow.md)을 확인했다. [로컬 배포 후보에서 시험한 조합](../../evidence/experiments/runtime/2026-12-23_13-41-41-windows-support.md)을 바탕으로 최소 지원 조합을 정한다. 최종 배포본의 설치·갱신·복원 검증은 남았다.
 
 ## 결정과 근거
 
