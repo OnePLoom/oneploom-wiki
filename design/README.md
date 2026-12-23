@@ -36,6 +36,6 @@
 | 빠진 지식을 복원하거나 보류한 답을 전달한다 | [자료를 열기 전](knowledge/wiki.md#복원-전-본문-점검) → [판본 선택](knowledge/wiki.md#복원할-코드의-기준) → [현재 동작과 과거 결정](knowledge/wiki.md#선택한-변경과-결정-근거-보강) → [보류 후 재개](knowledge/wiki.md#보류한-질문에-답하고-재개) → [승인과 저장](knowledge/wiki.md#여러-문서의-승인-반영) | [현재 실행 방식](../decisions/knowledge/0018-reconstruction.md#현재-실행-방식), [기존 방식의 한계](../evidence/experiments/knowledge/2026-12-17_21-44-24-wiki-links.md), [저장한 문서만으로 다시 찾은 결과](../evidence/experiments/knowledge/2026-12-20_23-14-37-wiki-coverage.md#원래-팀-문서에서-다시-시작해도-답을-찾을-수-있는가) |
 | 대화가 끊기거나 파일 반영 도중 중단됐다 | [세션 복구](workflow/recovery.md)에서 중단된 작업을 구분한다. [WIKI 복원](knowledge/wiki.md#중단된-보강-확인)은 대화와 실제 문서, 설치와 갱신은 [저장한 작업 기록](workflow/storage.md)을 확인한다 | [저장 결정](../decisions/workflow/0021-recovery-storage.md)과 [보존·정리](workflow/maintenance.md) |
 | 업데이트 실패 뒤 기존 작업으로 돌아간다 | [갱신과 복원](runtime/update.md) → [사용자 변경 보존](../decisions/runtime/0011-preservation.md) | [수용 입력](../verification/acceptance.md)과 [갱신 및 전체 복원 관측](../evidence/experiments/runtime/2026-12-15_16-02-16-project-update.md) |
-| 선택한 Git 작업을 맡긴다 | [기능 선택](module.md) → [코드와 WIKI 연결](sync.md) | [원격 연계 결정](../decisions/integration/0017-work-sync.md)과 [실제·모의 구분](../evidence/experiments/runtime/2026-12-15_01-34-13-git-workflow.md) |
+| 선택한 Git 작업을 맡긴다 | [기능 선택](module.md) → [코드와 WIKI 연결](sync.md) | [원격 연계 결정](../decisions/integration/0017-work-sync.md)과 [설치본의 게시와 마감 확인](../evidence/experiments/runtime/2026-12-23_11-28-06-git-flow.md) |
 
 [로컬 AI](integration/local-ai.md)와 [MCP](integration/mcp.md)는 비교·검토 자료다. 첫 배포의 기본 사용을 위해 별도 서비스를 설치할 필요는 없다.
