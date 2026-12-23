@@ -1241,7 +1241,7 @@ DB 참조 수집의 부분 구현과 Windows 검사는 [인계 참조 조회](..
 
 12월 6일에 [두 공식 설치에서 외부 WIKI를 편집하고 대화를 재개](../evidence/experiments/runtime/2026-12-06_09-03-24-wiki-user-flow.md)했다. 7일에 [안정 API로 조회](../evidence/experiments/runtime/2026-12-07-stable-metadata.md)했고 8일에 [npm 공개 진입과 Codex 옵션 인계](../evidence/experiments/runtime/2026-12-08-codex-entry.md)를 검증했다.
 
-12월 23일에는 [같은 Windows 설치본을 유지한 전후 시험](../evidence/experiments/runtime/2026-12-23_13-41-41-windows-support.md)에서 정책 조회 규격과 오류 처리도 점검했다. 등록 정보의 오류, 실제 비활성화와 사용자가 검토하지 않은 상태를 구분한다. 준비와 최초 저장 직전의 실패는 파일을 바꾸지 않아야 한다. 저장 뒤에는 이미 적용한 범위와 사용자가 등록을 확인할 방법을 안내한다. 최종 배포물의 실제 로그인과 설치 환경은 [출시 준비 V1-03](../development/release-readiness.md)에 남겨 둔다.
+12월 23일에는 [같은 Windows 설치본을 유지한 전후 시험](../evidence/experiments/runtime/2026-12-23_13-41-41-windows-support.md)에서 정책 조회 규격과 오류 처리도 점검했다. 훅과 스킬별로 실제 응답 형식을 사용하고 필수 항목을 하나씩 뺐을 때 정상적인 빈 목록과 구별하는지 확인한다. 설치, 갱신과 해제에서 등록 정보의 오류, 실제 비활성화와 사용자가 검토하지 않은 상태를 구분한다. 준비와 최초 저장 직전의 실패는 파일을 바꾸지 않아야 한다. 저장 뒤에는 이미 적용한 범위와 사용자가 등록을 확인할 방법을 안내한다. 최종 배포물의 실제 로그인과 설치 환경은 [출시 준비 V1-03](../development/release-readiness.md)에 남겨 둔다.
 
 ### Codex 설정 상속의 검증 입력
 
