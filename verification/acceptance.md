@@ -372,7 +372,7 @@ OS 사용자 폴더 조회, 파일 쓰기와 Git 제외, AI CLI의 실제 쓰기
 | DB 오류와 복구 | 빈/손상/미지원/WAL 거부, 소유가 확인된 인계 재개. [E-034](../evidence/issues.md)와 [Windows 보완](../evidence/experiments/recovery/2026-12-06-windows-ci.md) | 임의 손상 DB의 진단/복원 명령 V1-05. 거부를 복구 성공으로 표시하지 않음 |
 | 승인/취소/재전달 | [현재 결정과 연결의 동시 저장](../evidence/experiments/recovery/2026-12-01_12-12-08-connection-apply.md), [미확인 계획의 취소](../evidence/experiments/runtime/2026-12-06-pending-connection.md) | 다른 기능에서도 같은 확인/반영 계약을 소비해야 함 |
 | 백업/정리/이전 구성 | [유실 사본 복구와 인계](../evidence/experiments/recovery/2026-12-06_00-31-51-backup-repair-execution.md) | 일반 설치/갱신 전체 복원 V1-02, 백업/정리 명령 V1-05 |
-| 실제 연결/시작/재개 | [두 공식 설치의 실제 WIKI 수정/재개](../evidence/experiments/runtime/2026-12-06_09-03-24-wiki-user-flow.md), [현재 설정 상속](../evidence/experiments/runtime/2026-12-06_08-03-10-codex-settings.md) | 최종 배포물/내부 WIKI/지원 조합 V1-03 |
+| 실제 연결/시작/재개 | [두 공식 설치의 실제 WIKI 수정/재개](../evidence/experiments/runtime/2026-12-06_09-03-24-wiki-user-flow.md), [현재 설정 상속](../evidence/experiments/runtime/2026-12-06_08-03-10-codex-settings.md), [로컬 후보의 프로젝트 안팎 WIKI와 도구 갱신](../evidence/experiments/runtime/2026-12-23_13-41-41-windows-support.md) | 최종 배포물과 실제 로그인 환경의 지원 조합 V1-03 |
 
 미확인 계획 취소는 이전 출력/대상 위치표를 잃은 상태, 실제 확인 뒤 새 연결, Enter/EOF/JSON의 쓰기 없음, 승인/인계 중 보호, 확인 중 결정 변경과 다른 프로젝트 거부를 검사한다. 취소할 계획이 없으면 기록/DB를 만들지 않는다. 취소 성공이 이미 반영한 연결의 롤백을 뜻하지 않는다.
 
@@ -1239,7 +1239,9 @@ DB 참조 수집의 부분 구현과 Windows 검사는 [인계 참조 조회](..
 
 기록에는 OnepLoom 산출물과 적용 자산의 동일성, 갱신 전후 실제 호스트/실행 의존성 버전, 사용한 공개 계약, 입력과 결과, 보존 확인과 남은 한계를 남긴다. 모델 답변의 문구 일치나 시험 실행 시간만으로 기능/성능 동등성을 판정하지 않는다. 자동/모의 검사는 모델 호출 없이 진행하고 실제 AI 사용 검증은 합의한 범위와 비용으로 따로 수행한다.
 
-현재 두 공식 설치의 [실제 외부 WIKI 편집/재개](../evidence/experiments/runtime/2026-12-06_09-03-24-wiki-user-flow.md)는 현재 사용의 근거이며, 동일 배포본을 유지한 업데이트 전후 시험의 완료 근거는 아니다. `experimentalApi`의 불필요한 허용은 제거하고 [현재 두 공식 설치의 안정 조회](../evidence/experiments/runtime/2026-12-07-stable-metadata.md)를 확인했다. [공개 npm 진입과 Codex 옵션 위임](../evidence/experiments/runtime/2026-12-08-codex-entry.md)으로 cmd 본문/일반 옵션 목록 의존을 제거하고 현재 두 설치의 실제 오류 전달을 확인했다. 실제 배포 자산을 포함한 업데이트 전후 검증은 [출시 준비 V1-03](../development/release-readiness.md)에 미완료로 유지한다.
+12월 6일에 [두 공식 설치에서 외부 WIKI를 편집하고 대화를 재개](../evidence/experiments/runtime/2026-12-06_09-03-24-wiki-user-flow.md)했다. 7일에 [안정 API로 조회](../evidence/experiments/runtime/2026-12-07-stable-metadata.md)했고 8일에 [npm 공개 진입과 Codex 옵션 인계](../evidence/experiments/runtime/2026-12-08-codex-entry.md)를 검증했다.
+
+12월 23일에는 [같은 Windows 설치본을 유지한 전후 시험](../evidence/experiments/runtime/2026-12-23_13-41-41-windows-support.md)에서 정책 조회 규격과 오류 처리도 점검했다. 등록 정보의 오류, 실제 비활성화와 사용자가 검토하지 않은 상태를 구분한다. 준비와 최초 저장 직전의 실패는 파일을 바꾸지 않아야 한다. 저장 뒤에는 이미 적용한 범위와 사용자가 등록을 확인할 방법을 안내한다. 최종 배포물의 실제 로그인과 설치 환경은 [출시 준비 V1-03](../development/release-readiness.md)에 남겨 둔다.
 
 ### Codex 설정 상속의 검증 입력
 

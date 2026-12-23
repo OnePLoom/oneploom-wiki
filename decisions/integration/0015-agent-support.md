@@ -2,7 +2,7 @@
 
 - 날짜: 2026-11-02
 - 설계 상태: `accepted` — 2026-11-02 B의 공통 책임 분리, Codex 우선 검증 원칙 채택
-- 구현 및 검증: [두 공식 Codex 설치의 시작·재개](../../evidence/experiments/runtime/2026-12-06_09-03-24-wiki-user-flow.md)를 확인했다. 같은 배포본의 외부 업데이트 전후 검증은 남았고 다른 호스트는 후속이다.
+- 구현 및 검증: [두 공식 Codex 설치의 시작·재개](../../evidence/experiments/runtime/2026-12-06_09-03-24-wiki-user-flow.md)를 확인했다. [같은 로컬 배포 후보의 외부 도구 갱신](../../evidence/experiments/runtime/2026-12-23_13-41-41-windows-support.md)도 확인했다. 최종 배포본의 검증은 남아 있다. 다른 호스트 지원은 후속 작업이다.
 - 상세와 출처: [AI 도구, WIKI 검토 — 「AI 도구 호환성」](../../discussions/integration/ai-tools.md)
 
 ## 문제
