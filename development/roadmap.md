@@ -14,7 +14,7 @@
 | --- | --- |
 | 명령과 설치 | [프로젝트 발견](https://github.com/OnePLoom/oneploom/issues/1), [연결과 시작](https://github.com/OnePLoom/oneploom/issues/8), [사용자 명령](https://github.com/OnePLoom/oneploom/issues/11), [프로젝트 준비](https://github.com/OnePLoom/oneploom/issues/13), [진행 표시와 임시 자료 정리](https://github.com/OnePLoom/oneploom/issues/17) |
 | 복원과 일상 개발 | [요구와 상세 문서의 복원](https://github.com/OnePLoom/oneploom/issues/19), [수동·대화형 변경의 WIKI 대조](https://github.com/OnePLoom/oneploom/issues/23), [테스트 보강과 재개](https://github.com/OnePLoom/oneploom/issues/25), [팀 포맷터 적용](https://github.com/OnePLoom/oneploom/issues/62) |
-| 선택 Git 작업 | [PR 연계](https://github.com/OnePLoom/oneploom/issues/27), [이슈·커밋·PR과 기존 Project](https://github.com/OnePLoom/oneploom/issues/29), [게시 전 보호와 중단 뒤 대조](https://github.com/OnePLoom/oneploom/issues/33), [답변과 Git 작업 기록](https://github.com/OnePLoom/oneploom/issues/64), [이슈와 PR 재조회](https://github.com/OnePLoom/oneploom/issues/80) |
+| 선택 Git 작업 | [PR 연계](https://github.com/OnePLoom/oneploom/issues/27), [이슈·커밋·PR과 기존 Project](https://github.com/OnePLoom/oneploom/issues/29), [게시 전 보호와 중단 뒤 대조](https://github.com/OnePLoom/oneploom/issues/33), [답변과 Git 작업 기록](https://github.com/OnePLoom/oneploom/issues/64), [이슈와 PR 재조회](https://github.com/OnePLoom/oneploom/issues/80), [Git 연결과 충돌 확인](https://github.com/OnePLoom/oneploom/issues/84). [두 개발본을 비교한 결과](../evidence/experiments/runtime/2026-12-24_20-29-54-git-connection.md)에서 게시 범위와 충돌 해결 후 재검사를 확인했다. |
 | 작업 사본 | [목록 등록과 선택](https://github.com/OnePLoom/oneploom/issues/36), [이동 후 재연결](https://github.com/OnePLoom/oneploom/issues/38), [WIKI 변경과 기록 분리](https://github.com/OnePLoom/oneploom/issues/40), [열린 대화에서 등록·변경](https://github.com/OnePLoom/oneploom/issues/44) |
 | 설치 후 관리 | [프로젝트 갱신·복원](https://github.com/OnePLoom/oneploom/issues/46), [공식 배포본 설치와 계정 갱신](https://github.com/OnePLoom/oneploom/issues/48), [하네스 해제·재적용](https://github.com/OnePLoom/oneploom/issues/50), [저장 중 원본 보호](https://github.com/OnePLoom/oneploom/issues/52) |
 | 기존 하네스 | [사용자 편집과 세션 복구의 공존](https://github.com/OnePLoom/oneploom/issues/58). 설치·갱신·해제 전후에 팀 훅과 편집을 보존한다. WIKI 복원도 현재 대화의 설정과 권한을 따른다. |
@@ -104,8 +104,6 @@
 [IntelliJ의 팀 프로필로 직접 정렬한 결과](../evidence/experiments/runtime/2026-12-23_05-33-44-ide-format.md)와 일반 대화의 최종 파일을 대조했다. 사용자가 미리 편집한 줄과 부분 스테이징은 유지됐다. [후속 측정](../evidence/experiments/runtime/2026-12-23_08-39-41-format-cost.md)에서는 팀 명령 안에서 정렬을 실행한 시간과 Codex가 검증 지침을 읽고 사용한 토큰을 구분했다.
 
 [Git 작업을 맡긴 두 시험 저장소](../evidence/experiments/runtime/2026-12-23_11-28-06-git-flow.md)에서 첫 PR을 만든 직후 중단하고 같은 작업으로 재개했다. PR을 더 만들지 않고 사람이 두 곳을 차례로 병합한 뒤 이슈를 마감했다. 이슈를 확인하지 못한 경우와 PR 버전이 달라진 경우의 안내를 구분했다.
-
-[Git 연결과 충돌 확인](https://github.com/OnePLoom/oneploom/issues/84)은 첫 설치 시험과 따로 진행했다. [두 개발본을 비교한 결과](../evidence/experiments/runtime/2026-12-24_20-29-54-git-connection.md)에서 코드와 WIKI를 따로 공유할 때의 동작과 사용자가 충돌을 해결한 뒤의 재검사를 확인했다. 최종 배포 후보에서는 기존 팀 설정을 유지한 채 이슈와 PR을 다시 확인한다.
 
 **다음은 깨끗한 Windows 환경에서 처음 설치한 사람이 실제 작업을 이어 갈 수 있는지 확인하는 단계다.** [로컬 후보에서 대조한 조합](../evidence/experiments/runtime/2026-12-23_13-41-41-windows-support.md)을 출발점으로 삼는다. 같은 설치본에서 현재 계정으로 로그인한 Codex의 첫 연결과 권한 확인, 일반 대화 재개, WIKI 복원 중단과 재개를 확인한다. [출시 조건](release-readiness.md#v1-전에-남은-필수-작업)에는 팀 정책에 따른 실제 승인과 필수 검사도 남아 있다.
 
