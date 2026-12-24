@@ -103,9 +103,9 @@ workspace/
 └── wiki/        OnepLoom의 개발 지식, 독립 Git
 ```
 
-완료된 기술 내용의 기준은 이 WIKI다. 과거 토의는 당시 상태로 구분하고 최신 결정에 연결한다. 최초 커밋은 개발 기록의 시작이며 기능 완료나 릴리스가 아니다. 아직 원격 저장소를 생성하거나 공개하지 않았다.
+완료된 기술 내용의 기준은 이 WIKI다. 과거 토의는 당시 상태로 구분하고 최신 결정에 연결한다. 11/23의 최초 커밋은 개발 기록의 시작이었다. 당시에는 두 저장소를 원격에 공개하기 전이었다.
 
-여러 Git 저장소를 하나의 개발 프로젝트로 관리할 수 있지만 Git 이력과 접근 권한은 각각 별개다. GitHub Projects나 Organization을 도입했다는 뜻이 아니며, 실제 두 커밋/PR로 대응을 남긴다. [GitHub Projects](https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects).
+이후 두 저장소에서 각각 PR을 검토하고 공통 이슈를 Project에 연결했다. [개발 브랜치와 실제 통합 기록](../decisions/development/0012-branches.md)을 참고한다. Git 이력과 접근 권한은 저장소마다 독립적이다. 제품을 쓰는 팀은 [선택한 Git 작업](sync.md#선택한-git-작업)에 따라 WIKI를 원격 없이 사용할 수도 있다. [GitHub Projects](https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects).
 
 ### 비밀값을 남기지 않는 문서화
 
