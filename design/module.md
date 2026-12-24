@@ -207,7 +207,7 @@ PowerShell은 별칭, 함수, cmdlet, 외부 실행 파일 순서로 이름을 �
 | 제품 표시 이름 | **OnepLoom** 채택. 한글 발음 제안은 원피룸 |
 | 제품 명령과 [코드 저장소](https://github.com/OnePLoom/oneploom) | `oneploom`. 사용자별 등록과 공식 릴리스 검증은 서로 다른 단계 |
 | [기술 WIKI](https://github.com/OnePLoom/oneploom-wiki) | `oneploom-wiki`. 제품 개발의 요구·설계·결정·검증 근거를 관리 |
-| 프로젝트의 공유 자산 | 적용한 지침, `.agents/skills/`의 선택된 역할, Codex 훅과 `oneploom/followup.py`. [설치](runtime/install.md)에서 기존 자산과 대조 |
+| 프로젝트의 공유 자산 | 적용한 지침, `.agents/skills/`의 선택된 역할, Codex 훅, `oneploom/followup.py`와 [하네스의 고지](runtime/install.md#팀에-전달하는-oneploom-고지). 설치 때 기존 자산과 대조 |
 | 작업 사본의 로컬 상태 | `.oneploom/` 하위 전체를 Git에서 제외한다. `state/`의 DB와 `followup/`의 개발 재개 자료를 구분 |
 | 제품이 제공할 skill 이름 접두어 | `oneploom-<역할>`. 실제 필요한 역할과 발견 경로는 설치 명세를 따름 |
 
