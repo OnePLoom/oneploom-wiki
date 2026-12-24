@@ -20,6 +20,8 @@ DB 저장 기반의 존재와 기능별 적용 시점은 구분한다. v1의 설
 
 파일과 책임을 나눠도 DB는 하나이며 구조, metadata와 첫 작업/계획은 같은 트랜잭션에서 저장한다. 파일 보호의 공유 범위, 기존 DB의 조회/쓰기와 실패/중단 계약도 유지한다. [DB 책임 분리 검증](../../evidence/experiments/recovery/2026-12-01_08-16-18-state-boundary.md)에서 기존 301개를 포함한 Windows 전체 304개와 SQL 정의 보존을 확인했다. 실제 CLI 연결 저장이나 이전/복구 전체의 완료는 아니다.
 
+[Git 작업](../sync.md#어디에-공유할지-정하기)에서 사본별로 저장하는 값은 자동화 사용 여부와 사용자가 로컬로 제한한 대상이다. 원격 주소, 인증 정보나 게시 권한은 저장하지 않는다. 제한이 없던 개발본의 DB는 상태 조회만으로 수정하지 않는다. 선택을 바꿔도 기존 이슈와 PR의 전송 기록은 보존한다.
+
 생성 순서와 포함 여부는 코드 저장소의 [최초 생성기](https://github.com/OnePLoom/oneploom/blob/main/oneploom/state/initialization.py)와 [기능별 SQL](https://github.com/OnePLoom/oneploom/tree/main/oneploom/state/sql)이 소유한다. 역할별로 파일을 나누되 작업 사본마다 운영 DB 하나를 쓴다.
 
 | 찾아볼 대상 | 확인할 SQL |
