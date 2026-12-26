@@ -702,10 +702,10 @@ v1은 한 프로젝트의 적용본 한 벌을 설치하고 재사용한다. 이
 | --- | --- |
 | 기존 유효 AGENTS/override/설정 대체 파일의 필요한 구간 | Direct/Scoped/Harness 판단, 조건별 게이트와 최소 라우팅. 동등한 기존 규칙은 재사용하며 승인한 구간만 수정. 실제 선택 중인 지침에만 합의한 변경을 적용하며 새 우선 파일로 기존 지침을 가리지 않음. 복원 시에는 일반 경로 확인보다 [자료를 열기 전의 안내](../knowledge/wiki.md#복원-준비의-조회-명령)가 먼저 적용되어야 함 |
 | `.agents/skills/oneploom-{connect,docs,write-tests,verify,retry,runbook,followup,reconstruct}/SKILL.md` | 필요한 조건에서만 세부 절차 읽기. 사용자 수정과 무관한 개인 skill 보존 |
-| `.codex/hooks.json`의 세 이벤트 | SessionStart, PreCompact, PostCompact에서 `oneploom followup` 호출. 기존 JSON/TOML 등록과 다른 hook 보존 |
+| `.codex/hooks.json`의 두 이벤트 | `SessionStart`와 `PreCompact`에서 `oneploom followup` 호출. 기존 JSON과 TOML의 다른 등록 보존 |
 | `oneploom/followup.py` | 프로젝트가 편집할 복구 처리기. 설치된 공통 프로그램이 현재 작업 사본에서 호출 |
 | `oneploom/LICENSE` | 팀에 전달하는 OnepLoom 고지. 이 제품에서 가져온 하네스에만 적용 |
-| `.oneploom/followup/` | 단일 active, 필요한 범위의 scope와 관측/확인 표시. Git 제외. 설치 시 대화나 active 본문을 생성하지 않음 |
+| `.oneploom/followup/` | [작업별 메모와 파일 범위](../workflow/records.md#파일과-소유), 필요할 때만 확인 표시와 압축 관측. Git 제외. 설치만으로 빈 메모를 만들지 않음 |
 
 Codex의 [skill 발견과 필요한 본문 읽기](https://learn.chatgpt.com/docs/build-skills), [AGENTS 우선순위](https://learn.chatgpt.com/docs/agent-configuration/agents-md), [hook 입력/출력과 신뢰](https://learn.chatgpt.com/docs/hooks)를 사용한다. OnepLoom은 전역 설정, 사용자가 비활성화한 기능과 hook 신뢰를 대신 변경하지 않는다. 파일 저장 완료와 실제 Codex 로드/승인, 모델이 해당 절차를 사용한 결과는 별도로 확인한다.
 
@@ -732,7 +732,7 @@ Codex의 [skill 발견과 필요한 본문 읽기](https://learn.chatgpt.com/doc
 - Codex가 실제로 읽는 지침을 확인한다. `AGENTS.override.md`가 선택되면 가려진 파일만 수정해서는 안 된다. 기존 절이 같은 역할을 하면 재사용하고 필요한 연결만 추가한다. 같은 이름의 스킬을 발견하면 실제로 선택되는 출처와 역할을 확인한다.
 - 새 지침 구간이 필요할 때 Codex는 팀의 기존 글쓰기 규칙을 함께 확인한다. 팀 규칙이 없으면 설치기가 [기본 안내](../architecture.md#사람이-읽는-안내와-작업-기록) 한 줄을 검토 후보에 넣는다. 승인한 문구를 그대로 저장한다. 글쓰기만을 위해 기존 지침을 고치거나 추가 분석을 실행하지 않는다. 이슈·PR 양식은 해당 글을 작성할 때 확인한다.
 - 프로젝트의 `.codex/hooks.json`과 `.codex/config.toml`뿐 아니라 Codex가 보고하는 사용자·상위·플러그인·관리 정책의 영향도 대조한다. [Codex 훅 명세](https://learn.chatgpt.com/docs/hooks)에 따라 이벤트, 실행 조건(`matcher`), Windows에서 실제 선택되는 명령과 인자, 활성화와 신뢰 상태를 구분한다. 출처를 알아냈다고 다른 설정을 편집할 수 있는 것은 아니다.
-- [복구 처리기](../workflow/recovery.md)가 필요한 경우를 하나씩 대조한다. `SessionStart`는 시작·재개·초기화·압축·분기, `PreCompact`와 `PostCompact`는 모두 수동 압축과 자동 압축에서 확인한다. 실행 결과와 기록 대상을 비교한다. 명령의 앞 두 단어나 등록 개수만으로 같은 동작이라고 판정하지 않는다.
+- [복구 처리기](../workflow/recovery.md#훅이-확인하는-시점)는 `SessionStart`의 시작, 재개, 초기화, 압축과 분기, `PreCompact`의 수동과 자동 압축을 확인한다. 압축 뒤 모델 안내는 `SessionStart`에서 한 번만 한다. 새 설치에서는 `PostCompact`를 추가하지 않는다. 같은 명령이 기존에 등록됐다면 중복과 누락을 검사한다. 팀의 다른 처리기는 유지한다. 등록 개수보다 실제로 실행되는 조건과 기록 대상을 확인한다.
 
 | 기존 구성이 하는 일 | 설치 계획 |
 | --- | --- |
@@ -816,7 +816,7 @@ Windows Obsidian, 다른 CLI, 동기화 도구가 모듈의 잠금 규칙을 지
 | 구성 | 지금 확보한 근거 | 실제 사용자 경로에서 남은 확인 |
 | --- | --- | --- |
 | 사용자 편집과 파일 복구 | 최초 설치의 같은 파일 저장, 후속 편집 보호와 중단 재개를 [실제 Windows에서 확인](../../evidence/experiments/recovery/2026-12-09-file-editing.md) | 전체 버전 갱신·제거와 이전 구성 복원은 출시 준비의 별도 조건 |
-| Codex 발견, hook 신뢰, 호출 | 일반 터미널에서 프로젝트 지침과 세 hook 연결, 문서 기반 구현, 수동 압축 후 재개와 단순 질문을 [확인](../../evidence/experiments/runtime/2026-12-09-harness-initialization.md) | [Windows 설치본과 WSL의 Codex에서 자동 압축 확인](../../evidence/experiments/runtime/2026-12-22_19-57-09-session-resume.md). 최종 Windows 지원 조합은 별도 검증 |
+| Codex 발견, hook 신뢰, 호출 | 일반 터미널에서 지침 로드, 문서 기반 구현과 수동 압축 후 재개를 [처음 확인](../../evidence/experiments/runtime/2026-12-09-harness-initialization.md). [두 대화의 관측과 재접속](../../evidence/experiments/recovery/2026-12-26_18-32-48-task-resume.md#대화-a를-압축할-때-어느-파일을-확인했나)과 [자동 압축](../../evidence/experiments/runtime/2026-12-22_19-57-09-session-resume.md)을 확인 | 최종 배포본의 Windows 지원 조합 |
 | 기존 지식, 설정 보존 | 대표 재사용/충돌 입력에서 원문 보존, 후보 승인 적용과 [유효 지침의 실제 로드](../../evidence/experiments/runtime/2026-12-09-rule-integration.md) 확인 | 모든 하네스 조합의 의미 호환성은 미검증. 현재 발견한 필수 결함은 출시 전에 해결 |
 | Windows 내부·외부 WIKI | 설치된 프로그램의 연결과 [실제 문서 수정·작업 재개](../../evidence/experiments/runtime/2026-12-09-harness-initialization.md) 확인 | 최종 배포본의 깨끗한 지원 환경, 프로젝트 이동과 외부 도구 업데이트 전후 검증 |
 | 신규 지식, 상세 복원, 선택 기능, 팀 공유 | 설계/일부 계약. 제품 실사용 근거 없음 | 「설치부터 평소 사용까지」의 흐름과 첫 배포 기능별 완료 조건을 실제 배포 후보로 검증 |
