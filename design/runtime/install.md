@@ -69,7 +69,7 @@ IntelliJ 터미널의 셸과 JDK, Gradle, 실행 설정은 각각 확인한다. 
 
 ### 지원 조건의 확인 순서
 
-첫 배포는 Windows 11에서 Git 릴리스와 Python으로 준비한다. [v1.0.0 후보에서 확인한 도구 조합](../../evidence/experiments/runtime/2026-12-27_06-18-37-v1-candidate.md)과 깨끗한 환경에서 공식 배포물을 설치한 결과를 구분한다. 배포 README에는 **검증한 도구 조합과 기능**을 함께 적는다. 개발 환경의 특정 버전으로 실행을 고정하거나 모든 상위 버전의 호환을 보장하지 않는다.
+첫 배포는 Windows 11에서 Git 릴리스와 Python으로 준비한다. [v1.0.0 후보에서 확인한 도구 조합](../../evidence/experiments/runtime/2026-12-27_09-07-15-backup-registration.md)과 깨끗한 환경에서 공식 배포물을 설치한 결과를 구분한다. 배포 README에는 **검증한 도구 조합과 기능**을 함께 적는다. 개발 환경의 특정 버전으로 실행을 고정하거나 모든 상위 버전의 호환을 보장하지 않는다.
 
 | 확인 순서 | 확인할 대상과 멈추는 범위 |
 | --- | --- |
@@ -818,7 +818,7 @@ Windows Obsidian, 다른 CLI, 동기화 도구가 모듈의 잠금 규칙을 지
 | 사용자 편집과 파일 복구 | 최초 설치의 같은 파일 저장, 후속 편집 보호와 중단 재개를 [실제 Windows에서 확인](../../evidence/experiments/recovery/2026-12-09-file-editing.md) | 전체 버전 갱신·제거와 이전 구성 복원은 출시 준비의 별도 조건 |
 | Codex 발견, hook 신뢰, 호출 | 일반 터미널에서 지침 로드, 문서 기반 구현과 수동 압축 후 재개를 [처음 확인](../../evidence/experiments/runtime/2026-12-09-harness-initialization.md). [두 대화의 관측과 재접속](../../evidence/experiments/recovery/2026-12-26_18-32-48-task-resume.md#대화-a를-압축할-때-어느-파일을-확인했나)과 [자동 압축](../../evidence/experiments/runtime/2026-12-22_19-57-09-session-resume.md)을 확인 | 새 Windows 사용자에게 뜨는 실제 승인 화면과 거절 후 재개 |
 | 기존 지식, 설정 보존 | 대표 재사용/충돌 입력에서 원문 보존, 후보 승인 적용과 [유효 지침의 실제 로드](../../evidence/experiments/runtime/2026-12-09-rule-integration.md) 확인 | 모든 하네스 조합의 의미 호환성은 미검증. 현재 발견한 필수 결함은 출시 전에 해결 |
-| Windows 내부 및 외부 WIKI | [같은 후보로 두 설치 방식과 외부 도구 변경 전후를 대조](../../evidence/experiments/runtime/2026-12-27_06-18-37-v1-candidate.md)했다. 고정 응답으로 기존 대화의 문서를 읽고 수정했다. | 새 사용자의 실제 대화와 저장 승인, 프로젝트 이동 후 사용 |
+| Windows 내부 및 외부 WIKI | [같은 후보로 두 설치 방식과 외부 도구 변경 전후를 대조](../../evidence/experiments/runtime/2026-12-27_09-07-15-backup-registration.md)했다. 고정 응답으로 기존 대화의 문서를 읽고 수정했다. | 새 사용자의 실제 대화와 저장 승인, 프로젝트 이동 후 사용 |
 | 팀이 전달한 하네스 | Git으로 받은 새 사본에서 팀 지침과 고지, 기존 파일을 보존했다. | 새 계정에서 신뢰와 실행을 직접 선택하는 과정 |
 | 신규 지식, 상세 복원, 선택 기능 | [개발본의 복원과 재개](../../evidence/experiments/runtime/2026-12-24_00-55-30-windows-first-run.md)와 [선택 기능별 근거](../../development/release-readiness.md#v1-전에-남은-필수-작업)를 구분한다. | 배포 후보에서 실제 승인과 재개를 거쳐 저장한 내용, 전체 범위의 품질과 선택한 연동을 각각 확인 |
 
